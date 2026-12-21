@@ -13,9 +13,11 @@
 | `style.css` | 스타일 |
 | `script.js` | 스크롤텔링, SVG 차트, 횡단 시뮬레이터 A·B·C, 카카오 로드뷰 |
 | `data/elder-road.json` | 화면 수치 전체. 서울 교통안전 라이브 `GET /api/feature/elder-road` 응답의 스냅숏 |
-| `img/` | TAAS 다발지역 지도 캡처 |
+| `img/` | TAAS 다발지역 지도 캡처와 프롤로그 AI 재구성 일러스트 |
 
 화면의 숫자는 HTML에 적지 않고 `data/elder-road.json`에서 채운다. 서버 없이 정적 파일만으로 동작한다.
+
+프롤로그의 `img/gyeongdong_clay_reconstruction.webp`는 참고 도로 사진의 구도를 바탕으로 만든 AI 일러스트다. 상호와 간판은 식별되지 않도록 만들었으며, 2021년 사고의 실제 장소를 확인한 현장 사진이 아니다. 화면에도 사고 위치 미확정을 표시한다.
 
 ## 자료 갱신
 

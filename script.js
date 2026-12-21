@@ -57,30 +57,6 @@
   }
 
   /* ---------- 프롤로그 일러스트 ---------- */
-  const night = { forklift: null };
-  function drawNight(cs) {
-    const s = $('#nightSvg'); s.innerHTML = '';
-    el('rect', { width: 1600, height: 900, fill: C.k }, s);
-    el('path', { d: 'M0,360 L200,250 L400,360 L600,240 L800,360 L1000,260 L1200,360 L1400,250 L1600,360 L1600,470 L0,470Z', fill: '#3a3a36' }, s);
-    el('rect', { x: 100, y: 300, width: 300, height: 80, fill: C.y, opacity: .85 }, s);
-    el('rect', { x: 1000, y: 310, width: 350, height: 70, fill: C.y, opacity: .6 }, s);
-    el('rect', { x: 0, y: 470, width: 1600, height: 430, fill: C.road }, s);
-    el('rect', { x: 0, y: 680, width: 1600, height: 8, fill: C.y, opacity: .8 }, s);
-    for (let i = 0; i < 6; i++) el('rect', { x: 650 + i * 52, y: 490, width: 30, height: 400, fill: C.p, opacity: .88 }, s);
-    for (const x of [130, 370, 1000, 1240]) sideCar(s, x, 620, 220, 110, '#121212');
-    elder(s, 790, 620, 3.1, C.y, { bag: true });
-    const f = el('g', { transform: 'translate(1080,860) scale(4.5)', opacity: 0, style: 'transition:opacity .6s' }, s);
-    el('rect', { x: 0, y: -22, width: 26, height: 14, fill: C.r }, f);
-    el('path', { d: 'M4,-22 L6,-36 L20,-36 L22,-22', stroke: C.r, 'stroke-width': 2.2, fill: 'none' }, f);
-    el('rect', { x: 26, y: -40, width: 3, height: 38, fill: C.r }, f); el('rect', { x: 29, y: -5, width: 16, height: 3, fill: C.r }, f);
-    el('rect', { x: 31, y: -17, width: 13, height: 12, fill: C.r, opacity: .75 }, f);
-    el('circle', { cx: 6, cy: -4, r: 5, fill: C.r }, f); el('circle', { cx: 21, cy: -4, r: 4, fill: C.r }, f);
-    night.forklift = f;
-    text(s, 70, 140, cs.date.replaceAll('-', '. ').replace(/\. 0/g, '. '), 76, C.y, 900);
-    text(s, 72, 200, cs.place, 34, C.p, 500);
-    el('rect', { x: 1290, y: 92, width: 250, height: 46, fill: C.r }, s);
-    text(s, 1415, 124, '재구성 일러스트', 24, '#fff', 700, 'middle');
-  }
   function drawWalker() {
     const s = $('#walkerSvg'); s.innerHTML = '';
     el('rect', { width: 1600, height: 900, fill: C.k }, s);
@@ -590,7 +566,6 @@
       $$('.scene', sec).forEach(s => s.classList.toggle('on', s.dataset.scene === id));
       active.set(sec, step);
       // 장면별 상태
-      if (step.dataset.night) night.forklift && night.forklift.setAttribute('opacity', step.dataset.night === '2' ? 1 : 0);
       if (step.dataset.hl != null) drawMatrix(+step.dataset.hl);
       if (step.dataset.map) setMapMode(step.dataset.map);
       if (sec.dataset.stage === 'prologue') {
@@ -629,7 +604,7 @@
   drawWalker(); drawSignal(); drawTurn(); drawPath(); drawFlow(); drawCycle();
   fetch(DATA_URL).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(data => {
     D = data;
-    bindNumbers(); setCounter(0); drawNight(D.case_2021);
+    bindNumbers(); setCounter(0);
     drawMatrix(0); drawUnits(); drawKpi(); drawTimeline(); drawSpeed(); drawPict(); drawMap(); drawTypeBars();
     initSims(); initScrolly(); initRoadviews();
   }).catch(err => {

@@ -32,6 +32,12 @@ a{color:inherit}
 .stage::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.35;pointer-events:none;mix-blend-mode:multiply}
 .scene{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;display:flex;align-items:center;justify-content:center}
 .scene.on{opacity:1}
+.scene-night{background:#202020 url("img/gyeongdong_clay_reconstruction.webp") center center / cover no-repeat;color:var(--p)}
+.scene-night::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#151515a8 0%,#15151518 44%,#15151588 100%);pointer-events:none}
+.night-date,.night-label{position:absolute;z-index:1;font-weight:900;text-shadow:0 2px 14px #000b}
+.night-date{top:clamp(5rem,11vh,7rem);left:clamp(1rem,5vw,5rem);font-size:clamp(2.1rem,5vw,5rem);line-height:1.2;color:var(--y)}
+.night-label{top:clamp(5rem,11vh,7rem);right:clamp(1rem,5vw,5rem);font-size:clamp(.75rem,1.2vw,1rem);background:#202020c9;padding:.4rem .8rem}
+@media(max-width:760px){.scene-night{background-position:58% center}.night-label{top:auto;bottom:1.2rem;right:1rem}}
 /* 보이지 않는 장면이 입력을 가로채지 않게 */
 .scene{pointer-events:none}
 .scene.on{pointer-events:auto}
