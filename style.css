@@ -48,8 +48,7 @@ a{color:inherit}
 .step:first-child{padding-top:10vh}
 .card{pointer-events:auto;width:min(520px,100%);background:#EEEAE0f2;color:var(--k);padding:1.3rem 1.5rem;border-left:6px solid var(--k);box-shadow:0 10px 30px #00000030}
 .card.dark{background:#202020e8;color:var(--p);border-left-color:var(--y)}
-.card.slim{width:min(380px,100%);position:sticky;top:62vh}
-.card.slim.wide{width:min(760px,100%)}
+.card.slim{width:min(520px,100%);position:sticky;top:62vh}
 .card.bare{background:none;box-shadow:none;border:0;text-align:center;width:100%}
 .card p:last-child{margin-bottom:0}
 .scrolly[data-stage="ch1"] .step,.scrolly[data-stage="ch2"] .step,.scrolly[data-stage="ch3"] .step{justify-content:flex-end}
