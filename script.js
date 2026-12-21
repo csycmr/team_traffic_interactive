@@ -56,16 +56,6 @@
     return el('text', { x, y, 'font-size': size, fill, 'font-weight': weight, 'text-anchor': anchor }, parent, s);
   }
 
-  /* ---------- 프롤로그 일러스트 ---------- */
-  function drawWalker() {
-    const s = $('#walkerSvg'); s.innerHTML = '';
-    el('rect', { width: 1600, height: 900, fill: C.k }, s);
-    el('rect', { x: 0, y: 700, width: 1600, height: 200, fill: '#2b2b29' }, s);
-    for (let i = 0; i < 9; i++) el('rect', { x: 980 + i * 60, y: 712, width: 34, height: 40, fill: C.p, opacity: .7 }, s);
-    elder(s, 1200, 700, 7, C.y, { cart: true });
-    text(s, 1200, 800, '동행 인물 · 섭외 후 사진·영상으로 교체', 26, C.g, 500, 'middle');
-  }
-
   /* ---------- 데이터 ---------- */
   let D = null;
   const series = { years: [], cumAcc: [], cumDead: [] };
@@ -563,6 +553,17 @@
       const id = step.dataset.scene;
       $$('.scene', sec).forEach(s => s.classList.toggle('on', s.dataset.scene === id));
       active.set(sec, step);
+      const walkerVideo = $('#walkerVideo');
+      if (walkerVideo) {
+        if (sec.dataset.stage === 'ch1' && id === 'walker') {
+          if (walkerVideo.paused) {
+            walkerVideo.currentTime = 0;
+            walkerVideo.play().catch(() => {});
+          }
+        } else {
+          walkerVideo.pause();
+        }
+      }
       // 장면별 상태
       if (step.dataset.hl != null) drawMatrix(+step.dataset.hl);
       if (step.dataset.map) setMapMode(step.dataset.map);
@@ -599,7 +600,7 @@
   }
 
   /* ---------- 시작 ---------- */
-  drawWalker(); drawSignal(); drawTurn(); drawPath(); drawFlow(); drawCycle();
+  drawSignal(); drawTurn(); drawPath(); drawFlow(); drawCycle();
   fetch(DATA_URL).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(data => {
     D = data;
     bindNumbers(); setCounter(0);
