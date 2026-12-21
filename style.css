@@ -71,9 +71,8 @@ a{color:inherit}
 .counter-year{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:900;letter-spacing:.04em}
 .counter-row{display:flex;gap:1.6rem;justify-content:flex-end;align-items:baseline}
 .counter-row b{font-size:clamp(3.4rem,10vw,7.5rem);font-weight:900;line-height:1;color:var(--y);font-variant-numeric:tabular-nums}
-.counter-row div:first-child b{color:var(--r)}
+.counter-row #cDeath{color:var(--r)}
 .counter-row span{font-size:1rem;font-weight:700;margin-left:.2rem}
-.counter-note{font-size:.78rem;opacity:.8;margin:.3rem 0 0}
 
 /* 챕터 표지 */
 .chapter-open{background:var(--y);padding:clamp(4rem,12vh,8rem) 0 clamp(3rem,8vh,5rem);position:relative}

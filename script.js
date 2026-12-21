@@ -103,6 +103,7 @@
     $('#sourceList').innerHTML = srcs.map(t => `<li>${t}</li>`).join('');
     let ca = 0, cd2 = 0;
     for (const r of a.series) {
+      if (r.year === 2018) continue;
       ca += r.accidents || 0; cd2 += r.deaths || 0;
       series.years.push(r); series.cumAcc.push(ca); series.cumDead.push(cd2);
     }
@@ -114,9 +115,6 @@
     $('#cYear').textContent = r.year;
     $('#cAcc').textContent = series.cumAcc[i];
     $('#cDeath').textContent = series.cumDead[i];
-    $('#cNote').textContent = r.accidents == null
-      ? `${r.year}년: 다발지역으로 선정되지 않은 해 (기록 없음)`
-      : `${r.year}년: 사고 ${r.accidents}건 · 사망 ${r.deaths}명 · ${r.spots.join(', ')}`;
   }
 
   /* ---------- 카카오 로드뷰 ---------- */
