@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#202020">
+<title>또 그 자리였다 · 서울 교통안전 라이브</title>
+<meta name="description" content="서울 고령 보행자의 사고가 반복되는 자리와 노인보호구역의 간극을 따라가는 인터랙티브 특집">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="https://flask-production-343483a0.up.railway.app/">서울 교통안전 라이브</a>
+  <span class="topbar-title">또 그 자리였다</span>
+  <nav aria-label="장 이동">
+    <a href="#ch1">01 반복</a><a href="#ch2">02 횡단</a><a href="#ch3">03 제도</a><a href="#ch4">04 대안</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= 00 프롤로그 ================= -->
+<section class="scrolly" id="prologue" data-stage="prologue" aria-label="프롤로그">
+  <div class="stage">
+    <div class="scene scene-roadview" data-scene="rv">
+      <div id="roadview" class="roadview" aria-label="경동시장사거리 로드뷰"></div>
+      <div id="rvFallback" class="rv-fallback" hidden>
+        <div class="rv-fallback-art" aria-hidden="true"></div>
+        <p class="rv-reason">로드뷰를 불러오지 못했습니다.</p>
+      </div>
+      <div class="rv-ui" aria-hidden="true"><span>카카오맵 로드뷰 360°</span><span>경동시장사거리</span></div>
+      <div class="counter" id="counter" aria-live="polite">
+        <div class="counter-year" id="cYear">—</div>
+        <div class="counter-row">
+          <div><b id="cDeath">—</b><span>명 숨지고</span></div>
+          <div><b id="cAcc">—</b><span>건의 사고</span></div>
+        </div>
+        <p class="counter-note" id="cNote">이 교차로 고령 보행사고 다발지역 기록</p>
+      </div>
+    </div>
+    <div class="scene scene-night" data-scene="night"><svg id="nightSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="2021년 경동시장 앞 왕복 2차로 재구성 일러스트"></svg></div>
+    <div class="scene scene-black" data-scene="black"></div>
+    <div class="scene scene-img" data-scene="taas">
+      <img src="img/taas_gyeongdong_2025.jpg" alt="교통사고분석시스템(TAAS) 보행자 교통사고 다발지역 지도, 경동시장에서 청량리역 일대" loading="lazy">
+      <p class="img-credit">자료: 한국도로교통공단 교통사고분석시스템(TAAS) · 2025년 보행자 교통사고 다발지역(2023~2025년 사망·중상, 반경 100m 내 7건 이상) · <a href="https://taas.koroad.or.kr/gis/mcm/mcl/initMap.do?menuId=GIS_GMP_ABS" target="_blank" rel="noopener">taas.koroad.or.kr</a></p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step" data-scene="black" data-rv="intro"><div class="card dark"><p class="kicker">최최조 · Project 3</p><h1 class="display">또 그<br>자리였다</h1></div></div>
+    <div class="step" data-scene="night" data-night="1"><div class="card dark"><p class="big-copy"><span data-bind="caseDate">—</span>, <span data-bind="casePlace">—</span>.<br><span data-bind="caseRoad">—</span>.</p><p class="small">재구성 일러스트 · <span data-bind="caseSource">—</span> <span class="badge verify">검증 필요</span></p></div></div>
+    <div class="step" data-scene="night" data-night="2"><div class="card dark"><p class="big-copy"><span data-bind="caseCircumstance">—</span> <span data-bind="caseAge">—</span>세 A씨가, <span data-bind="caseVehicle">—</span>에 치여 숨졌다.</p></div></div>
+    <div class="step tall" data-scene="rv" data-rv="count"><div class="card dark slim"><p>A씨가 숨진 시장 앞, 큰길의 <span data-bind="anchorName">—</span>. 스크롤을 내리면 해마다 이 교차로에서 기록된 고령 보행사고가 쌓인다.</p><p class="small">고령 보행사고 다발지역으로 선정된 해의 기록만 있다. 선정되지 않은 해는 비어 있다. <span class="badge verify">검증 필요</span></p></div></div>
+    <div class="step" data-scene="rv" data-rv="total"><div class="card dark"><p class="big-copy"><span data-bind="anchorYearsTotal">—</span>년 가운데 <span data-bind="anchorYears">—</span>년, 이 교차로는 위험 명단에 있었다.</p><p>기록에 남은 것만 사고 <b class="y" data-bind="anchorAcc">—</b>건, 사망 <b class="r" data-bind="anchorDead">—</b>명.</p></div></div>
+    <div class="step" data-scene="black"><div class="card bare"><p class="display y">A씨의 사망,<br>그로부터 <span data-bind="yearsSince">—</span>년 후.</p></div></div>
+    <div class="step" data-scene="taas" data-rv="return"><div class="card dark"><p class="big-copy"><span data-bind="yearsSince">—</span>년 전에도, 지난해에도.</p><p><span data-bind="anchorName">—</span>는 <span data-bind="anchorStreakFrom">—</span>년부터 <span data-bind="lastYear">—</span>년까지 해마다 고령 보행사고 다발지역 명단에 이름을 올렸다. 가장 가까운 노인보호구역 경계까지는 <b class="y" data-bind="anchorNearest">—</b>m.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= 01 반복 ================= -->
+<section class="chapter-open" id="ch1"><div class="wrap"><span class="ch-num">01</span><h2>반복 — 같은 이름이 남았다</h2><p>노인 보행사고는 이미 알려진 같은 자리에서 반복된다.</p></div></section>
+<section class="scrolly light" data-stage="ch1" aria-label="1부 반복">
+  <div class="stage">
+    <div class="scene" data-scene="matrix"><svg id="matrixSvg" class="chart" role="img" aria-label="반복 선정 다발지역 매트릭스"></svg></div>
+    <div class="scene" data-scene="units"><svg id="unitsSvg" class="chart" role="img" aria-label="71곳에서 18곳, 7곳으로 좁혀지는 단위 도형"></svg></div>
+    <div class="scene" data-scene="kpi"><div class="kpi" id="kpi"></div></div>
+    <div class="scene" data-scene="timeline"><svg id="timelineSvg" class="chart" role="img" aria-label="청량리 일대 사고와 행정 대응 타임라인"></svg></div>
+    <div class="scene scene-black" data-scene="walker"><svg id="walkerSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+  </div>
+  <div class="steps">
+    <div class="step" data-scene="matrix" data-hl="0"><div class="card"><p class="big-copy"><span data-bind="lastYear">—</span>년 서울의 고령 보행사고 다발지역 <b data-bind="hotspots">—</b>곳.</p><p>그중 최근 <span data-bind="repeatMin">—</span>년 이상 연속으로 명단에 오른 곳만 모았다. 빨간 칸이 그 해 선정된 기록이다.</p></div></div>
+    <div class="step" data-scene="matrix" data-hl="5"><div class="card"><p class="big-copy"><b class="r" data-bind="streak5">—</b>곳은 <span data-bind="yearsN">—</span>년 내리 빠지지 않았다.</p><p>경동시장교차로와 청량리전통시장이 모두 이 안에 있다.</p></div></div>
+    <div class="step" data-scene="units"><div class="card"><p class="big-copy"><span data-bind="hotspots">—</span>곳 → <span class="y-ink" data-bind="repeat3">—</span>곳 → <span class="r" data-bind="streak5">—</span>곳.</p><p>한 번 위험하다고 확인된 자리가 이듬해에도, 그 다음 해에도 다시 확인된다.</p></div></div>
+    <div class="step" data-scene="kpi"><div class="card"><p>반복된 <span data-bind="repeat3">—</span>곳에서 <span data-bind="damageYear">—</span>년 선정 자료에 기록된 사고만 이 정도다.</p><p class="small"><span data-bind="srcDamage">—</span> <span class="badge verify">검증 필요</span></p></div></div>
+    <div class="step" data-scene="timeline"><div class="card"><p class="big-copy">청량리 일대: 개선 계획이 나오는 동안에도 기록은 이어졌다.</p><p><span data-bind="eventsText">—</span>. 그 사이 <span data-bind="timelineSite">—</span> 부근은 <span data-bind="timelineCount">—</span>년 연속 다발지역이었다.</p><p class="small"><span data-bind="eventsSource">—</span> <span class="badge verify">검증 필요</span></p></div></div>
+    <div class="step" data-scene="walker"><div class="card dark"><p class="big-copy">그 자리를 오늘도 건너는 사람이 있다.</p><p>시장에 장을 보러 가는 한 사람을 따라가 본다. <span class="badge wait">취재 대기</span></p><p class="small">동행 인물은 섭외·동의 후 실제 사진과 동선으로 바뀐다.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= 02 횡단 ================= -->
+<section class="chapter-open dark" id="ch2"><div class="wrap"><span class="ch-num">02</span><h2>횡단 — 신호가 끝났다. 아직 길 위에 있다</h2><p>횡단보도의 시간과 거리는 느린 걸음을 기준으로 짜여 있지 않다.</p></div></section>
+<section class="scrolly light" data-stage="ch2" aria-label="2부 횡단 설명">
+  <div class="stage">
+    <div class="scene" data-scene="signal"><svg id="signalSvg" class="chart" role="img" aria-label="보행신호 산정 원리"></svg></div>
+    <div class="scene" data-scene="speed"><svg id="speedSvg" class="chart" role="img" aria-label="보행속도 비교 점도표"></svg></div>
+  </div>
+  <div class="steps">
+    <div class="step" data-scene="signal"><div class="card"><p class="big-copy">보행신호는 "횡단거리 ÷ 산정 보행속도"로 정해진다.</p><p>그렇다면 그 속도보다 느리게 걷는 사람에게 남는 건 무엇일까. <span class="badge verify">지침 원문 확인</span></p></div></div>
+    <div class="step" data-scene="speed"><div class="card"><p class="big-copy">고령 보행자 하위 15%는 초속 <span data-bind="speed_elderly_p15">—</span>m, 보행보조기를 쓰는 사람은 <span data-bind="speed_aid">—</span>m.</p><p>일반 보행자 평균은 <span data-bind="speed_general">—</span>m다.</p><p class="small" data-bind="speedSource">—</p></div></div>
+  </div>
+</section>
+
+<section class="interlude" id="simA" aria-label="인터랙션 A 가는 길">
+  <div class="wrap">
+    <p class="kicker">인터랙션 A · 가는 길</p>
+    <h3>시장에 가는 길, 길이 <span data-bind="distance">—</span>m 횡단보도를 건너 보자.</h3>
+    <p class="lead">버튼을 빠르게 누를수록 걸음이 빨라진다. 하지만 이 걸음은 초속 <span data-bind="speedGo">—</span>m보다 빨라지지 않는다. <span class="badge virtual">가상 조건 · 녹색 <span data-bind="green">—</span>초</span></p>
+    <div class="sim" data-sim="A"></div>
+  </div>
+</section>
+
+<section class="interlude dark" id="simB" aria-label="인터랙션 B 돌아오는 길">
+  <div class="wrap">
+    <p class="kicker">인터랙션 B · 돌아오는 길</p>
+    <h3>장을 보고 돌아오는 길. 이번에는 장바구니를 끈다.</h3>
+    <p class="lead">같은 횡단보도, 같은 <span data-bind="green">—</span>초. 짐이 생긴 걸음은 초속 <span data-bind="speedReturn">—</span>m. <span class="badge virtual">가상 조건</span></p>
+    <div class="sim" data-sim="B"></div>
+    <div class="after-sim" id="afterB" hidden>
+      <p class="big-copy">신호가 끝났다. 아직 길 위에 있다.</p>
+      <div class="pict" id="pict" role="img" aria-label="고령 보행자 피해 중 횡단 중 비율 100명 환산"></div>
+      <p>고령 보행자 피해의 <b class="r"><span data-bind="crossingShare">—</span>%</b>는 길을 건너는 중에 일어났다. <span class="badge verify">분자·분모 확인</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="interlude light" aria-label="회전 차량">
+  <div class="wrap split">
+    <div><svg id="turnSvg" class="chart small-chart" viewBox="0 0 640 360" role="img" aria-label="회전 차량과 보행자 동선이 만나는 지점"></svg></div>
+    <div><p class="big-copy">신호를 지켜도 회전 차량과 마주친다.</p><p>녹색 신호에 출발해도 우회전·좌회전 차량의 동선이 횡단보도를 가로지른다. <span class="badge wait">현장 관찰 대기</span></p><p class="big-copy y-ink">도시는 이 자리를 보호하고 있을까?</p></div>
+  </div>
+</section>
+
+<!-- ================= 03 제도 ================= -->
+<section class="chapter-open teal" id="ch3"><div class="wrap"><span class="ch-num">03</span><h2>제도 — 위험한 자리와 보호구역의 간극</h2><p>노인보호구역은 사고가 반복되는 자리를 실질적으로 보호하지 않는다.</p></div></section>
+<section class="scrolly light" data-stage="ch3" aria-label="3부 지도">
+  <div class="stage">
+    <div class="scene" data-scene="map"><svg id="mapSvg" class="map" role="img" aria-label="서울 노인보호구역과 고령 보행사고 다발지역 지도"></svg><div class="map-legend" id="mapLegend"></div></div>
+  </div>
+  <div class="steps">
+    <div class="step" data-scene="map" data-map="zones"><div class="card"><p class="big-copy">서울의 노인보호구역 <b class="t" data-bind="zones">—</b>곳.</p><p><span data-bind="topTypes">—</span> 같은 시설 앞에 지정된 곳이 가장 많다.</p></div></div>
+    <div class="step" data-scene="map" data-map="hot"><div class="card"><p class="big-copy">여기에 고령 보행사고 다발지역 <b class="r" data-bind="hotspots">—</b>곳을 겹치면.</p></div></div>
+    <div class="step" data-scene="map" data-map="repeat"><div class="card"><p class="big-copy">반복된 <span data-bind="repeat3">—</span>곳 가운데 <b class="r" data-bind="repeat3OutZone">—</b>곳은 보호구역 밖에 있다.</p><p>검은 테두리가 <span data-bind="repeatMin">—</span>년 이상 연속 선정된 자리다.</p></div></div>
+    <div class="step" data-scene="map" data-map="zoom"><div class="card"><p class="big-copy"><span data-bind="anchorName">—</span>에서 가장 가까운 보호구역 경계까지 <b class="y-ink" data-bind="anchorNearest">—</b>m.</p><p>보호구역은 <span data-bind="anchorNearestName">—</span> 앞에 그어져 있고, <span data-bind="anchorStreak">—</span>년 연속 위험한 사거리는 그 밖에 있다.</p><p class="small"><span data-bind="srcHotspots">—</span> · 최신 경계 기준 최단거리</p></div></div>
+  </div>
+</section>
+
+<section class="interlude light" aria-label="보호구역 지정 방식">
+  <div class="wrap">
+    <div class="split">
+      <div><p class="kicker">보호구역은 어디에 그어지나</p><p class="big-copy">사고 자리가 아니라 시설 앞이다.</p><div id="typeBars" class="bars" role="img" aria-label="노인보호구역 시설 유형"></div><p class="small"><span data-bind="srcTypes">—</span> · 잠정 시설 유형</p></div>
+      <div><p class="kicker">누가 신청하고, 누가 정하나</p><svg id="pathSvg" class="chart small-chart" viewBox="0 0 640 360" role="img" aria-label="노인보호구역 지정 경로"></svg><p>사고 기록은 이 흐름의 어디에 들어가는가. <span class="badge verify">법령·지침·담당 기관 답변 확인</span></p></div>
+    </div>
+    <div class="doc-line">
+      <p class="kicker" data-bind="planSource">—</p>
+      <ol class="plan" id="planList"></ol>
+      <p>계획은 있었다. 기존 명단에서 확인되는 곳은 <span data-bind="planConfirmed">—</span>이다. 나머지는 이행 기록을 확인하고 있다. <span class="badge wait">정보공개 회신 대기</span></p>
+      <p class="big-copy y-ink">무엇을 바꿔야 하나.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 대안 ================= -->
+<section class="chapter-open" id="ch4"><div class="wrap"><span class="ch-num">04</span><h2>대안 — 사고 자리를 보호하라</h2><p>보호는 시설이 아니라 사고가 반복되는 자리에서 시작해야 한다.</p></div></section>
+<section class="interlude light" aria-label="지정 기준 바꾸기">
+  <div class="wrap split">
+    <div><svg id="flowSvg" class="chart small-chart" viewBox="0 0 640 300" role="img" aria-label="시설 신청에 사고 반복 자리 검토를 더한 지정 흐름"></svg></div>
+    <div><p class="big-copy">시설 신청만 기다리지 말고, 반복 사고 자리를 먼저 검토하게.</p><p>다발지역으로 <span data-bind="repeatMin">—</span>년 이상 연속 선정된 자리는 신청이 없어도 보호구역 지정과 시설 개선을 검토하는 경로를 만든다. <span class="badge verify">정책 제안 · 전문가 검토</span></p></div>
+  </div>
+</section>
+
+<section class="interlude dark" id="simC" aria-label="인터랙션 C 다시 건너기">
+  <div class="wrap">
+    <p class="kicker">인터랙션 C · 다시 건너기</p>
+    <h3>그 돌아오는 길을, 조건을 바꿔 다시 건너 보자.</h3>
+    <p class="lead">같은 걸음(초속 <span data-bind="speedReturn">—</span>m), 같은 횡단보도. 무엇을 바꾸면 끝까지 건널 수 있을까. <span class="badge virtual">가상 조건</span></p>
+    <div class="options" id="optionsC" role="group" aria-label="바꿀 조건">
+      <label><input type="checkbox" value="extend"><div class="opt"><b>보행 시간 늘리기</b><small><i data-bind="extend">—</i>초 신호 연장</small></div></label>
+      <label><input type="checkbox" value="island"><div class="opt"><b>보행섬 설치하기</b><small>차로 중앙 안전지대</small></div></label>
+      <label><input type="checkbox" value="lpi"><div class="opt"><b>보행자 우선 출발하기</b><small>회전 차량보다 <i data-bind="lpi">—</i>초 먼저</small></div></label>
+    </div>
+    <div class="sim" data-sim="C"></div>
+    <p class="small"><span data-bind="calcText">—</span> 실제 장소의 측정값이나 사고 감소 효과가 아니다.</p><p class="small" data-bind="crossingSource">—</p>
+  </div>
+</section>
+
+<section class="interlude light" aria-label="재평가">
+  <div class="wrap split">
+    <div><svg id="cycleSvg" class="chart small-chart" viewBox="0 0 640 360" role="img" aria-label="선정 조치 재평가 순환"></svg></div>
+    <div><p class="big-copy">선정에서 끝나지 않게.</p><p>다발지역으로 선정한 뒤 무엇을 고쳤는지, 그 뒤 사고가 줄었는지 다시 평가하고 공개한다. 지금은 선정 이후의 기록이 끊겨 있다. <span class="badge wait">행정기관 취재 대기</span></p><p class="small">비용과 차량 소통에 대한 반론, 담당 기관의 답변은 취재 후 이 자리에 싣는다.</p></div>
+  </div>
+</section>
+
+<!-- ================= 05 에필로그 ================= -->
+<section class="scrolly" data-stage="epilogue" aria-label="에필로그">
+  <div class="stage">
+    <div class="scene scene-roadview" data-scene="rv2"><div id="roadview2" class="roadview"></div><div class="rv-fallback" id="rvFallback2" hidden><div class="rv-fallback-art" aria-hidden="true"></div><p class="rv-reason"></p></div><div class="rv-ui" aria-hidden="true"><span>카카오맵 로드뷰 360°</span><span>경동시장사거리</span></div></div>
+  </div>
+  <div class="steps">
+    <div class="step" data-scene="rv2"><div class="card dark"><p class="kicker">다시, 경동시장사거리</p><p class="big-copy">위험한 자리는 이미 알려져 있다.</p><p>기록된 사고 <b class="y" data-bind="anchorAcc">—</b>건, 사망 <b class="r" data-bind="anchorDead">—</b>명. <span data-bind="anchorStreak">—</span>년 연속 명단. 보호구역 경계는 <span data-bind="anchorNearest">—</span>m 밖.</p></div></div>
+    <div class="step" data-scene="rv2"><div class="card dark"><p class="display y">보호도 그 자리에서<br>시작해야 한다.</p></div></div>
+    <div class="step" data-scene="rv2"><div class="card dark"><p class="big-copy">서로 다른 걸음이<br>모두 안전할 수 있도록.</p></div></div>
+  </div>
+</section>
+
+<footer class="sources">
+  <div class="wrap">
+    <h2>자료와 검증</h2>
+    <ul id="sourceList"><li>자료를 불러오는 중…</li></ul>
+    <p class="small">1버전 · 2026.12.15 · "검증 필요", "취재 대기" 표시는 공개 전 확인·교체할 부분이다.</p>
+  </div>
+</footer>
+</main>
+
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=d1608fa2d10dd9f0ccae1a7049b4f0be&amp;autoload=false"></script>
+<script src="script.js"></script>
+</body>
+</html>
