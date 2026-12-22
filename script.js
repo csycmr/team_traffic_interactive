@@ -622,10 +622,18 @@
       [this.X0] = P(SW, this.VW); [this.X1] = P(1 - SW, this.VW); this.FOOT = P(0, this.VW)[1];
       const lb = (x, t, an) => { const n = text(s, x, 370, t, 17, '#EEEAE0', 900, an); n.setAttribute('stroke', '#2b3138'); n.setAttribute('stroke-width', 5); n.setAttribute('paint-order', 'stroke'); };
       lb(this.X0, '0m', 'start'); lb(this.X1, `${this.dist}m`, 'end');
+      // 보행섬: 중앙선 자리에 양끝 인도와 같은 보도블록을 횡단보도 흰 줄과 같은 깊이로 깐다
       this.island = el('g', { opacity: 0 }, s);
-      const [ix] = P(.5, this.VW);
-      el('rect', { x: ix - 46, y: this.FOOT - 8, width: 92, height: 16, rx: 5, fill: C.t, opacity: .9 }, this.island);
-      const itx = text(this.island, ix, this.FOOT + 34, '보행섬', 18, '#EEEAE0', 900, 'middle'); itx.setAttribute('stroke', '#2b3138'); itx.setAttribute('stroke-width', 5); itx.setAttribute('paint-order', 'stroke');
+      const IW = .054, iv0 = .06, iv1 = .94;
+      const iq = (u0, u1, v0, v1, attrs) => el('polygon', Object.assign({ points: [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map(p => p.map(n => n.toFixed(1)).join(',')).join(' ') }, attrs), this.island);
+      iq(.5 - IW, .5 + IW, iv0, iv1, { fill: '#c2571c' });
+      { const [x1, y1] = P(.5, iv0), [x2, y2] = P(.5, iv1); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, this.island); }
+      for (let j = 1; j < 3; j++) { const v = iv0 + (iv1 - iv0) * j / 3; const [x1, y1] = P(.5 - IW, v), [x2, y2] = P(.5 + IW, v); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, this.island); }
+      for (const u of [.5 - IW, .5 + IW]) { const [x1, y1] = P(u, iv0), [x2, y2] = P(u, iv1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 5 }, this.island); }
+      { const [x1, y1] = P(.5 - IW, iv0), [x2, y2] = P(.5 + IW, iv0); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 5 }, this.island); }
+      { const [x1, y1] = P(.5 - IW, iv1), [x2, y2] = P(.5 + IW, iv1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 4 }, this.island); }
+      const [ix] = P(.5, 0);
+      const itx = text(this.island, ix, 372, '보행섬', 17, '#EEEAE0', 900, 'middle'); itx.setAttribute('stroke', '#2b3138'); itx.setAttribute('stroke-width', 5); itx.setAttribute('paint-order', 'stroke');
       this.car = el('g', {}, s); this.carShade = el('rect', {}, this.car); // 차량 그림은 쓰지 않는다
       // 신호등(푸터와 같은 모양) · 남은 초
       const lt = el('g', { transform: 'translate(38,18) scale(1.45)' }, s);
