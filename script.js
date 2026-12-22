@@ -293,28 +293,31 @@
     text(s, 60, 440, '* 실제 산정 속도와 녹색 고정 시간은 지침 원문·현장 운영값으로 교체', 14, C.g, 500);
   }
   // 클레이 인형 느낌의 걷는 사람 아이콘(오른쪽을 향해 걷는 옆모습). kind: aid | slow | elder | adult
-  function clayWalker(parent, x, baseY, kind, sc = 1) {
+  function clayWalker(parent, x, baseY, kind, sc = 1, phase = null) {
     const P = {
       aid:   { stride: 10, lean: 12, hair: 'clayHairGrey', jacket: 'clayJacket', curly: true },
       slow:  { stride: 15, lean: 7,  hair: 'clayHairGrey', jacket: 'clayJacket', curly: true },
       elder: { stride: 22, lean: 3,  hair: 'clayHairGrey', jacket: 'clayJacketBrown', curly: true },
       adult: { stride: 30, lean: 0,  hair: 'clayHairDark', jacket: 'clayJacketNavy', curly: false }
     }[kind];
-    const g = el('g', { transform: `translate(${x},${baseY}) scale(${sc})`, filter: 'url(#clayTex)' }, parent);
+    // phase가 주어지면 다리·팔을 그 위상에 맞춰 흔든다(인터랙션용 걷기 동작)
+    const st = phase == null ? P.stride : P.stride * Math.sin(phase);
+    const bob = phase == null ? 0 : Math.abs(Math.sin(phase)) * 2.2;
+    const g = el('g', { transform: `translate(${x},${baseY - bob * sc}) scale(${sc})`, filter: 'url(#clayTex)' }, parent);
     el('ellipse', { cx: 4, cy: 2, rx: kind === 'aid' ? 40 : 26, ry: 4.5, fill: '#5a4a3e', opacity: .22 }, g);
     const leg = (ang, back) => {
       const lg = el('g', { transform: `rotate(${ang} 0 -44)` }, g);
       el('rect', { x: -7, y: -46, width: 14, height: 42, rx: 7, fill: 'url(#clayPants)', opacity: back ? .85 : 1 }, lg);
       el('ellipse', { cx: 4, cy: -3, rx: 11, ry: 6, fill: 'url(#clayShoe)' }, lg);
     };
-    leg(-P.stride, true); leg(P.stride, false);
+    leg(-st, true); leg(st, false);
     const body = el('g', { transform: `rotate(${P.lean} 0 -44)` }, g);
     const arm = (ang, back) => {
       const ag = el('g', { transform: `rotate(${ang} 0 -76)` }, body);
       el('rect', { x: -5.5, y: -79, width: 11, height: 34, rx: 5.5, fill: `url(#${P.jacket})`, opacity: back ? .8 : 1 }, ag);
       el('circle', { cx: 0, cy: -44, r: 5.5, fill: 'url(#claySkin)' }, ag);
     };
-    if (kind === 'aid') arm(-48, true); else arm(P.stride * 1.1, true);
+    if (kind === 'aid') arm(-48, true); else arm(st * 1.1, true);
     el('rect', { x: -16, y: -84, width: 32, height: 46, rx: 14, fill: `url(#${P.jacket})` }, body);
     el('path', { d: 'M-6,-83 L2,-72 L9,-83', fill: 'none', stroke: '#00000030', 'stroke-width': 2, 'stroke-linecap': 'round' }, body);
     el('rect', { x: -5, y: -91, width: 10, height: 9, rx: 4, fill: 'url(#claySkin)' }, body);
@@ -328,7 +331,7 @@
     } else {
       el('path', { d: 'M-13,-100 Q-14,-119 2,-119 Q15,-119 16,-108 Q6,-112 -3,-108 L-7,-96 Z', fill: `url(#${P.hair})` }, body);
     }
-    if (kind === 'aid') arm(-52, false); else arm(-P.stride * 1.1, false);
+    if (kind === 'aid') arm(-52, false); else arm(-st * 1.1, false);
     if (kind === 'aid') {
       // 보행보조기(롤레이터): 손잡이에서 앞바퀴까지
       const f = el('g', {}, g);
@@ -339,6 +342,22 @@
     }
     return g;
   }
+  // 클레이 장바구니 캐리어: 걷는 사람 뒤(왼쪽)에서 끌려 온다. 좌표는 clayWalker와 같은 단위(발 위치 기준)
+  function clayCart(parent, x, baseY, sc = 1, phase = 0) {
+    const g = el('g', { transform: `translate(${x},${baseY}) scale(${sc})`, filter: 'url(#clayTex)' }, parent);
+    el('ellipse', { cx: -44, cy: 2, rx: 22, ry: 4, fill: '#5a4a3e', opacity: .22 }, g);
+    // 바퀴(-46,-7)에서 뒤쪽 손(-9,-47)까지 기울어진 손잡이
+    const ang = Math.atan2(37, 40) * 180 / Math.PI + Math.sin(phase) * 2;
+    const b = el('g', { transform: `translate(-46,-7) rotate(${ang.toFixed(1)})` }, g);
+    el('rect', { x: -21, y: -42, width: 28, height: 36, rx: 9, fill: 'url(#clayCartBag)' }, b);
+    el('rect', { x: -18, y: -40, width: 22, height: 6, rx: 3, fill: '#fff', opacity: .2 }, b);
+    el('line', { x1: -20, x2: 6, y1: -28, y2: -28, stroke: '#7a2616', 'stroke-width': 1.4, opacity: .45 }, b);
+    el('line', { x1: -20, x2: 6, y1: -18, y2: -18, stroke: '#7a2616', 'stroke-width': 1.4, opacity: .45 }, b);
+    el('line', { x1: 0, y1: 0, x2: 0, y2: -55, stroke: '#8f9aa6', 'stroke-width': 3, 'stroke-linecap': 'round' }, b);
+    el('rect', { x: -4, y: -58, width: 8, height: 4, rx: 2, fill: '#3b3f46' }, b);
+    el('circle', { cx: 0, cy: 0, r: 7, fill: 'url(#clayShoe)' }, b);
+    el('circle', { cx: 0, cy: 0, r: 2.4, fill: '#9a9a9a' }, b);
+  }
   function clayDefs(svg) {
     const defs = el('defs', {}, svg);
     const grad = (id, light, dark) => {
@@ -347,7 +366,7 @@
     };
     grad('claySkin', '#f6d2b4', '#d9a07e'); grad('clayHairGrey', '#f1eee8', '#a8a49d'); grad('clayHairDark', '#7a5640', '#3c281d');
     grad('clayJacket', '#5b5c60', '#2c2d31'); grad('clayJacketBrown', '#8a6a52', '#54402f'); grad('clayJacketNavy', '#4d6488', '#263752');
-    grad('clayPants', '#4a4b52', '#24252a'); grad('clayShoe', '#4a4a4a', '#1f1f1f');
+    grad('clayPants', '#4a4b52', '#24252a'); grad('clayShoe', '#4a4a4a', '#1f1f1f'); grad('clayCartBag', '#e0674a', '#9c3524');
     // 손자국 같은 미세한 질감과 살짝 울퉁불퉁한 외곽선
     const f = el('filter', { id: 'clayTex', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
     el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.9', numOctaves: 2, seed: 3, result: 'n' }, f);
@@ -517,31 +536,57 @@
     build() {
       const s = el('svg', { viewBox: '0 0 1000 380', role: 'img', 'aria-label': `${this.dist}m 횡단보도를 건너는 모의 화면` });
       this.root.appendChild(s); this.svg = s;
-      el('rect', { width: 1000, height: 380, fill: '#1c1c1b' }, s);
-      for (let x = 0, i = 0; x < 1000; i++) { const w = 50 + (i * 37) % 60, h = 80 + (i * 53) % 140; el('rect', { x, y: 270 - h, width: w - 4, height: h, fill: '#262624' }, s); x += w; }
-      el('rect', { x: 0, y: 270, width: 1000, height: 110, fill: '#2f2f2c' }, s);
-      this.X0 = 130; this.X1 = 870;
-      el('rect', { x: 0, y: 300, width: this.X0, height: 80, fill: C.side }, s);
-      el('rect', { x: this.X1, y: 300, width: 1000 - this.X1, height: 80, fill: C.side }, s);
-      for (let i = 0; i < 15; i++) el('rect', { x: this.X0 + 8 + i * 49.5, y: 300, width: 26, height: 22, fill: C.p, opacity: .85 }, s);
-      text(s, this.X0, 350, '0m', 16, C.g, 700); text(s, this.X1, 350, `${this.dist}m`, 16, C.g, 700, 'end');
+      // 배경: 「고령자의 교통안전」 뉴스룸 푸터의 길 그래픽을 차용 — 종이 바탕, 뒤로 눕힌 아스팔트 평면,
+      // 테라코타 보도블록과 밝은 연석, 흰 횡단보도 줄, 단순한 신호등
+      clayDefs(s);
+      const defs = el('defs', {}, s);
+      const glow = el('radialGradient', { id: 'simGlow' + this.mode, cx: '85%', cy: '0%', r: '75%' }, defs);
+      el('stop', { offset: '0%', 'stop-color': '#f4c20d', 'stop-opacity': .2 }, glow); el('stop', { offset: '60%', 'stop-color': '#f4c20d', 'stop-opacity': 0 }, glow);
+      el('rect', { width: 1000, height: 380, fill: '#EEEAE0' }, s);
+      el('rect', { width: 1000, height: 380, fill: `url(#simGlow${this.mode})` }, s);
+      const TOP = 175, BOT = 380, SH = .3; // 평면 위·아래 y, 위쪽이 좁아지는 비율
+      const P = (u, v) => [500 + (u - .5) * 1000 * (1 - SH * v), BOT - (BOT - TOP) * v];
+      const quad = (u0, u1, v0, v1, attrs) => {
+        const pts = [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
+        return el('polygon', Object.assign({ points: pts }, attrs), s);
+      };
+      const SW = .15;
+      quad(0, 1, 0, 1, { fill: '#2b3138' });
+      quad(0, SW, 0, 1, { fill: '#c2571c' }); quad(1 - SW, 1, 0, 1, { fill: '#c2571c' });
+      // 보도블록 줄눈: 폭 4칸 × 깊이 3칸
+      for (const [u0, u1] of [[0, SW], [1 - SW, 1]]) {
+        for (let i = 1; i < 4; i++) { const u = u0 + (u1 - u0) * i / 4; const [x1, y1] = P(u, 0), [x2, y2] = P(u, 1); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, s); }
+        for (let j = 1; j < 3; j++) { const v = j / 3; const [x1, y1] = P(u0, v), [x2, y2] = P(u1, v); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, s); }
+      }
+      // 연석
+      for (const u of [SW, 1 - SW]) { const [x1, y1] = P(u, 0), [x2, y2] = P(u, 1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 6 }, s); }
+      // 횡단보도 흰 줄(칸 폭의 가운데 절반)
+      const NB = 14;
+      for (let k = 0; k < NB; k++) { const u0 = SW + (1 - 2 * SW) * (k + .25) / NB, u1 = SW + (1 - 2 * SW) * (k + .75) / NB; quad(u0, u1, .06, .94, { fill: '#f3f5f6' }); }
+      this.VW = .5; // 걷는 깊이
+      [this.X0] = P(SW, this.VW); [this.X1] = P(1 - SW, this.VW); this.FOOT = P(0, this.VW)[1];
+      const lb = (x, t, an) => { const n = text(s, x, 370, t, 17, '#EEEAE0', 900, an); n.setAttribute('stroke', '#2b3138'); n.setAttribute('stroke-width', 5); n.setAttribute('paint-order', 'stroke'); };
+      lb(this.X0, '0m', 'start'); lb(this.X1, `${this.dist}m`, 'end');
       this.island = el('g', { opacity: 0 }, s);
-      el('rect', { x: (this.X0 + this.X1) / 2 - 40, y: 286, width: 80, height: 18, rx: 4, fill: C.t }, this.island);
-      text(this.island, (this.X0 + this.X1) / 2, 360, '보행섬', 18, C.t, 900, 'middle');
-      this.car = el('g', {}, s); sideCar(this.car, 0, 0, 130, 56, '#111');
-      this.carShade = el('rect', { x: 0, y: -56, width: 130, height: 34, fill: C.r, opacity: 0 }, this.car);
-      // 신호등·시계
-      el('rect', { x: 30, y: 40, width: 70, height: 130, rx: 10, fill: '#111', stroke: '#444' }, s);
-      this.lr = el('circle', { cx: 65, cy: 78, r: 22 }, s); this.lg = el('circle', { cx: 65, cy: 134, r: 22 }, s);
-      this.clock = text(s, 65, 212, String(this.green), 34, C.y, 900, 'middle');
-      text(s, 65, 236, '초', 14, C.g, 700, 'middle');
+      const [ix] = P(.5, this.VW);
+      el('rect', { x: ix - 46, y: this.FOOT - 8, width: 92, height: 16, rx: 5, fill: C.t, opacity: .9 }, this.island);
+      const itx = text(this.island, ix, this.FOOT + 34, '보행섬', 18, '#EEEAE0', 900, 'middle'); itx.setAttribute('stroke', '#2b3138'); itx.setAttribute('stroke-width', 5); itx.setAttribute('paint-order', 'stroke');
+      this.car = el('g', {}, s); this.carShade = el('rect', {}, this.car); // 차량 그림은 쓰지 않는다
+      // 신호등(푸터와 같은 모양) · 남은 초
+      const lt = el('g', { transform: 'translate(38,18) scale(1.45)' }, s);
+      el('rect', { x: 6, y: 2, width: 32, height: 76, rx: 8, fill: '#1b2026', stroke: '#566471', 'stroke-width': 2 }, lt);
+      this.lr = el('circle', { cx: 22, cy: 22, r: 11, fill: '#e0443a' }, lt);
+      this.lg = el('circle', { cx: 22, cy: 58, r: 11, fill: '#2fbf71' }, lt);
+      el('rect', { x: 19, y: 78, width: 6, height: 34, fill: '#566471' }, lt);
+      this.clock = text(s, 128, 92, String(this.green), 48, '#2b3138', 900, 'start');
+      text(s, 130, 116, '초 남음', 14, '#566471', 700, 'start');
       this.walkG = el('g', {}, s);
       this.bracket = el('g', { opacity: 0 }, s);
-      this.bLine = el('line', { y1: 210, y2: 210, x2: this.X1, stroke: C.r, 'stroke-width': 4 }, this.bracket);
-      this.bL = el('line', { y1: 196, y2: 224, stroke: C.r, 'stroke-width': 4 }, this.bracket);
-      el('line', { x1: this.X1, x2: this.X1, y1: 196, y2: 224, stroke: C.r, 'stroke-width': 4 }, this.bracket);
-      this.bText = text(this.bracket, 0, 186, '', 34, C.r, 900, 'middle');
-      this.lpiTag = text(s, 500, 60, '', 22, C.y, 900, 'middle');
+      this.bLine = el('line', { y1: 140, y2: 140, x2: this.X1, stroke: C.r, 'stroke-width': 4 }, this.bracket);
+      this.bL = el('line', { y1: 128, y2: 152, stroke: C.r, 'stroke-width': 4 }, this.bracket);
+      el('line', { x1: this.X1, x2: this.X1, y1: 128, y2: 152, stroke: C.r, 'stroke-width': 4 }, this.bracket);
+      this.bText = text(this.bracket, 0, 118, '', 30, C.r, 900, 'middle');
+      this.lpiTag = text(s, 560, 60, '', 22, '#2b3138', 900, 'middle');
       // 조작부
       const bar = document.createElement('div'); bar.className = 'sim-bar'; this.root.appendChild(bar);
       if (this.mode !== 'C') {
@@ -655,24 +700,26 @@
       const sig = Math.max(0, this.signal - this.t);
       const red = this.t >= this.signal && !this.waitUntil;
       const flash = !red && sig < this.signal * .6;
-      this.lr.setAttribute('fill', red ? C.r : '#333');
-      this.lg.setAttribute('fill', red ? '#333' : '#4caf50');
-      this.lg.setAttribute('opacity', flash && Math.floor(performance.now() / 300) % 2 ? .25 : 1);
+      this.lr.setAttribute('opacity', red ? 1 : .16);
+      this.lg.setAttribute('opacity', red ? .16 : flash && Math.floor(performance.now() / 300) % 2 ? .16 : 1);
+      this.lr.setAttribute('filter', red ? 'drop-shadow(0 0 6px #e0443a)' : ''); this.lg.setAttribute('filter', red ? '' : 'drop-shadow(0 0 6px #2fbf71)');
       this.clock.textContent = this.waitUntil ? '–' : Math.ceil(sig);
       const x = this.X0 + (this.pos / this.dist) * (this.X1 - this.X0);
-      this.walkG.innerHTML = ''; elder(this.walkG, x, 300, 2.6, C.y, { cart: this.cart });
+      // 걷는 사람: 보행속도 장의 클레이 아이콘(고령 하위 15%)을 그대로 쓰고, 움직인 거리만큼 걸음을 옮긴다
+      const moving = this.running && !this.waitUntil && this.pos < this.dist;
+      const phase = moving ? (x - this.X0) / 18 : 0;
+      this.walkG.innerHTML = '';
+      if (this.cart) clayCart(this.walkG, x, this.FOOT, 1.55, phase);
+      clayWalker(this.walkG, x, this.FOOT, 'slow', 1.55, moving ? phase : 0);
       const showB = this.done && !(this.dist - this.pos < .05) || (this.mode === 'A' && this.endedOnce);
       this.bracket.setAttribute('opacity', showB ? 1 : 0);
       if (showB) {
-        const x1 = x + (this.cart ? 66 : 38);
+        const x1 = x + 24;
         this.bLine.setAttribute('x1', x1); this.bL.setAttribute('x1', x1); this.bL.setAttribute('x2', x1);
-        this.bText.setAttribute('x', Math.min((x1 + this.X1) / 2, 820));
+        this.bText.setAttribute('x', Math.min((x1 + this.X1) / 2, 860));
         this.bText.textContent = `${(this.leftAtRed ?? this.dist - this.pos).toFixed(1)}m 남음`;
       }
-      // 차량: 오른쪽 차로에서 대기, 신호가 바뀌면 조금 다가온다(충돌 장면은 그리지 않는다)
-      const carX = red ? 900 : 930;
-      this.car.setAttribute('transform', `translate(${carX},290)`);
-      this.carShade.setAttribute('opacity', red && this.mode === 'B' ? .35 : 0);
+
     }
   }
 
