@@ -108,7 +108,6 @@
   /* ---------- 카운터 ---------- */
   function setCounter(i) {
     const r = series.years[i]; if (!r) return;
-    $('#cYear').textContent = r.year;
     $('#cYears').textContent = series.years.slice(0, i + 1).filter(x => x.accidents != null).length;
     $('#cStrip').innerHTML = series.years.map((x, j) =>
       `<span class="${j <= i ? (x.accidents != null ? 'on' : 'off') : ''}">${x.year}</span>`).join('');
