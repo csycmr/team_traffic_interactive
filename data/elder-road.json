@@ -113,6 +113,14 @@
    "deaths": 5,
    "serious": 115,
    "year": 2025
+  },
+  "repeat3_cases": {
+   "sites": 18,
+   "from_year": 2022,
+   "to_year": 2025,
+   "elderly_accidents": 323,
+   "fatal_serious_accidents": 177,
+   "source": "반복 다발지역 18곳 경계 안 2022~2025년 고령 포함 보행사고(중복 제거) — 기존 집계 68번, 기사 초안 1부 수치"
   }
  },
  "hotspots": [

@@ -72,7 +72,7 @@
       anchorNearest: a.nearest_zone_m, anchorNearestName: a.nearest_zone_name, anchorStreak: a.streak,
       anchorStreakFrom: String(lastYear - a.streak + 1), lastYear: String(lastYear), yearsN: sm.years.length, repeatMin: 3,
       hotspots: sm.hotspots, repeat3: sm.repeat3, repeat3OutZone: sm.repeat3_out_zone, streak5: sm.streak5, zones: sm.zones,
-      damageYear: String(sm.repeat3_damage.year),
+      damageYear: String(sm.repeat3_damage.year), casesFrom: String(sm.repeat3_cases.from_year), casesTo: String(sm.repeat3_cases.to_year),
       caseDate: `${cy}년 ${cm}월 ${cd}일`, casePlace: cs.place, caseRoad: cs.road, caseSource: cs.source, caseCircumstance: cs.circumstance,
       caseAge: cs.age, caseVehicle: cs.vehicle,
       speed_general: sp.general, speed_elderly_p15: sp.elderly_p15, speed_aid: sp.aid, speedSource: D.walking_speeds_source,
@@ -84,7 +84,7 @@
       eventsText: T.events.map(e => `${e.year}년 ${e.label}`).join(', '), eventsSource: T.source,
       timelineSite: T.site, timelineCount: T.selected.filter(Boolean).length,
       planSource: D.plan_2021.source, planConfirmed: `${D.plan_2021.confirmed.join('·')} ${D.plan_2021.confirmed.length}곳`,
-      srcDamage: D.sources.repeat3_damage, srcHotspots: D.sources.hotspots, srcTypes: D.sources.facility_types,
+      srcDamage: sm.repeat3_cases.source, srcHotspots: D.sources.hotspots, srcTypes: D.sources.facility_types,
     };
     $$('[data-bind]').forEach(n => { if (v[n.dataset.bind] != null) n.textContent = fmt(v[n.dataset.bind]); });
     $('#planList').innerHTML = D.plan_2021.items.map(p => `<li><b>${p.type}</b> ${p.target ? p.target + ' ' : ''}${p.count}곳</li>`).join('');
@@ -224,8 +224,8 @@
     });
   }
   function drawKpi() {
-    const r = D.summary.repeat3_damage;
-    $('#kpi').innerHTML = `<div><b style="color:${C.k}">${fmt(r.accidents)}</b><span>건의 사고</span></div><div><b style="color:${C.r}">${fmt(r.deaths)}</b><span>명 사망</span></div><div><b style="color:${C.r}">${fmt(r.serious)}</b><span>명 중상</span></div>`;
+    const r = D.summary.repeat3_cases;
+    $('#kpi').innerHTML = `<div><span class="kpi-label">고령 포함 사고</span><b style="color:${C.k}">${fmt(r.elderly_accidents)}</b><span>건</span></div><div><span class="kpi-label">사망·중상</span><b style="color:${C.r}">${fmt(r.fatal_serious_accidents)}</b><span>건</span></div>`;
   }
   function drawTimeline() {
     const s = $('#timelineSvg'); s.innerHTML = '';
