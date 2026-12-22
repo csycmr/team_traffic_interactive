@@ -487,7 +487,7 @@
     for (const h of D.hotspots) {
       const [x, y] = proj(h.lng, h.lat);
       el('circle', { cx: x, cy: y, r: 3.2, fill: C.r, 'data-r': 3.2, 'data-repeat': h.streak >= 3 ? 1 : 0 }, L.hot);
-      if (h.streak >= 3) el('circle', { cx: x, cy: y, r: 11, fill: 'none', stroke: h.overlap ? C.t : C.k, 'stroke-width': 2.4, 'data-r': 11, 'data-sw': 2.4 }, L.ring);
+      if (h.streak >= 3) el('circle', { cx: x, cy: y, r: 11, fill: 'none', stroke: C.k, 'stroke-width': 2.4, 'data-r': 11, 'data-sw': 2.4 }, L.ring);
     }
     L.zoom = el('g', { opacity: 0, style: 'transition:opacity .5s' }, s);
     const [ax, ay] = proj(D.anchor.lng, D.anchor.lat);
@@ -501,7 +501,7 @@
     const span = 34;
     map.zoomVb = [ax - span * 1.6, ay - span, span * 3.2, span * 2];
     setVb(map.full);
-    $('#mapLegend').innerHTML = `<span><i style="background:${C.t}"></i>노인보호구역</span><span><i style="background:${C.r};border-radius:50%"></i>고령 보행사고 다발지역(2025)</span><span><i style="border:2px solid ${C.k};border-radius:50%"></i>3년 이상 연속</span><span><i style="border:2px solid ${C.t};border-radius:50%"></i>3년 이상 연속 · 보호구역과 겹침</span>`;
+    $('#mapLegend').innerHTML = `<span><i style="background:${C.t}"></i>노인보호구역</span><span><i style="background:${C.r};border-radius:50%"></i>고령 보행사고 다발지역(2025)</span><span><i style="border:2px solid ${C.k};border-radius:50%"></i>3년 이상 연속</span>`;
   }
   function setVb(vb) {
     map.vb = vb;
