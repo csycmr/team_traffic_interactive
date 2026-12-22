@@ -1,10 +1,13 @@
+/* 본문 기본 서체: 엘리스디지털배움체(SIL OFL, (주)엘리스) — 눈누 배포본 */
+@font-face{font-family:'AliceDigitalLearning';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_elice@1.0/EliceDigitalBaeum.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'AliceDigitalLearning';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_elice@1.0/EliceDigitalBaeum-Bd.woff2') format('woff2');font-weight:700;font-display:swap}
 :root{
   --y:#F1CC48;--k:#202020;--p:#EEEAE0;--r:#C8463D;--t:#438B85;--g:#A39B8D;--line:#20202022;
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.6 -0.15'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--p);color:var(--k);font-family:"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all}
+body{margin:0;background:var(--p);color:var(--k);font-family:"AliceDigitalLearning","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all}
 a{color:inherit}
 #progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--r);z-index:90}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;gap:1rem;padding:.55rem clamp(1rem,3vw,2rem);background:#202020e6;color:var(--p);font-size:.82rem;backdrop-filter:blur(4px)}

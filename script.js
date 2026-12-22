@@ -239,12 +239,13 @@
     s.setAttribute('viewBox', '0 0 1000 460');
     const T = D.timeline, ys = D.summary.years;
     const y0 = Math.min(ys[0], ...T.events.map(e => e.year)), y1 = Math.max(ys[ys.length - 1], ...T.events.map(e => e.year));
-    const x = y => 80 + (y - y0) / Math.max(1, y1 - y0) * 840;
+    const x = y => 320 + (y - y0) / Math.max(1, y1 - y0) * 600;
     text(s, 40, 46, '청량리 일대 · 사고 기록과 행정 대응', 24, C.k, 900);
-    el('line', { x1: 60, y1: 170, x2: 940, y2: 170, stroke: C.r, 'stroke-width': 4 }, s);
-    el('line', { x1: 60, y1: 320, x2: 940, y2: 320, stroke: C.t, 'stroke-width': 4 }, s);
-    text(s, 60, 140, `${T.site} 부근 다발지역 선정`, 16, C.r, 700);
-    text(s, 60, 360, '행정 대응', 16, C.t, 700);
+    el('line', { x1: 290, y1: 170, x2: 950, y2: 170, stroke: C.r, 'stroke-width': 4 }, s);
+    el('line', { x1: 290, y1: 320, x2: 950, y2: 320, stroke: C.t, 'stroke-width': 4 }, s);
+    // 축 이름은 가로선 왼쪽에 둔다
+    text(s, 272, 175, `${T.site} 부근 다발지역 선정`, 15, C.r, 700, 'end');
+    text(s, 272, 325, '행정 대응', 15, C.t, 700, 'end');
     for (let y = y0; y <= y1; y++) text(s, x(y), 250, String(y), 16, C.g, 700, 'middle');
     T.selected.forEach((v, j) => { if (v) el('circle', { cx: x(ys[j]), cy: 170, r: 12, fill: C.r }, s); });
     T.events.forEach((e, k) => {
