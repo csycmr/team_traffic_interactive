@@ -196,9 +196,11 @@
         const path = clayPath(cx, cy, i, j);
         if (selected) {
           // 선정된 해: 테라코타 점토 원반 사진. 칸마다 조금씩 돌려 같은 조각이 반복돼 보이지 않게 한다.
+          // 첫 단계(hl 0)에서는 연도 열마다 위에서 아래로 하나씩 빠르게 나타난다.
           const r = 14, rot = ((i * 47 + j * 83) % 360);
-          el('ellipse', { cx: cx + 1.5, cy: cy + 3, rx: 13, ry: 11.5, fill: '#5a4a3e', opacity: .28 }, g);
-          el('image', { href: 'img/clay_disc.png', x: cx - r, y: cy - r, width: r * 2, height: r * 2, transform: `rotate(${rot} ${cx} ${cy})` }, g);
+          const cell = el('g', hl === 0 ? { class: 'clay-pop', style: `animation-delay:${(j * .32 + i * .035).toFixed(3)}s;transform-origin:${cx}px ${cy}px` } : {}, g);
+          el('ellipse', { cx: cx + 1.5, cy: cy + 3, rx: 13, ry: 11.5, fill: '#5a4a3e', opacity: .28 }, cell);
+          el('image', { href: 'img/clay_disc.png', x: cx - r, y: cy - r, width: r * 2, height: r * 2, transform: `rotate(${rot} ${cx} ${cy})` }, cell);
           return;
         }
         el('path', { d: path, fill: '#8c8278', opacity: .32, transform: 'translate(1.5 2.5)' }, g);
@@ -221,13 +223,19 @@
     s.setAttribute('viewBox', '0 0 1000 520');
     const hs = [...D.hotspots].sort((a, b) => b.streak - a.streak);
     text(s, 40, 50, `${D.summary.hotspots}곳 → ${D.summary.repeat3}곳 → ${D.summary.streak5}곳`, 34, C.k, 900);
+    // 점토 원반 한 톤(빨강)의 진하기로 구분: 5년 연속 진한 빨강, 3년 이상 다홍, 나머지 분홍
+    const disc = (cx, cy, r, img, rot) => {
+      el('ellipse', { cx: cx + 1.5, cy: cy + 3, rx: r * .92, ry: r * .82, fill: '#5a4a3e', opacity: .25 }, s);
+      el('image', { href: `img/${img}.png`, x: cx - r, y: cy - r, width: r * 2, height: r * 2, transform: `rotate(${rot} ${cx} ${cy})` }, s);
+    };
     hs.forEach((h, i) => {
       const cx = 60 + (i % 12) * 46, cy = 120 + Math.floor(i / 12) * 46;
-      el('circle', { cx, cy, r: 16, fill: h.streak === D.summary.years.length ? C.r : h.streak >= 3 ? C.y : C.g }, s);
+      const img = h.streak === D.summary.years.length ? 'clay_deep' : h.streak >= 3 ? 'clay_scarlet' : 'clay_pink';
+      disc(cx, cy, 18, img, (i * 53) % 360);
     });
-    [[C.r, `${D.summary.years.length}년 연속 선정 ${D.summary.streak5}곳`], [C.y, `3년 이상 연속 ${D.summary.repeat3}곳`], [C.g, `${D.summary.years[D.summary.years.length - 1]}년 다발지역 ${D.summary.hotspots}곳`]].forEach(([c, l], k) => {
-      el('rect', { x: 640, y: 120 + k * 44, width: 22, height: 22, fill: c }, s);
-      text(s, 674, 138 + k * 44, l, 20, C.k, 700);
+    [['clay_deep', `${D.summary.years.length}년 연속 선정 ${D.summary.streak5}곳`], ['clay_scarlet', `3년 이상 연속 ${D.summary.repeat3}곳`], ['clay_pink', `${D.summary.years[D.summary.years.length - 1]}년 다발지역 ${D.summary.hotspots}곳`]].forEach(([img, l], k) => {
+      disc(652, 131 + k * 44, 13, img, k * 70);
+      text(s, 678, 138 + k * 44, l, 20, C.k, 700);
     });
   }
   function drawKpi() {
@@ -236,22 +244,38 @@
   }
   function drawTimeline() {
     const s = $('#timelineSvg'); s.innerHTML = '';
-    s.setAttribute('viewBox', '0 0 1000 460');
-    const T = D.timeline, ys = D.summary.years;
+    s.setAttribute('viewBox', '0 0 1000 580');
+    const T = D.timeline, ys = D.summary.years, A = T.accidents;
     const y0 = Math.min(ys[0], ...T.events.map(e => e.year)), y1 = Math.max(ys[ys.length - 1], ...T.events.map(e => e.year));
     const x = y => 320 + (y - y0) / Math.max(1, y1 - y0) * 600;
     text(s, 40, 46, '청량리 일대 · 사고 기록과 행정 대응', 24, C.k, 900);
-    el('line', { x1: 290, y1: 170, x2: 950, y2: 170, stroke: C.r, 'stroke-width': 4 }, s);
-    el('line', { x1: 290, y1: 320, x2: 950, y2: 320, stroke: C.t, 'stroke-width': 4 }, s);
     // 축 이름은 가로선 왼쪽에 둔다
-    text(s, 272, 175, `${T.site} 부근 다발지역 선정`, 15, C.r, 700, 'end');
-    text(s, 272, 325, '행정 대응', 15, C.t, 700, 'end');
-    for (let y = y0; y <= y1; y++) text(s, x(y), 250, String(y), 16, C.g, 700, 'middle');
-    T.selected.forEach((v, j) => { if (v) el('circle', { cx: x(ys[j]), cy: 170, r: 12, fill: C.r }, s); });
+    el('line', { x1: 290, y1: 130, x2: 950, y2: 130, stroke: C.r, 'stroke-width': 4 }, s);
+    text(s, 272, 135, `${T.site} 부근 다발지역 선정`, 15, C.r, 700, 'end');
+    T.selected.forEach((v, j) => { if (v) el('circle', { cx: x(ys[j]), cy: 130, r: 12, fill: C.r }, s); });
+    for (let y = y0; y <= y1; y++) text(s, x(y), 190, String(y), 16, C.g, 700, 'middle');
+    // 연도별 사고 수: 고정 경계(청과물시장 보호구역 + 바깥 100m), 한 해씩 센 값
+    const base = 330, vmax = Math.max(...Object.values(A.values));
+    el('line', { x1: 290, y1: base, x2: 950, y2: base, stroke: C.k, 'stroke-width': 1.5, opacity: .5 }, s);
+    text(s, 272, base - 12, '청과물시장 보호구역 주변', 15, C.k, 700, 'end');
+    text(s, 272, base + 8, '고령 보행사고(건)', 15, C.k, 700, 'end');
+    for (let y = y0; y <= y1; y++) {
+      const v = A.values[y];
+      if (v == null) continue;
+      const h = v / vmax * 90;
+      el('rect', { x: x(y) - 16, y: base - h, width: 32, height: h, fill: C.k, opacity: y === 2025 ? .9 : .55 }, s);
+      text(s, x(y), base - h - 8, String(v), 17, C.k, 900, 'middle');
+    }
+    const known = Object.keys(A.values).map(Number), firstKnown = Math.min(...known);
+    if (firstKnown > y0) text(s, (x(y0) + x(firstKnown - 1)) / 2, base - 10, '자료 없음', 14, C.g, 500, 'middle');
+    // 행정 대응
+    el('line', { x1: 290, y1: 420, x2: 950, y2: 420, stroke: C.t, 'stroke-width': 4 }, s);
+    text(s, 272, 425, '행정 대응', 15, C.t, 700, 'end');
     T.events.forEach((e, k) => {
-      el('rect', { x: x(e.year) - 10, y: 310, width: 20, height: 20, fill: C.t }, s);
-      text(s, x(e.year), 400 + (k % 2) * 30, e.label, 15, C.k, 700, 'middle');
+      el('rect', { x: x(e.year) - 10, y: 410, width: 20, height: 20, fill: C.t }, s);
+      text(s, x(e.year), 466 + (k % 2) * 28, e.label, 14, C.k, 700, 'middle');
     });
+    text(s, 40, 560, `* ${A.note}`, 13, C.g, 500);
   }
 
   /* ---------- 2부 차트 ---------- */

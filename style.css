@@ -167,3 +167,9 @@ a{color:inherit}
 .scene-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .img-credit{position:absolute;left:0;right:0;bottom:0;margin:0;padding:.45rem clamp(1rem,3vw,2rem);font-size:.72rem;background:#202020d9;color:var(--p)}
 .img-credit a{color:var(--y)}
+
+/* 매트릭스 점토 원반 등장 */
+.clay-pop{animation:clayPop .32s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes clayPop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.clay-pop{animation:none}}
+.c-pink{color:#D7807D}.c-scarlet{color:#E0533A}.c-deep{color:#961A1E}
