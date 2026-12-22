@@ -193,8 +193,3 @@ a{color:inherit}
 .kpi div:nth-child(2) b.kpi-zoom{animation-delay:.35s}
 @keyframes kpiZoom{from{transform:scale(.02);opacity:0;filter:blur(6px)}25%{opacity:1}to{transform:scale(1);opacity:1;filter:blur(0)}}
 @media (prefers-reduced-motion:reduce){.kpi b.kpi-zoom{animation:none}}
-
-/* 인터랙션: 클레이 영상 배경을 화면 폭 가득 */
-.sim.photo{width:100vw;margin-left:calc(50% - 50vw);border-left:0;border-right:0}
-.sim.photo svg{width:100%;height:auto}
-.video-band{position:relative}.video-credit{position:absolute;left:clamp(1rem,3vw,2rem);bottom:1rem;margin:0;line-height:1.4;font-size:.8rem;font-weight:700;color:#EEEAE0;background:#141414b0;padding:.3rem .6rem}
