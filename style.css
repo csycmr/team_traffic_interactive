@@ -197,3 +197,4 @@ a{color:inherit}
 /* 2장 영상: 로드뷰와 같은 CRT 주사선 */
 .video-band::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000022 2px 3px);mix-blend-mode:multiply}
 .video-band .video-credit{z-index:1}
+.fade-in{animation:fadeIn .8s ease both}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.fade-in{animation:none}}

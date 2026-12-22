@@ -399,6 +399,51 @@
     });
     text(s, 80, 480, `${D.walking_speeds_source}. 개인의 능력을 이 값으로 규정하지 않는다.`, 14, C.g, 500);
   }
+  // 2장: 횡단 현시 359건 중 신호 안에 건널 수 없는 현시(0.88m/s 10건, 0.78m/s 49건)
+  const PHASE_ORDER = (() => { const a = [...Array(359).keys()]; let r = 7; for (let i = a.length - 1; i > 0; i--) { r = (r * 9301 + 49297) % 233280; const j = Math.floor(r / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })();
+  let phaseShown = 0;
+  function drawPhases(n) {
+    const s = $('#phaseSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 640');
+    text(s, 40, 50, '횡단 현시 359건', 26, C.k, 900);
+    text(s, 40, 80, '동대문경찰서 관할 교차로 205곳 신호운영표', 15, C.g, 700);
+    const cols = 24, gap = 32, ox = 52, oy = 128;
+    const red = new Set(PHASE_ORDER.slice(0, n)), before = new Set(PHASE_ORDER.slice(0, phaseShown));
+    for (let i = 0; i < 359; i++) {
+      const cx = ox + (i % cols) * gap, cy = oy + Math.floor(i / cols) * gap;
+      if (red.has(i)) {
+        const fresh = !before.has(i);
+        const g = el('g', fresh ? { class: 'clay-pop', style: `animation-delay:${(PHASE_ORDER.indexOf(i) - phaseShown) * .03}s;transform-origin:${cx}px ${cy}px` } : {}, s);
+        el('image', { href: 'img/clay_deep.png', x: cx - 13, y: cy - 13, width: 26, height: 26, transform: `rotate(${(i * 53) % 360} ${cx} ${cy})` }, g);
+      } else el('circle', { cx, cy, r: 10, fill: '#d6cfc2' }, s);
+    }
+    phaseShown = n;
+    const ly = oy + Math.ceil(359 / cols) * gap + 10;
+    if (n) {
+      el('image', { href: 'img/clay_deep.png', x: ox - 11, y: ly - 11, width: 22, height: 22 }, s);
+      text(s, ox + 20, ly + 6, `녹색신호가 끝나기 전에 횡단을 마칠 수 없는 현시 ${n}건 (초속 ${n === 10 ? '0.88' : '0.78'}m 기준)`, 17, C.k, 700);
+    }
+  }
+  // 2장: 출발 시점별 횡단 미완료(녹색 고정 1,059명 중 25명 / 녹색 점멸 137명 중 100명)
+  function drawStarts(mode) {
+    const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 560');
+    text(s, 40, 50, '출발 시점에 따라 갈린다', 26, C.k, 900);
+    const block = (ox, total, fail, cols, title, sub, seed, anim) => {
+      const g = el('g', anim ? { class: 'fade-in' } : {}, s);
+      text(g, ox, 104, title, 18, C.k, 900); text(g, ox, 128, sub, 15, C.r, 700);
+      const gap = 12, oy = 152;
+      const order = [...Array(total).keys()]; let r = seed;
+      for (let i = order.length - 1; i > 0; i--) { r = (r * 9301 + 49297) % 233280; const j = Math.floor(r / 233280 * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      const bad = new Set(order.slice(0, fail));
+      for (let i = 0; i < total; i++) {
+        const cx = ox + 5 + (i % cols) * gap, cy = oy + Math.floor(i / cols) * gap;
+        if (bad.has(i)) el('image', { href: 'img/clay_deep.png', x: cx - 6.5, y: cy - 6.5, width: 13, height: 13 }, g);
+        else el('circle', { cx, cy, r: 4.6, fill: '#d6cfc2' }, g);
+      }
+    };
+    block(40, 1059, 25, 40, '녹색 고정에 출발 1,059명', '25명 못 건넘 · 약 2.4%', 11, false);
+    if (mode === 'flash') block(600, 137, 100, 12, '녹색 점멸에 출발 137명', '100명 못 건넘 · 약 73%', 5, true);
+    text(s, 40, 530, '한국도로교통공단 연구진, 서울 강북권 횡단보도 11곳 관찰. 점 하나가 보행자 한 명이다.', 14, C.g, 500);
+  }
   function drawTurn() {
     const s = $('#turnSvg'); s.innerHTML = '';
     el('rect', { width: 640, height: 360, fill: C.road }, s);
@@ -746,6 +791,8 @@
       });
       // 장면별 상태
       if (step.dataset.hl != null) drawMatrix(+step.dataset.hl);
+      if (step.dataset.ph != null) drawPhases(+step.dataset.ph);
+      if (step.dataset.st) drawStarts(step.dataset.st);
       if (sec.dataset.stage === 'ch1' && id === 'units') drawUnits(true);
       if (sec.dataset.stage === 'ch1' && id === 'kpi') drawKpi(true);
       if (step.dataset.map) setMapMode(step.dataset.map);
@@ -786,7 +833,7 @@
   fetch(DATA_URL).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(data => {
     D = data;
     bindNumbers(); setCounter(0);
-    drawMatrix(0); drawUnits(); drawKpi(); drawTimeline(); drawSpeed(); drawPict(); drawMap(); drawTypeBars();
+    drawMatrix(0); drawUnits(); drawKpi(); drawTimeline(); drawSpeed(); drawPhases(0); drawStarts('green'); drawPict(); drawMap(); drawTypeBars();
     initSims(); initScrolly(); initRoadviews();
   }).catch(err => {
     console.error('특집 자료 로드 실패', err);
