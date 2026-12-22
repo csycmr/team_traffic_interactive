@@ -194,3 +194,6 @@ a{color:inherit}
 @keyframes kpiZoom{from{transform:scale(.02);opacity:0;filter:blur(6px)}25%{opacity:1}to{transform:scale(1);opacity:1;filter:blur(0)}}
 @media (prefers-reduced-motion:reduce){.kpi b.kpi-zoom{animation:none}}
 .video-band{position:relative}.video-credit{position:absolute;left:clamp(1rem,3vw,2rem);bottom:1rem;margin:0;line-height:1.4;font-size:.8rem;font-weight:700;color:#EEEAE0;background:#141414b0;padding:.3rem .6rem}
+/* 2장 영상: 로드뷰와 같은 CRT 주사선 */
+.video-band::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000022 2px 3px);mix-blend-mode:multiply}
+.video-band .video-credit{z-index:1}
