@@ -79,17 +79,13 @@
 
 <!-- ================= 02 횡단 ================= -->
 <section class="chapter-open dark" id="ch2"><div class="wrap"><span class="ch-num">02</span><h2>횡단 — 신호가 끝났다. 아직 길 위에 있다</h2><p>횡단보도의 시간과 거리는 느린 걸음을 기준으로 짜여 있지 않다.</p></div></section>
-<section class="video-band field" aria-label="현장 취재 영상: 경동시장교차로">
-  <video src="media/field_jaywalk_1m00-1m05.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-  <p class="video-credit">현장 취재 · 경동시장교차로, 2026년 12월</p>
-</section>
 <section class="scrolly light" data-stage="ch2" aria-label="2부 횡단 설명">
   <div class="stage">
-    <div class="scene" data-scene="signal"><svg id="signalSvg" class="chart" role="img" aria-label="보행신호 산정 원리"></svg></div>
+    <div class="scene scene-black scene-video crt" data-scene="field" aria-label="현장 취재 영상: 경동시장교차로"><video id="fieldVideo" src="media/field_jaywalk_1m00-1m05.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video><p class="video-credit">현장 취재 · 경동시장교차로, 2026년 12월</p></div>
     <div class="scene" data-scene="speed"><svg id="speedSvg" class="chart" role="img" aria-label="보행속도 비교 점도표"></svg></div>
   </div>
   <div class="steps">
-    <div class="step" data-scene="signal"><div class="card"><p class="big-copy">보행신호는 "횡단거리 ÷ 산정 보행속도"로 정해진다.</p><p>그렇다면 그 속도보다 느리게 걷는 사람에게 남는 건 무엇일까. <span class="badge verify">지침 원문 확인</span></p></div></div>
+    <div class="step" data-scene="field"><div class="card"><p class="big-copy">보행신호는 "횡단거리 ÷ 산정 보행속도"로 정해진다.</p><p>그렇다면 그 속도보다 느리게 걷는 사람에게 남는 건 무엇일까. <span class="badge verify">지침 원문 확인</span></p></div></div>
     <div class="step" data-scene="speed"><div class="card"><p class="big-copy">고령 보행자 하위 15%는 초속 <span data-bind="speed_elderly_p15">—</span>m, 보행보조기를 쓰는 사람은 <span data-bind="speed_aid">—</span>m.</p><p>일반 보행자 평균은 <span data-bind="speed_general">—</span>m다.</p><p class="small" data-bind="speedSource">—</p></div></div>
   </div>
 </section>

@@ -199,3 +199,6 @@ a{color:inherit}
 .video-band .video-credit{z-index:1}
 .fade-in{animation:fadeIn .8s ease both}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.fade-in{animation:none}}
 .bar-grow{animation:barGrow .7s cubic-bezier(.3,1.2,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}@keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.bar-grow{animation:none}}
+/* 2장 현장 영상 장면: 로드뷰와 같은 CRT 주사선 */
+.scene.crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000022 2px 3px);mix-blend-mode:multiply}
+.scene.crt .video-credit{z-index:1}

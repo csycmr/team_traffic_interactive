@@ -794,7 +794,7 @@
       $$('.scene', sec).forEach(s => s.classList.toggle('on', s.dataset.scene === id));
       active.set(sec, step);
       // 배경 영상: 해당 장면이 켜질 때만 처음부터 재생하고, 벗어나면 멈춘다
-      [['#walkerVideo', 'ch1', 'walker'], ['#nowVideo', 'prologue', 'now']].forEach(([sel, stage, scene]) => {
+      [['#walkerVideo', 'ch1', 'walker'], ['#nowVideo', 'prologue', 'now'], ['#fieldVideo', 'ch2', 'field']].forEach(([sel, stage, scene]) => {
         const v = $(sel); if (!v) return;
         if (sec.dataset.stage === stage && id === scene) { if (v.paused) { v.currentTime = 0; v.play().catch(() => {}); } }
         else v.pause();
@@ -840,7 +840,7 @@
   }
 
   /* ---------- 시작 ---------- */
-  drawSignal(); drawPath(); drawFlow(); drawCycle();
+  drawPath(); drawFlow(); drawCycle();
   fetch(DATA_URL).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(data => {
     D = data;
     bindNumbers(); setCounter(0);
