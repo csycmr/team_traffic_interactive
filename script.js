@@ -194,8 +194,15 @@
       h.selected.forEach((selected, j) => {
         const cx = left + j * cw;
         const path = clayPath(cx, cy, i, j);
+        if (selected) {
+          // 선정된 해: 테라코타 점토 원반 사진. 칸마다 조금씩 돌려 같은 조각이 반복돼 보이지 않게 한다.
+          const r = 14, rot = ((i * 47 + j * 83) % 360);
+          el('ellipse', { cx: cx + 1.5, cy: cy + 3, rx: 13, ry: 11.5, fill: '#5a4a3e', opacity: .28 }, g);
+          el('image', { href: 'img/clay_disc.png', x: cx - r, y: cy - r, width: r * 2, height: r * 2, transform: `rotate(${rot} ${cx} ${cy})` }, g);
+          return;
+        }
         el('path', { d: path, fill: '#8c8278', opacity: .32, transform: 'translate(1.5 2.5)' }, g);
-        el('path', { d: path, fill: selected ? 'url(#clayRed)' : 'url(#clayPale)', stroke: selected ? '#923d36' : '#bab0a2', 'stroke-width': .8 }, g);
+        el('path', { d: path, fill: 'url(#clayPale)', stroke: '#bab0a2', 'stroke-width': .8 }, g);
         el('ellipse', { cx: cx - 3, cy: cy - 3, rx: 5, ry: 2, fill: '#fff', opacity: selected ? .17 : .3, transform: `rotate(-23 ${cx - 3} ${cy - 3})` }, g);
         for (let n = 0; n < 6; n++) {
           const angle = n * 2.4 + i + j * 1.7;
