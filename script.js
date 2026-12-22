@@ -218,29 +218,32 @@
       el('rect', { x: left - cw / 2 + 12, y: top - 7, width: cw * years.length - 24, height: n * rowH + 6, rx: 10, fill: 'none', stroke: C.k, 'stroke-width': 2 }, s);
     }
   }
-  function drawUnits() {
+  function drawUnits(animate = false) {
     const s = $('#unitsSvg'); s.innerHTML = '';
     s.setAttribute('viewBox', '0 0 1000 520');
     const hs = [...D.hotspots].sort((a, b) => b.streak - a.streak);
     text(s, 40, 50, `${D.summary.hotspots}곳 → ${D.summary.repeat3}곳 → ${D.summary.streak5}곳`, 34, C.k, 900);
     // 점토 원반 한 톤(빨강)의 진하기로 구분: 5년 연속 진한 빨강, 3년 이상 다홍, 나머지 분홍
-    const disc = (cx, cy, r, img, rot) => {
-      el('ellipse', { cx: cx + 1.5, cy: cy + 3, rx: r * .92, ry: r * .82, fill: '#5a4a3e', opacity: .25 }, s);
-      el('image', { href: `img/${img}.png`, x: cx - r, y: cy - r, width: r * 2, height: r * 2, transform: `rotate(${rot} ${cx} ${cy})` }, s);
+    const disc = (cx, cy, r, img, rot, parent = s) => {
+      el('ellipse', { cx: cx + 1.5, cy: cy + 3, rx: r * .92, ry: r * .82, fill: '#5a4a3e', opacity: .25 }, parent);
+      el('image', { href: `img/${img}.png`, x: cx - r, y: cy - r, width: r * 2, height: r * 2, transform: `rotate(${rot} ${cx} ${cy})` }, parent);
     };
     hs.forEach((h, i) => {
       const cx = 60 + (i % 12) * 46, cy = 120 + Math.floor(i / 12) * 46;
       const img = h.streak === D.summary.years.length ? 'clay_deep' : h.streak >= 3 ? 'clay_scarlet' : 'clay_pink';
-      disc(cx, cy, 18, img, (i * 53) % 360);
+      // 오른쪽 아래(마지막 점)부터 왼쪽 위(첫 점)까지 차례로 빠르게 나타난다
+      const cell = animate ? el('g', { class: 'clay-pop', style: `animation-delay:${((hs.length - 1 - i) * .028).toFixed(3)}s;transform-origin:${cx}px ${cy}px` }, s) : s;
+      disc(cx, cy, 18, img, (i * 53) % 360, cell);
     });
     [['clay_deep', `${D.summary.years.length}년 연속 선정 ${D.summary.streak5}곳`], ['clay_scarlet', `3년 이상 연속 ${D.summary.repeat3}곳`], ['clay_pink', `${D.summary.years[D.summary.years.length - 1]}년 다발지역 ${D.summary.hotspots}곳`]].forEach(([img, l], k) => {
       disc(652, 131 + k * 44, 13, img, k * 70);
       text(s, 678, 138 + k * 44, l, 20, C.k, 700);
     });
   }
-  function drawKpi() {
+  function drawKpi(animate = false) {
     const r = D.summary.repeat3_cases;
-    $('#kpi').innerHTML = `<div><span class="kpi-label">고령 포함 사고</span><b style="color:${C.k}">${fmt(r.elderly_accidents)}</b><span>건</span></div><div><span class="kpi-label">사망·중상</span><b style="color:${C.r}">${fmt(r.fatal_serious_accidents)}</b><span>건</span></div>`;
+    const z = animate ? ' class="kpi-zoom"' : '';
+    $('#kpi').innerHTML = `<div><span class="kpi-label">고령 포함 사고</span><b${z} style="color:${C.k}">${fmt(r.elderly_accidents)}</b><span>건</span></div><div><span class="kpi-label">사망·중상</span><b${z} style="color:${C.r}">${fmt(r.fatal_serious_accidents)}</b><span>건</span></div>`;
   }
   function drawTimeline() {
     const s = $('#timelineSvg'); s.innerHTML = '';
@@ -289,24 +292,93 @@
     el('rect', { x: 920, y: 310, width: 70, height: 26, fill: C.r, opacity: .35 }, s); text(s, 980, 370, '시간이 모자란다', 18, C.r, 900, 'end');
     text(s, 60, 440, '* 실제 산정 속도와 녹색 고정 시간은 지침 원문·현장 운영값으로 교체', 14, C.g, 500);
   }
+  // 클레이 인형 느낌의 걷는 사람 아이콘(오른쪽을 향해 걷는 옆모습). kind: aid | slow | elder | adult
+  function clayWalker(parent, x, baseY, kind, sc = 1) {
+    const P = {
+      aid:   { stride: 10, lean: 12, hair: 'clayHairGrey', jacket: 'clayJacket', curly: true },
+      slow:  { stride: 15, lean: 7,  hair: 'clayHairGrey', jacket: 'clayJacket', curly: true },
+      elder: { stride: 22, lean: 3,  hair: 'clayHairGrey', jacket: 'clayJacketBrown', curly: true },
+      adult: { stride: 30, lean: 0,  hair: 'clayHairDark', jacket: 'clayJacketNavy', curly: false }
+    }[kind];
+    const g = el('g', { transform: `translate(${x},${baseY}) scale(${sc})`, filter: 'url(#clayTex)' }, parent);
+    el('ellipse', { cx: 4, cy: 2, rx: kind === 'aid' ? 40 : 26, ry: 4.5, fill: '#5a4a3e', opacity: .22 }, g);
+    const leg = (ang, back) => {
+      const lg = el('g', { transform: `rotate(${ang} 0 -44)` }, g);
+      el('rect', { x: -7, y: -46, width: 14, height: 42, rx: 7, fill: 'url(#clayPants)', opacity: back ? .85 : 1 }, lg);
+      el('ellipse', { cx: 4, cy: -3, rx: 11, ry: 6, fill: 'url(#clayShoe)' }, lg);
+    };
+    leg(-P.stride, true); leg(P.stride, false);
+    const body = el('g', { transform: `rotate(${P.lean} 0 -44)` }, g);
+    const arm = (ang, back) => {
+      const ag = el('g', { transform: `rotate(${ang} 0 -76)` }, body);
+      el('rect', { x: -5.5, y: -79, width: 11, height: 34, rx: 5.5, fill: `url(#${P.jacket})`, opacity: back ? .8 : 1 }, ag);
+      el('circle', { cx: 0, cy: -44, r: 5.5, fill: 'url(#claySkin)' }, ag);
+    };
+    if (kind === 'aid') arm(-48, true); else arm(P.stride * 1.1, true);
+    el('rect', { x: -16, y: -84, width: 32, height: 46, rx: 14, fill: `url(#${P.jacket})` }, body);
+    el('path', { d: 'M-6,-83 L2,-72 L9,-83', fill: 'none', stroke: '#00000030', 'stroke-width': 2, 'stroke-linecap': 'round' }, body);
+    el('rect', { x: -5, y: -91, width: 10, height: 9, rx: 4, fill: 'url(#claySkin)' }, body);
+    el('circle', { cx: 2, cy: -103, r: 14, fill: 'url(#claySkin)' }, body);
+    el('circle', { cx: 15, cy: -101, r: 3, fill: '#d99a78' }, body);
+    el('circle', { cx: -2, cy: -101, r: 3.2, fill: '#d99a78' }, body);
+    el('circle', { cx: 9, cy: -105, r: 1.4, fill: '#2a2320' }, body);
+    if (P.curly) {
+      [[-10, -110, 6], [-4, -116, 6.5], [4, -117, 6], [11, -113, 5], [-13, -102, 5.5], [-9, -96, 4.5], [-1, -111, 5]].forEach(([cx, cy, r]) =>
+        el('circle', { cx, cy, r, fill: `url(#${P.hair})` }, body));
+    } else {
+      el('path', { d: 'M-13,-100 Q-14,-119 2,-119 Q15,-119 16,-108 Q6,-112 -3,-108 L-7,-96 Z', fill: `url(#${P.hair})` }, body);
+    }
+    if (kind === 'aid') arm(-52, false); else arm(-P.stride * 1.1, false);
+    if (kind === 'aid') {
+      // 보행보조기(롤레이터): 손잡이에서 앞바퀴까지
+      const f = el('g', {}, g);
+      el('path', { d: 'M24,-56 L32,-56 M28,-56 L24,-6 M28,-56 L44,-6', stroke: '#7d8ea3', 'stroke-width': 4.5, 'stroke-linecap': 'round', fill: 'none' }, f);
+      el('rect', { x: 22, y: -60, width: 13, height: 6, rx: 3, fill: '#3b3f46' }, f);
+      el('circle', { cx: 24, cy: -4, r: 5, fill: '#3b3f46' }, f);
+      el('circle', { cx: 44, cy: -4, r: 5, fill: '#3b3f46' }, f);
+    }
+    return g;
+  }
+  function clayDefs(svg) {
+    const defs = el('defs', {}, svg);
+    const grad = (id, light, dark) => {
+      const g = el('radialGradient', { id, cx: '35%', cy: '28%', r: '80%' }, defs);
+      el('stop', { offset: '0%', 'stop-color': light }, g); el('stop', { offset: '100%', 'stop-color': dark }, g);
+    };
+    grad('claySkin', '#f6d2b4', '#d9a07e'); grad('clayHairGrey', '#f1eee8', '#a8a49d'); grad('clayHairDark', '#7a5640', '#3c281d');
+    grad('clayJacket', '#5b5c60', '#2c2d31'); grad('clayJacketBrown', '#8a6a52', '#54402f'); grad('clayJacketNavy', '#4d6488', '#263752');
+    grad('clayPants', '#4a4b52', '#24252a'); grad('clayShoe', '#4a4a4a', '#1f1f1f');
+    // 손자국 같은 미세한 질감과 살짝 울퉁불퉁한 외곽선
+    const f = el('filter', { id: 'clayTex', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+    el('feTurbulence', { type: 'fractalNoise', baseFrequency: '.9', numOctaves: 2, seed: 3, result: 'n' }, f);
+    el('feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: 1.6, xChannelSelector: 'R', yChannelSelector: 'G', result: 'd' }, f);
+    el('feColorMatrix', { in: 'n', type: 'matrix', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0', result: 'grain' }, f);
+    el('feComposite', { in: 'grain', in2: 'd', operator: 'in', result: 'g2' }, f);
+    const m = el('feMerge', {}, f); el('feMergeNode', { in: 'd' }, m); el('feMergeNode', { in: 'g2' }, m);
+  }
   function drawSpeed() {
-    const s = $('#speedSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 440');
+    const s = $('#speedSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 510');
+    clayDefs(s);
     const vals = D.walking_speeds.map(w => w.value);
     const lo = Math.floor((Math.min(...vals) - .15) * 10) / 10, hi = Math.ceil((Math.max(...vals) + .15) * 10) / 10;
     const x = v => 80 + (v - lo) / (hi - lo) * 840;
+    const AX = 380;
     text(s, 40, 50, '보행속도 (m/s)', 26, C.k, 900);
-    el('line', { x1: 80, y1: 300, x2: 920, y2: 300, stroke: C.k, 'stroke-width': 2 }, s);
-    for (let v = lo; v <= hi + 1e-9; v += .2) { el('line', { x1: x(v), y1: 292, x2: x(v), y2: 308, stroke: C.k }, s); text(s, x(v), 334, v.toFixed(1), 15, C.g, 700, 'middle'); }
+    el('line', { x1: 80, y1: AX, x2: 920, y2: AX, stroke: C.k, 'stroke-width': 2 }, s);
+    for (let v = lo; v <= hi + 1e-9; v += .2) { el('line', { x1: x(v), y1: AX - 8, x2: x(v), y2: AX + 8, stroke: C.k }, s); text(s, x(v), AX + 34, v.toFixed(1), 15, C.g, 700, 'middle'); }
+    const kindOf = { aid: 'aid', elderly_p15: 'slow', elderly: 'elder', general: 'adult' };
     const sorted = [...D.walking_speeds].sort((a, b) => b.value - a.value);
     sorted.forEach((w, i) => {
-      const slow = w.value < 1, ly = i % 2 ? 210 : 150;
+      const slow = w.value < 1, ly = i % 2 ? 268 : 238;
       const an = i === sorted.length - 1 ? 'end' : i === sorted.length - 2 ? 'start' : 'middle';
       const c = slow ? C.r : C.k;
-      el('line', { x1: x(w.value), y1: ly + 12, x2: x(w.value), y2: 288, stroke: c, 'stroke-dasharray': '4 4' }, s);
-      el('circle', { cx: x(w.value), cy: 300, r: 13, fill: c }, s);
-      text(s, x(w.value), ly, `${w.label} ${w.value}`, 19, c, 900, an);
+      const cx = x(w.value);
+      clayWalker(s, cx - (w.key === 'aid' ? 14 : 0), 200, kindOf[w.key] || 'elder', .82);
+      el('line', { x1: cx, y1: ly + 12, x2: cx, y2: AX - 12, stroke: c, 'stroke-dasharray': '4 4' }, s);
+      el('circle', { cx, cy: AX, r: 13, fill: c }, s);
+      text(s, cx, ly, `${w.label} ${w.value}`, 19, c, 900, an);
     });
-    text(s, 80, 400, `${D.walking_speeds_source}. 개인의 능력을 이 값으로 규정하지 않는다.`, 14, C.g, 500);
+    text(s, 80, 480, `${D.walking_speeds_source}. 개인의 능력을 이 값으로 규정하지 않는다.`, 14, C.g, 500);
   }
   function drawTurn() {
     const s = $('#turnSvg'); s.innerHTML = '';
@@ -627,6 +699,8 @@
       });
       // 장면별 상태
       if (step.dataset.hl != null) drawMatrix(+step.dataset.hl);
+      if (sec.dataset.stage === 'ch1' && id === 'units') drawUnits(true);
+      if (sec.dataset.stage === 'ch1' && id === 'kpi') drawKpi(true);
       if (step.dataset.map) setMapMode(step.dataset.map);
       if (sec.dataset.stage === 'prologue') {
         const mode = step.dataset.rv;

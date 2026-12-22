@@ -187,3 +187,9 @@ a{color:inherit}
 
 /* 프롤로그 현재 풍경 영상: 글자가 읽히도록 어둡게 덮는다 */
 .scene[data-scene="now"]::after{content:"";position:absolute;inset:0;background:#00000070;pointer-events:none}
+
+/* 323·177: 먼 뒤에서 점처럼 시작해 천천히 다가와 멈춘다 */
+.kpi b.kpi-zoom{animation:kpiZoom 3s cubic-bezier(.33,0,.2,1) both;transform-origin:50% 60%}
+.kpi div:nth-child(2) b.kpi-zoom{animation-delay:.35s}
+@keyframes kpiZoom{from{transform:scale(.02);opacity:0;filter:blur(6px)}25%{opacity:1}to{transform:scale(1);opacity:1;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){.kpi b.kpi-zoom{animation:none}}
