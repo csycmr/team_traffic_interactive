@@ -424,7 +424,12 @@
     }
   }
   // 2장: 출발 시점별 횡단 미완료(녹색 고정 1,059명 중 25명 / 녹색 점멸 137명 중 100명)
+  let startMode = null;
   function drawStarts(mode) {
+    // 같은 단계가 이어지면 다시 그리지 않는다(점멸 덩어리가 깜빡이지 않게)
+    if (mode === startMode) return;
+    const fadeFlash = startMode === 'green';
+    startMode = mode;
     const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 660');
     text(s, 40, 50, '출발 시점에 따라 갈린다', 26, C.k, 900);
     const block = (ox, total, fail, cols, title, sub, seed, anim) => {
@@ -441,7 +446,7 @@
       }
     };
     block(40, 1059, 25, 40, '녹색 고정에 출발 1,059명', '25명 못 건넘 · 약 2.4%', 11, false);
-    if (mode === 'flash') block(720, 137, 100, 12, '녹색 점멸에 출발 137명', '100명 못 건넘 · 약 73%', 5, true);
+    if (mode === 'flash') block(720, 137, 100, 12, '녹색 점멸에 출발 137명', '100명 못 건넘 · 약 73%', 5, fadeFlash);
     text(s, 40, 640, '한국도로교통공단 연구진, 서울 강북권 횡단보도 11곳 관찰. 점 하나가 보행자 한 명이다.', 14, C.g, 500);
   }
   function drawTurn() {
