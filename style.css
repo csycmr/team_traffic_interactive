@@ -72,7 +72,7 @@ a{color:inherit}
 .counter-year{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:900;letter-spacing:.04em}
 .counter-row{display:flex;gap:1.6rem;justify-content:flex-end;align-items:baseline}
 .counter-row b{font-size:clamp(3.4rem,10vw,7.5rem);font-weight:900;line-height:1;color:var(--y);font-variant-numeric:tabular-nums}
-.counter-row #cDeath{color:var(--r)}
+.counter-strip{display:flex;gap:.35rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.8rem}.counter-strip span{font-size:.8rem;font-weight:800;padding:.2rem .45rem;border-radius:.3rem;border:1px solid #fff4;color:#fff6;font-variant-numeric:tabular-nums}.counter-strip span.on{background:var(--y);border-color:var(--y);color:#111;text-shadow:none}.counter-strip span.off{border-style:dashed}
 .counter-row span{font-size:1rem;font-weight:700;margin-left:.2rem}
 
 /* 챕터 표지 */
@@ -148,7 +148,7 @@ a{color:inherit}
   .card{width:100%}
   .chart{width:100vw;height:62vh}
   .counter{left:1rem;right:1rem;text-align:left;bottom:8vh}
-  .counter-row{justify-content:flex-start}
+  .counter-row,.counter-strip{justify-content:flex-start}
   .pict{gap:2px}
 }
 @media (prefers-reduced-motion:reduce){

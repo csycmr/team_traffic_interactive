@@ -35,9 +35,9 @@
       <div class="counter" id="counter" aria-live="polite">
         <div class="counter-year" id="cYear">—</div>
         <div class="counter-row">
-          <div><b id="cAcc">—</b><span>건의 사고</span></div>
-          <div><b id="cDeath">—</b><span>명 사망</span></div>
+          <div><b id="cYears">—</b><span>번째 다발지역 명단</span></div>
         </div>
+        <div class="counter-strip" id="cStrip" aria-hidden="true"></div>
       </div>
     </div>
     <div class="scene scene-night" data-scene="night" role="img" aria-label="2021년 9월 30일. 경동시장 인근 도로 사진의 구도를 참고한 AI 재구성 일러스트. 실제 사고 장소를 특정한 그림은 아님">
@@ -190,7 +190,7 @@
     <div class="scene scene-roadview" data-scene="rv2"><div id="roadview2" class="roadview"></div><div class="rv-fallback" id="rvFallback2" hidden><div class="rv-fallback-art" aria-hidden="true"></div><p class="rv-reason"></p></div><div class="rv-ui" aria-hidden="true"><span>카카오맵 로드뷰 360°</span><span>경동시장사거리</span></div></div>
   </div>
   <div class="steps">
-    <div class="step" data-scene="rv2"><div class="card dark"><p class="kicker">다시, 경동시장사거리</p><p class="big-copy">위험한 자리는 이미 알려져 있다.</p><p>기록된 사고 <b class="y" data-bind="anchorAcc">—</b>건, 사망 <b class="r" data-bind="anchorDead">—</b>명. <span data-bind="anchorStreak">—</span>년 연속 명단. 보호구역 경계는 <span data-bind="anchorNearest">—</span>m 밖.</p></div></div>
+    <div class="step" data-scene="rv2"><div class="card dark"><p class="kicker">다시, 경동시장사거리</p><p class="big-copy">위험한 자리는 이미 알려져 있다.</p><p><span data-bind="anchorStreak">—</span>년 연속 명단. <span data-bind="latestFrom">—</span>~<span data-bind="latestYear">—</span>년 선정 자료에 기록된 사고 <b class="y" data-bind="latestAcc">—</b>건, 사망 <b class="r" data-bind="latestDead">—</b>명. 보호구역 경계는 <span data-bind="anchorNearest">—</span>m 밖.</p></div></div>
     <div class="step" data-scene="rv2"><div class="card dark"><p class="display y">보호도 그 자리에서<br>시작해야 한다.</p></div></div>
     <div class="step" data-scene="rv2"><div class="card dark"><p class="big-copy">서로 다른 걸음이<br>모두 안전할 수 있도록.</p></div></div>
   </div>

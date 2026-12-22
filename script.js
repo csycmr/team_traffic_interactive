@@ -58,7 +58,7 @@
 
   /* ---------- 데이터 ---------- */
   let D = null;
-  const series = { years: [], cumAcc: [], cumDead: [] };
+  const series = { years: [] };
 
   function bindNumbers() {
     const a = D.anchor, sm = D.summary, cr = D.crossing, cs = D.case_2021;
@@ -69,7 +69,7 @@
     const pct = r => `${r.type}(${r.percent}%)`;
     const T = D.timeline;
     const v = {
-      anchorName: a.name, anchorAcc: a.accidents, anchorDead: a.deaths, anchorYears: a.years_recorded, anchorYearsTotal: a.years_total,
+      anchorName: a.name, ...latestRecord(a.series), anchorYears: a.years_recorded, anchorYearsTotal: a.years_total,
       anchorNearest: a.nearest_zone_m, anchorNearestName: a.nearest_zone_name, anchorStreak: a.streak,
       anchorStreakFrom: String(lastYear - a.streak + 1), lastYear: String(lastYear), yearsN: sm.years.length, repeatMin: 3,
       hotspots: sm.hotspots, repeat3: sm.repeat3, repeat3OutZone: sm.repeat3_out_zone, streak5: sm.streak5, zones: sm.zones,
@@ -91,20 +91,27 @@
     $('#planList').innerHTML = D.plan_2021.items.map(p => `<li><b>${p.type}</b> ${p.target ? p.target + ' ' : ''}${p.count}곳</li>`).join('');
     const srcs = [...Object.values(D.sources), D.walking_speeds_source, D.crossing.source, `${cs.source} — 기사에 없는 내용은 쓰지 않았다`, `${D.crossing_share.label}: ${D.crossing_share.source}`];
     $('#sourceList').innerHTML = srcs.map(t => `<li>${t}</li>`).join('');
-    let ca = 0, cd2 = 0;
+    // 2021년 이후 선정 자료의 사고건수는 최근 3년 합계라 해마다 겹친다. 연도별로 더하지 않고 명단 등재만 쌓는다.
     for (const r of a.series) {
       if (r.year === 2018) continue;
-      ca += r.accidents || 0; cd2 += r.deaths || 0;
-      series.years.push(r); series.cumAcc.push(ca); series.cumDead.push(cd2);
+      series.years.push(r);
     }
+  }
+
+  // 가장 최근 선정 자료 한 건만 쓴다(최근 3년 집계, 합산하지 않음).
+  function latestRecord(rows) {
+    const r = [...rows].reverse().find(x => x.accidents != null);
+    if (!r) return {};
+    return { latestFrom: String(r.year - 2), latestYear: String(r.year), latestAcc: r.accidents, latestDead: r.deaths };
   }
 
   /* ---------- 카운터 ---------- */
   function setCounter(i) {
     const r = series.years[i]; if (!r) return;
     $('#cYear').textContent = r.year;
-    $('#cAcc').textContent = series.cumAcc[i];
-    $('#cDeath').textContent = series.cumDead[i];
+    $('#cYears').textContent = series.years.slice(0, i + 1).filter(x => x.accidents != null).length;
+    $('#cStrip').innerHTML = series.years.map((x, j) =>
+      `<span class="${j <= i ? (x.accidents != null ? 'on' : 'off') : ''}">${x.year}</span>`).join('');
   }
 
   /* ---------- 카카오 로드뷰 ---------- */
