@@ -666,7 +666,7 @@
   }
 
   /* ---------- 시작 ---------- */
-  drawSignal(); drawTurn(); drawPath(); drawFlow(); drawCycle();
+  drawSignal(); drawPath(); drawFlow(); drawCycle();
   fetch(DATA_URL).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(data => {
     D = data;
     bindNumbers(); setCounter(0);

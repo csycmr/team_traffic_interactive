@@ -93,7 +93,7 @@ a{color:inherit}
 /* 차트 공통 */
 .chart{width:min(1100px,96vw);height:min(78vh,620px)}
 .small-chart{width:100%;height:auto}
-.chart text,.map text{font-family:"Noto Sans KR",sans-serif}
+.chart text,.map text{font-family:"AliceDigitalLearning","Noto Sans KR",sans-serif}
 .map{width:100%;height:100%}
 .map-legend{position:absolute;left:clamp(1rem,3vw,2rem);bottom:1.2rem;display:flex;gap:1rem;font-size:.78rem;font-weight:700;background:#EEEAE0e0;padding:.35rem .7rem}
 .map-legend i{display:inline-block;width:.8rem;height:.8rem;margin-right:.3rem;vertical-align:-1px}
@@ -173,3 +173,14 @@ a{color:inherit}
 @keyframes clayPop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.clay-pop{animation:none}}
 .c-pink{color:#D7807D}.c-scarlet{color:#E0533A}.c-deep{color:#961A1E}
+
+/* 횡단 영상 띠 */
+.video-band{background:var(--k);line-height:0}
+.video-band video{display:block;width:100%;max-height:100vh;object-fit:cover}
+
+/* 라이트 스크롤 장: 본문 그래픽을 왼쪽에 두고 오른쪽 스크롤 카드와 겹치지 않게 한다(1장 매트릭스와 같은 그리드) */
+@media(min-width:901px){
+  .scrolly.light .scene:not(.scene-video):not(.scene-img){justify-content:flex-start;padding-left:clamp(1rem,3vw,4rem)}
+  .scrolly.light .scene > .chart,.scrolly.light .scene > .kpi{width:min(1060px,calc(100vw - 660px));flex:none}
+  .scrolly.light .scene > .map{width:calc(100vw - 620px);flex:none}
+}
