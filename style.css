@@ -184,3 +184,6 @@ a{color:inherit}
   .scrolly.light .scene > .chart,.scrolly.light .scene > .kpi{width:min(1060px,calc(100vw - 660px));flex:none}
   .scrolly.light .scene > .map{width:calc(100vw - 620px);flex:none}
 }
+
+/* 프롤로그 현재 풍경 영상: 글자가 읽히도록 어둡게 덮는다 */
+.scene[data-scene="now"]::after{content:"";position:absolute;inset:0;background:#00000070;pointer-events:none}

@@ -619,17 +619,12 @@
       const id = step.dataset.scene;
       $$('.scene', sec).forEach(s => s.classList.toggle('on', s.dataset.scene === id));
       active.set(sec, step);
-      const walkerVideo = $('#walkerVideo');
-      if (walkerVideo) {
-        if (sec.dataset.stage === 'ch1' && id === 'walker') {
-          if (walkerVideo.paused) {
-            walkerVideo.currentTime = 0;
-            walkerVideo.play().catch(() => {});
-          }
-        } else {
-          walkerVideo.pause();
-        }
-      }
+      // 배경 영상: 해당 장면이 켜질 때만 처음부터 재생하고, 벗어나면 멈춘다
+      [['#walkerVideo', 'ch1', 'walker'], ['#nowVideo', 'prologue', 'now']].forEach(([sel, stage, scene]) => {
+        const v = $(sel); if (!v) return;
+        if (sec.dataset.stage === stage && id === scene) { if (v.paused) { v.currentTime = 0; v.play().catch(() => {}); } }
+        else v.pause();
+      });
       // 장면별 상태
       if (step.dataset.hl != null) drawMatrix(+step.dataset.hl);
       if (step.dataset.map) setMapMode(step.dataset.map);
