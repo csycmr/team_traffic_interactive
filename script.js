@@ -515,33 +515,42 @@
       this.build(); this.reset();
     }
     build() {
-      const s = el('svg', { viewBox: '0 0 1000 380', role: 'img', 'aria-label': `${this.dist}m 횡단보도를 건너는 모의 화면` });
-      this.root.appendChild(s); this.svg = s;
-      el('rect', { width: 1000, height: 380, fill: '#1c1c1b' }, s);
-      for (let x = 0, i = 0; x < 1000; i++) { const w = 50 + (i * 37) % 60, h = 80 + (i * 53) % 140; el('rect', { x, y: 270 - h, width: w - 4, height: h, fill: '#262624' }, s); x += w; }
-      el('rect', { x: 0, y: 270, width: 1000, height: 110, fill: '#2f2f2c' }, s);
-      this.X0 = 130; this.X1 = 870;
-      el('rect', { x: 0, y: 300, width: this.X0, height: 80, fill: C.side }, s);
-      el('rect', { x: this.X1, y: 300, width: 1000 - this.X1, height: 80, fill: C.side }, s);
-      for (let i = 0; i < 15; i++) el('rect', { x: this.X0 + 8 + i * 49.5, y: 300, width: 26, height: 22, fill: C.p, opacity: .85 }, s);
-      text(s, this.X0, 350, '0m', 16, C.g, 700); text(s, this.X1, 350, `${this.dist}m`, 16, C.g, 700, 'end');
+      // 배경: 클레이 영상(video_04, 6~7초 장면)에서 사람을 지운 횡단보도. 오른쪽 끝 인도·신호등은 왼쪽을 좌우 반전해 이어 붙였다.
+      const VW = 2260, VH = 1080;
+      const s = el('svg', { viewBox: `0 0 ${VW} ${VH}`, role: 'img', 'aria-label': `${this.dist}m 횡단보도를 건너는 모의 화면` });
+      this.root.appendChild(s); this.svg = s; this.root.classList.add('photo');
+      el('image', { href: 'img/crossing_bg.jpg', x: 0, y: 0, width: VW, height: VH, preserveAspectRatio: 'xMidYMid slice' }, s);
+      this.X0 = 230; this.X1 = 2030; this.FOOT = 942;
+      // 신호등 램프 덮개(왼쪽·오른쪽): 빨간불은 붉게 밝히고, 초록불은 끄거나 깜박인다
+      this.redOn = []; this.greenOff = [];
+      for (const dx of [0, 1730]) {
+        this.redOn.push(el('rect', { x: 250 + dx, y: 110, width: 60, height: 95, rx: 10, fill: '#ff2a1f', opacity: 0, style: 'mix-blend-mode:screen' }, s));
+        this.greenOff.push(el('rect', { x: 245 + dx, y: 220, width: 67, height: 95, rx: 10, fill: '#141414', opacity: 0 }, s));
+      }
+      const clk = el('g', { transform: 'translate(450,250)' }, s);
+      el('rect', { x: -78, y: -70, width: 156, height: 116, rx: 18, fill: '#141414', opacity: .82 }, clk);
+      this.clock = text(clk, 0, 10, String(this.green), 76, C.y, 900, 'middle');
+      text(clk, 0, 38, '초', 22, '#EEEAE0', 700, 'middle');
+      const lbl = (x, t, an) => { const n = text(s, x, 1058, t, 34, '#EEEAE0', 900, an); n.setAttribute('stroke', '#141414'); n.setAttribute('stroke-width', 8); n.setAttribute('paint-order', 'stroke'); };
+      lbl(this.X0, '0m', 'start'); lbl(this.X1, `${this.dist}m`, 'end');
       this.island = el('g', { opacity: 0 }, s);
-      el('rect', { x: (this.X0 + this.X1) / 2 - 40, y: 286, width: 80, height: 18, rx: 4, fill: C.t }, this.island);
-      text(this.island, (this.X0 + this.X1) / 2, 360, '보행섬', 18, C.t, 900, 'middle');
-      this.car = el('g', {}, s); sideCar(this.car, 0, 0, 130, 56, '#111');
-      this.carShade = el('rect', { x: 0, y: -56, width: 130, height: 34, fill: C.r, opacity: 0 }, this.car);
-      // 신호등·시계
-      el('rect', { x: 30, y: 40, width: 70, height: 130, rx: 10, fill: '#111', stroke: '#444' }, s);
-      this.lr = el('circle', { cx: 65, cy: 78, r: 22 }, s); this.lg = el('circle', { cx: 65, cy: 134, r: 22 }, s);
-      this.clock = text(s, 65, 212, String(this.green), 34, C.y, 900, 'middle');
-      text(s, 65, 236, '초', 14, C.g, 700, 'middle');
-      this.walkG = el('g', {}, s);
+      el('rect', { x: (this.X0 + this.X1) / 2 - 90, y: 905, width: 180, height: 34, rx: 8, fill: C.t, opacity: .9 }, this.island);
+      const it = text(this.island, (this.X0 + this.X1) / 2, 890, '보행섬', 40, '#EEEAE0', 900, 'middle'); it.setAttribute('stroke', '#141414'); it.setAttribute('stroke-width', 8); it.setAttribute('paint-order', 'stroke');
+      // 장바구니 캐리어(인터랙션 B·C)와 할아버지(영상에서 오려 낸 10장짜리 걸음 동작)
+      this.cartG = el('g', {}, s);
+      if (this.cart) this.drawCart(this.cartG);
+      this.walker = el('svg', { width: 360, height: 620, viewBox: '0 0 180 310', overflow: 'hidden' }, s);
+      el('image', { href: 'img/grandpa_walk.webp', x: 0, y: 0, width: 1800, height: 310 }, this.walker);
+      this.walkG = el('g', {}, s); // 예전 그림 자리(사용 안 함)
       this.bracket = el('g', { opacity: 0 }, s);
-      this.bLine = el('line', { y1: 210, y2: 210, x2: this.X1, stroke: C.r, 'stroke-width': 4 }, this.bracket);
-      this.bL = el('line', { y1: 196, y2: 224, stroke: C.r, 'stroke-width': 4 }, this.bracket);
-      el('line', { x1: this.X1, x2: this.X1, y1: 196, y2: 224, stroke: C.r, 'stroke-width': 4 }, this.bracket);
-      this.bText = text(this.bracket, 0, 186, '', 34, C.r, 900, 'middle');
-      this.lpiTag = text(s, 500, 60, '', 22, C.y, 900, 'middle');
+      this.bLine = el('line', { y1: 1005, y2: 1005, x2: this.X1, stroke: C.r, 'stroke-width': 8 }, this.bracket);
+      this.bL = el('line', { y1: 982, y2: 1028, stroke: C.r, 'stroke-width': 8 }, this.bracket);
+      el('line', { x1: this.X1, x2: this.X1, y1: 982, y2: 1028, stroke: C.r, 'stroke-width': 8 }, this.bracket);
+      this.bText = text(this.bracket, 0, 968, '', 56, C.r, 900, 'middle');
+      this.bText.setAttribute('stroke', '#EEEAE0'); this.bText.setAttribute('stroke-width', 10); this.bText.setAttribute('paint-order', 'stroke');
+      this.lpiTag = text(s, VW / 2, 120, '', 46, C.y, 900, 'middle');
+      this.lpiTag.setAttribute('stroke', '#141414'); this.lpiTag.setAttribute('stroke-width', 10); this.lpiTag.setAttribute('paint-order', 'stroke');
+      this.car = el('g', {}, s); this.carShade = el('rect', {}, this.car);
       // 조작부
       const bar = document.createElement('div'); bar.className = 'sim-bar'; this.root.appendChild(bar);
       if (this.mode !== 'C') {
@@ -563,6 +572,25 @@
       bar.appendChild(this.resetBtn);
       this.msg = document.createElement('p'); this.msg.className = 'msg'; this.msg.setAttribute('aria-live', 'polite'); this.msg.id = 'tapHelp' + this.mode;
       bar.appendChild(this.msg);
+    }
+    drawCart(g) {
+      // 클레이 느낌의 두 바퀴 장바구니 캐리어: 할아버지 뒤(왼쪽)에서 끌려 온다. 좌표는 발 위치 기준 상대값
+      const defs = el('defs', {}, g);
+      const grad = (id, a, b) => { const r = el('radialGradient', { id, cx: '35%', cy: '30%', r: '80%' }, defs); el('stop', { offset: '0%', 'stop-color': a }, r); el('stop', { offset: '100%', 'stop-color': b }, r); };
+      grad('cartBag' + this.mode, '#e0674a', '#9c3524'); grad('cartWheel' + this.mode, '#4a4a4a', '#151515');
+      this.cartInner = el('g', {}, g);
+      const c = this.cartInner;
+      el('ellipse', { cx: -150, cy: 6, rx: 70, ry: 10, fill: '#000', opacity: .22 }, c);
+      // 바퀴(-170,-28)에서 할아버지 뒤쪽 손(-55,-195)까지 기울어진 손잡이를 따라 장바구니를 세운다
+      const L = Math.hypot(115, 167), ang = Math.atan2(115, 167) * 180 / Math.PI;
+      const body = el('g', { transform: `translate(-170,-28) rotate(${ang.toFixed(1)})` }, c);
+      el('rect', { x: -66, y: -176, width: 96, height: 150, rx: 30, fill: `url(#cartBag${this.mode})` }, body);
+      el('rect', { x: -58, y: -168, width: 80, height: 20, rx: 10, fill: '#ffffff', opacity: .18 }, body);
+      for (let i = 0; i < 3; i++) el('line', { x1: -64, x2: 28, y1: -130 + i * 36, y2: -130 + i * 36, stroke: '#7a2616', 'stroke-width': 4, opacity: .4 }, body);
+      el('line', { x1: 0, y1: 0, x2: 0, y2: -L, stroke: '#8f9aa6', 'stroke-width': 9, 'stroke-linecap': 'round' }, body);
+      el('rect', { x: -14, y: -L - 8, width: 28, height: 14, rx: 7, fill: '#3b3f46' }, body);
+      el('circle', { cx: 0, cy: 0, r: 26, fill: `url(#cartWheel${this.mode})` }, body);
+      el('circle', { cx: 0, cy: 0, r: 9, fill: '#9a9a9a' }, body);
     }
     setOpts(set) { this.opts = set; this.island.setAttribute('opacity', set.has('island') ? 1 : 0); this.reset(); }
     reset() {
@@ -654,25 +682,25 @@
     render() {
       const sig = Math.max(0, this.signal - this.t);
       const red = this.t >= this.signal && !this.waitUntil;
-      const flash = !red && sig < this.signal * .6;
-      this.lr.setAttribute('fill', red ? C.r : '#333');
-      this.lg.setAttribute('fill', red ? '#333' : '#4caf50');
-      this.lg.setAttribute('opacity', flash && Math.floor(performance.now() / 300) % 2 ? .25 : 1);
+      const flash = !red && sig < this.signal * .3 && Math.floor(performance.now() / 300) % 2;
+      this.redOn.forEach(r => r.setAttribute('opacity', red ? .75 : 0));
+      this.greenOff.forEach(r => r.setAttribute('opacity', red ? .82 : flash ? .7 : 0));
       this.clock.textContent = this.waitUntil ? '–' : Math.ceil(sig);
       const x = this.X0 + (this.pos / this.dist) * (this.X1 - this.X0);
-      this.walkG.innerHTML = ''; elder(this.walkG, x, 300, 2.6, C.y, { cart: this.cart });
+      // 걸음 동작: 움직인 거리에 맞춰 10장을 넘긴다(한 주기 ≈ 125단위). 멈춰 있으면 두 발을 모은 장면
+      const moving = this.running && !this.waitUntil && this.pos < this.dist;
+      const frame = moving ? Math.floor(((x - this.X0) / 12.5)) % 10 : 9;
+      this.walker.setAttribute('viewBox', `${frame * 180} 0 180 310`);
+      this.walker.setAttribute('x', x - 162); this.walker.setAttribute('y', this.FOOT - 614);
+      if (this.cartInner) this.cartInner.setAttribute('transform', `translate(${x},${this.FOOT}) rotate(${moving ? Math.sin(x / 40) * 1.5 : 0})`);
       const showB = this.done && !(this.dist - this.pos < .05) || (this.mode === 'A' && this.endedOnce);
       this.bracket.setAttribute('opacity', showB ? 1 : 0);
       if (showB) {
-        const x1 = x + (this.cart ? 66 : 38);
+        const x1 = x + 70;
         this.bLine.setAttribute('x1', x1); this.bL.setAttribute('x1', x1); this.bL.setAttribute('x2', x1);
-        this.bText.setAttribute('x', Math.min((x1 + this.X1) / 2, 820));
+        this.bText.setAttribute('x', Math.min((x1 + this.X1) / 2, 1900));
         this.bText.textContent = `${(this.leftAtRed ?? this.dist - this.pos).toFixed(1)}m 남음`;
       }
-      // 차량: 오른쪽 차로에서 대기, 신호가 바뀌면 조금 다가온다(충돌 장면은 그리지 않는다)
-      const carX = red ? 900 : 930;
-      this.car.setAttribute('transform', `translate(${carX},290)`);
-      this.carShade.setAttribute('opacity', red && this.mode === 'B' ? .35 : 0);
     }
   }
 
