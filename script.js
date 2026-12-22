@@ -525,8 +525,62 @@
     };
     requestAnimationFrame(step);
   }
+  /* ---------- 3부 확대 장면: 카카오맵 ---------- */
+  // 서울 전체 장면은 SVG 지도를 쓰고, 경동시장교차로 확대 장면만 실제 지도(카카오맵) 위에 원자료 경계를 얹는다.
+  const kz = { ready: false, failed: false, map: null };
+  function kOverlay(lat, lng, html, z = 3) {
+    return new kakao.maps.CustomOverlay({ map: kz.map, position: new kakao.maps.LatLng(lat, lng), content: html, xAnchor: .5, yAnchor: .5, zIndex: z });
+  }
+  function initKakaoZoom() {
+    if (kz.ready || kz.failed) return kz.ready;
+    if (!window.kakao || !kakao.maps || !kakao.maps.load) { kz.failed = true; return false; }
+    kakao.maps.load(() => {
+      try {
+        const a = D.anchor, Z = D.zoom_zones;
+        const ll = (lat, lng) => new kakao.maps.LatLng(lat, lng);
+        kz.map = new kakao.maps.Map($('#kmap'), { center: ll(a.lat + .0012, a.lng + .0022), level: 4, draggable: false, scrollwheel: false, disableDoubleClickZoom: true, keyboardShortcuts: false });
+        kz.map.setZoomable(false);
+        // 보호구역 경계(원자료)와 시설 위치
+        for (const z of Z.zones) {
+          const focus = z.name === Z.focus;
+          for (const r of z.rings) new kakao.maps.Polygon({ map: kz.map, path: r.map(([la, ln]) => ll(la, ln)), strokeWeight: focus ? 3 : 2, strokeColor: '#2f7d77', strokeOpacity: .9, fillColor: '#438B85', fillOpacity: focus ? .45 : .3 });
+          kOverlay(z.lat, z.lng, `<div class="kz-fac${focus ? ' focus' : ''}"><i></i><span>${z.name}</span></div>`, focus ? 5 : 4);
+        }
+        // 다발지역(2025)과 3년 이상 연속
+        for (const h of D.hotspots) {
+          kOverlay(h.lat, h.lng, `<div class="kz-hot${h.streak >= 3 ? ' rep' : ''}"></div>`, 3);
+        }
+        // 교차로 → 가장 가까운 경동요양병원 보호구역 경계(원자료 기준 최단점)
+        const fz = Z.zones.find(z => z.name === Z.focus);
+        if (fz) {
+          const kx = Math.cos(a.lat * Math.PI / 180);
+          const toXY = ([la, ln]) => [(ln - a.lng) * kx, la - a.lat];
+          let best = null;
+          for (const r of fz.rings) for (let i = 0; i < r.length - 1; i++) {
+            const [x1, y1] = toXY(r[i]), [x2, y2] = toXY(r[i + 1]);
+            const dx = x2 - x1, dy = y2 - y1, t = Math.max(0, Math.min(1, -(x1 * dx + y1 * dy) / (dx * dx + dy * dy || 1)));
+            const px = x1 + t * dx, py = y1 + t * dy, dd = Math.hypot(px, py);
+            if (!best || dd < best.d) best = { d: dd, lat: a.lat + py, lng: a.lng + px / kx };
+          }
+          if (best) new kakao.maps.Polyline({ map: kz.map, path: [ll(a.lat, a.lng), ll(best.lat, best.lng)], strokeWeight: 3, strokeColor: '#202020', strokeOpacity: .9, strokeStyle: 'shortdash' });
+        }
+        kOverlay(a.lat, a.lng, `<div class="kz-anchor"><i></i><span>${a.name}</span></div>`, 6);
+        kz.ready = true;
+        if (map.mode === 'zoom') showKakaoZoom(true);
+      } catch (e) { kz.failed = true; }
+    });
+    return false;
+  }
+  function showKakaoZoom(on) {
+    const k = $('#kmap'); if (!k) return;
+    k.classList.toggle('on', on && kz.ready);
+    $('#mapSvg').style.opacity = on && kz.ready ? 0 : 1;
+    if (on && kz.ready) { kz.map.relayout(); kz.map.setCenter(new kakao.maps.LatLng(D.anchor.lat + .0012, D.anchor.lng + .0022)); }
+  }
   function setMapMode(mode) {
     if (map.mode === mode) return; map.mode = mode;
+    if (mode === 'zoom') initKakaoZoom();
+    showKakaoZoom(mode === 'zoom');
     const L = map.layers;
     L.hot.style.opacity = mode === 'zones' ? 0 : 1;
     L.ring.style.opacity = mode === 'repeat' || mode === 'zoom' ? 1 : 0;
