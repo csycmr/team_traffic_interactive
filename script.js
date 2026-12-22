@@ -425,24 +425,24 @@
   }
   // 2장: 출발 시점별 횡단 미완료(녹색 고정 1,059명 중 25명 / 녹색 점멸 137명 중 100명)
   function drawStarts(mode) {
-    const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 560');
+    const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 660');
     text(s, 40, 50, '출발 시점에 따라 갈린다', 26, C.k, 900);
     const block = (ox, total, fail, cols, title, sub, seed, anim) => {
       const g = el('g', anim ? { class: 'fade-in' } : {}, s);
-      text(g, ox, 104, title, 18, C.k, 900); text(g, ox, 128, sub, 15, C.r, 700);
-      const gap = 12, oy = 152;
+      text(g, ox, 104, title, 20, C.k, 900); text(g, ox, 130, sub, 17, C.r, 700);
+      const gap = 16, oy = 160;
       const order = [...Array(total).keys()]; let r = seed;
       for (let i = order.length - 1; i > 0; i--) { r = (r * 9301 + 49297) % 233280; const j = Math.floor(r / 233280 * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
       const bad = new Set(order.slice(0, fail));
       for (let i = 0; i < total; i++) {
-        const cx = ox + 5 + (i % cols) * gap, cy = oy + Math.floor(i / cols) * gap;
-        if (bad.has(i)) el('image', { href: 'img/clay_deep.png', x: cx - 6.5, y: cy - 6.5, width: 13, height: 13 }, g);
-        else el('circle', { cx, cy, r: 4.6, fill: '#d6cfc2' }, g);
+        const cx = ox + 7 + (i % cols) * gap, cy = oy + Math.floor(i / cols) * gap;
+        if (bad.has(i)) el('image', { href: 'img/clay_deep.png', x: cx - 8.5, y: cy - 8.5, width: 17, height: 17 }, g);
+        else el('circle', { cx, cy, r: 6.2, fill: '#d6cfc2' }, g);
       }
     };
     block(40, 1059, 25, 40, '녹색 고정에 출발 1,059명', '25명 못 건넘 · 약 2.4%', 11, false);
-    if (mode === 'flash') block(600, 137, 100, 12, '녹색 점멸에 출발 137명', '100명 못 건넘 · 약 73%', 5, true);
-    text(s, 40, 530, '한국도로교통공단 연구진, 서울 강북권 횡단보도 11곳 관찰. 점 하나가 보행자 한 명이다.', 14, C.g, 500);
+    if (mode === 'flash') block(720, 137, 100, 12, '녹색 점멸에 출발 137명', '100명 못 건넘 · 약 73%', 5, true);
+    text(s, 40, 640, '한국도로교통공단 연구진, 서울 강북권 횡단보도 11곳 관찰. 점 하나가 보행자 한 명이다.', 14, C.g, 500);
   }
   function drawTurn() {
     const s = $('#turnSvg'); s.innerHTML = '';
