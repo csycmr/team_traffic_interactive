@@ -627,7 +627,7 @@
       const IW = .054, iv0 = .06, iv1 = .94;
       const iq = (u0, u1, v0, v1, attrs) => el('polygon', Object.assign({ points: [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map(p => p.map(n => n.toFixed(1)).join(',')).join(' ') }, attrs), this.island);
       iq(.5 - IW, .5 + IW, iv0, iv1, { fill: '#c2571c' });
-      { const [x1, y1] = P(.5, iv0), [x2, y2] = P(.5, iv1); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, this.island); }
+      for (let i = 1; i < 3; i++) { const u = .5 - IW + 2 * IW * i / 3; const [x1, y1] = P(u, iv0), [x2, y2] = P(u, iv1); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, this.island); } // 보도블록 3×3
       for (let j = 1; j < 3; j++) { const v = iv0 + (iv1 - iv0) * j / 3; const [x1, y1] = P(.5 - IW, v), [x2, y2] = P(.5 + IW, v); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, this.island); }
       for (const u of [.5 - IW, .5 + IW]) { const [x1, y1] = P(u, iv0), [x2, y2] = P(u, iv1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 5 }, this.island); }
       { const [x1, y1] = P(.5 - IW, iv0), [x2, y2] = P(.5 + IW, iv0); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 5 }, this.island); }
