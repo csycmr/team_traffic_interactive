@@ -245,8 +245,12 @@
     const z = animate ? ' class="kpi-zoom"' : '';
     $('#kpi').innerHTML = `<div><span class="kpi-label">고령 포함 사고</span><b${z} style="color:${C.k}">${fmt(r.elderly_accidents)}</b><span>건</span></div><div><span class="kpi-label">사망·중상</span><b${z} style="color:${C.r}">${fmt(r.fatal_serious_accidents)}</b><span>건</span></div>`;
   }
-  function drawTimeline() {
+  function drawTimeline(animate = false) {
     const s = $('#timelineSvg'); s.innerHTML = '';
+    // 애니메이션: 연도 순서대로 선정 점 → 사고 막대 → 행정 대응이 차례로 나타난다
+    const yd = y => (y - 2019) * .22;
+    const pop = (cx, cy, delay) => animate ? { class: 'clay-pop', style: `animation-delay:${delay.toFixed(2)}s;transform-origin:${cx}px ${cy}px` } : {};
+    const fade = delay => animate ? { class: 'fade-in', style: `animation-delay:${delay.toFixed(2)}s` } : {};
     s.setAttribute('viewBox', '0 0 1000 580');
     const T = D.timeline, ys = D.summary.years, A = T.accidents;
     const y0 = Math.min(ys[0], ...T.events.map(e => e.year)), y1 = Math.max(ys[ys.length - 1], ...T.events.map(e => e.year));
@@ -255,7 +259,7 @@
     // 축 이름은 가로선 왼쪽에 둔다
     el('line', { x1: 290, y1: 130, x2: 950, y2: 130, stroke: C.r, 'stroke-width': 4 }, s);
     text(s, 272, 135, `${T.site} 부근 다발지역 선정`, 15, C.r, 700, 'end');
-    T.selected.forEach((v, j) => { if (v) el('circle', { cx: x(ys[j]), cy: 130, r: 12, fill: C.r }, s); });
+    T.selected.forEach((v, j) => { if (v) el('circle', Object.assign({ cx: x(ys[j]), cy: 130, r: 12, fill: C.r }, pop(x(ys[j]), 130, yd(ys[j]))), s); });
     for (let y = y0; y <= y1; y++) text(s, x(y), 190, String(y), 16, C.g, 700, 'middle');
     // 연도별 사고 수: 고정 경계(청과물시장 보호구역 + 바깥 100m), 한 해씩 센 값
     const base = 330, vmax = Math.max(...Object.values(A.values));
@@ -266,8 +270,9 @@
       const v = A.values[y];
       if (v == null) continue;
       const h = v / vmax * 90;
-      el('rect', { x: x(y) - 16, y: base - h, width: 32, height: h, fill: C.k, opacity: y === 2025 ? .9 : .55 }, s);
-      text(s, x(y), base - h - 8, String(v), 17, C.k, 900, 'middle');
+      const bg = el('g', animate ? { class: 'bar-grow', style: `animation-delay:${(.5 + yd(y)).toFixed(2)}s` } : {}, s);
+      el('rect', { x: x(y) - 16, y: base - h, width: 32, height: h, fill: C.k, opacity: y === 2025 ? .9 : .55 }, bg);
+      text(el('g', fade(1.2 + yd(y)), s), x(y), base - h - 8, String(v), 17, C.k, 900, 'middle');
     }
     const known = Object.keys(A.values).map(Number), firstKnown = Math.min(...known);
     if (firstKnown > y0) text(s, (x(y0) + x(firstKnown - 1)) / 2, base - 10, '자료 없음', 14, C.g, 500, 'middle');
@@ -275,8 +280,8 @@
     el('line', { x1: 290, y1: 420, x2: 950, y2: 420, stroke: C.t, 'stroke-width': 4 }, s);
     text(s, 272, 425, '행정 대응', 15, C.t, 700, 'end');
     T.events.forEach((e, k) => {
-      el('rect', { x: x(e.year) - 10, y: 410, width: 20, height: 20, fill: C.t }, s);
-      text(s, x(e.year), 466 + (k % 2) * 28, e.label, 14, C.k, 700, 'middle');
+      el('rect', Object.assign({ x: x(e.year) - 10, y: 410, width: 20, height: 20, fill: C.t }, pop(x(e.year), 420, 1.6 + yd(e.year))), s);
+      text(el('g', fade(1.75 + yd(e.year)), s), x(e.year), 466 + (k % 2) * 28, e.label, 14, C.k, 700, 'middle');
     });
     text(s, 40, 560, `* ${A.note}`, 13, C.g, 500);
   }
@@ -800,6 +805,7 @@
       if (step.dataset.st) drawStarts(step.dataset.st);
       if (sec.dataset.stage === 'ch1' && id === 'units') drawUnits(true);
       if (sec.dataset.stage === 'ch1' && id === 'kpi') drawKpi(true);
+      if (sec.dataset.stage === 'ch1' && id === 'timeline') drawTimeline(true);
       if (step.dataset.map) setMapMode(step.dataset.map);
       if (sec.dataset.stage === 'prologue') {
         const mode = step.dataset.rv;
