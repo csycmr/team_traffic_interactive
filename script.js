@@ -64,7 +64,6 @@
     const a = D.anchor, sm = D.summary, cr = D.crossing, cs = D.case_2021;
     const sp = Object.fromEntries(D.walking_speeds.map(w => [w.key, w.value]));
     const lastYear = sm.years[sm.years.length - 1];
-    const caseYear = +cs.date.slice(0, 4);
     const [cy, cm, cd] = cs.date.split('-').map(Number);
     const pct = r => `${r.type}(${r.percent}%)`;
     const T = D.timeline;
@@ -75,7 +74,7 @@
       hotspots: sm.hotspots, repeat3: sm.repeat3, repeat3OutZone: sm.repeat3_out_zone, streak5: sm.streak5, zones: sm.zones,
       damageYear: String(sm.repeat3_damage.year),
       caseDate: `${cy}년 ${cm}월 ${cd}일`, casePlace: cs.place, caseRoad: cs.road, caseSource: cs.source, caseCircumstance: cs.circumstance,
-      caseAge: cs.age, caseVehicle: cs.vehicle, yearsSince: new Date().getFullYear() - caseYear,
+      caseAge: cs.age, caseVehicle: cs.vehicle,
       speed_general: sp.general, speed_elderly_p15: sp.elderly_p15, speed_aid: sp.aid, speedSource: D.walking_speeds_source,
       distance: cr.distance_m, green: cr.green_s, speedGo: cr.speed_go_value, speedReturn: cr.speed_return_value,
       extend: cr.extend_s, lpi: cr.lpi_s, crossingSource: cr.source,
@@ -164,21 +163,50 @@
     const s = $('#matrixSvg'); s.innerHTML = '';
     const rows = D.hotspots.filter(h => h.streak >= 3).sort((a, b) => b.streak - a.streak || a.name.localeCompare(b.name, 'ko'));
     const years = D.summary.years;
-    const W = 1000, rowH = 28, top = 70, left = 300, cw = 118;
-    s.setAttribute('viewBox', `0 0 ${W} ${top + rows.length * rowH + 40}`);
+    const W = 1000, rowH = 29, top = 90, left = 440, cw = 76;
+    s.setAttribute('viewBox', `0 0 ${W} ${top + rows.length * rowH + 22}`);
+    const defs = el('defs', {}, s);
+    const gradient = (id, light, dark) => {
+      const g = el('radialGradient', { id, cx: '34%', cy: '25%', r: '76%' }, defs);
+      el('stop', { offset: '0%', 'stop-color': light }, g);
+      el('stop', { offset: '100%', 'stop-color': dark }, g);
+    };
+    gradient('clayRed', '#d16b59', '#a33b34');
+    gradient('clayPale', '#eee6d8', '#bfb6a8');
+    const clayPath = (cx, cy, i, j) => {
+      const points = [];
+      for (let k = 0; k < 18; k++) {
+        const angle = 2 * Math.PI * k / 18;
+        const wobble = 1 + .09 * Math.sin(k * 2.7 + i * 1.9 + j * 3.1)
+          + .05 * Math.cos(k * 4.2 + i * 2.3 - j);
+        points.push(`${(cx + Math.cos(angle) * 13 * wobble).toFixed(1)},${(cy + Math.sin(angle) * 11.5 * wobble).toFixed(1)}`);
+      }
+      return `M${points.join(' L')} Z`;
+    };
     text(s, 20, 34, '3년 이상 연속 선정된 고령 보행사고 다발지역', 22, C.k, 900);
-    years.map(String).forEach((y, j) => text(s, left + j * cw + cw / 2, top - 12, y, 15, C.g, 700, 'middle'));
+    years.map(String).forEach((y, j) => text(s, left + j * cw, top - 19, y, 15, C.g, 700, 'middle'));
     rows.forEach((h, i) => {
       const dim = hl === 5 && h.streak < years.length;
       const g = el('g', { opacity: dim ? .25 : 1, style: 'transition:opacity .5s' }, s);
       const key = h.name.startsWith('경동시장') || h.name.startsWith('청량리');
-      text(g, 20, top + i * rowH + 19, `${h.district} ${h.name}`, 15, C.k, key ? 900 : 500);
-      h.selected.forEach((v, j) => el('rect', { x: left + j * cw + 3, y: top + i * rowH + 3, width: cw - 6, height: rowH - 6, fill: v ? C.r : '#dcd6c8' }, g));
-      text(g, left + years.length * cw + 14, top + i * rowH + 19, h.overlap ? '보호구역 안' : '보호구역 밖', 13, h.overlap ? C.t : C.k, 700);
+      const cy = top + i * rowH + 10;
+      text(g, 20, cy + 5, `${h.district} ${h.name}`, 15, C.k, key ? 900 : 500);
+      h.selected.forEach((selected, j) => {
+        const cx = left + j * cw;
+        const path = clayPath(cx, cy, i, j);
+        el('path', { d: path, fill: '#8c8278', opacity: .32, transform: 'translate(1.5 2.5)' }, g);
+        el('path', { d: path, fill: selected ? 'url(#clayRed)' : 'url(#clayPale)', stroke: selected ? '#923d36' : '#bab0a2', 'stroke-width': .8 }, g);
+        el('ellipse', { cx: cx - 3, cy: cy - 3, rx: 5, ry: 2, fill: '#fff', opacity: selected ? .17 : .3, transform: `rotate(-23 ${cx - 3} ${cy - 3})` }, g);
+        for (let n = 0; n < 6; n++) {
+          const angle = n * 2.4 + i + j * 1.7;
+          el('circle', { cx: cx + Math.cos(angle) * 7, cy: cy + Math.sin(angle) * 6, r: .5, fill: selected ? '#87382f' : '#a79e90', opacity: .48 }, g);
+        }
+      });
+      text(g, left + years.length * cw - 12, cy + 5, h.overlap ? '보호구역 안' : '보호구역 밖', 13, h.overlap ? C.t : C.k, 700);
     });
     if (hl === 5) {
       const n = rows.filter(h => h.streak === years.length).length;
-      el('rect', { x: left - 2, y: top - 1, width: cw * years.length + 4, height: n * rowH + 2, fill: 'none', stroke: C.k, 'stroke-width': 3 }, s);
+      el('rect', { x: left - cw / 2 + 12, y: top - 7, width: cw * years.length - 24, height: n * rowH + 6, rx: 10, fill: 'none', stroke: C.k, 'stroke-width': 2 }, s);
     }
   }
   function drawUnits() {

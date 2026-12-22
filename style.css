@@ -53,6 +53,9 @@ a{color:inherit}
 .card.bare{background:none;box-shadow:none;border:0;text-align:center;width:100%}
 .card p:last-child{margin-bottom:0}
 .scrolly[data-stage="ch1"] .step,.scrolly[data-stage="ch2"] .step,.scrolly[data-stage="ch3"] .step{justify-content:flex-end}
+.scrolly[data-stage="ch1"] .scene[data-scene="matrix"]{justify-content:flex-start;padding-left:clamp(1rem,3vw,4rem)}
+.scrolly[data-stage="ch1"] #matrixSvg{width:min(66vw,1060px);height:70vh;flex:none}
+@media(max-width:900px){.scrolly[data-stage="ch1"] .scene[data-scene="matrix"]{padding-left:1rem}.scrolly[data-stage="ch1"] #matrixSvg{width:calc(100vw - 2rem);height:57vh;align-self:flex-start;margin-top:5rem}}
 
 /* 로드뷰 */
 /* 로드뷰는 자동 회전 배경: 휠·터치를 받으면 페이지 스크롤이 막히므로 입력을 받지 않는다 */
