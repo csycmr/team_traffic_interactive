@@ -711,9 +711,13 @@
         this.tapBtn.setAttribute('aria-describedby', 'tapHelp' + this.mode);
         bar.appendChild(this.tapBtn);
         this.tapBtn.addEventListener('pointerdown', e => { e.preventDefault(); this.tap(); });
+        // 게임 안내: 화면 위쪽 가운데에서 손가락이 톡톡 누르는 움직임. 첫 입력 때 사라진다
+        this.hint = document.createElement('div'); this.hint.className = 'tap-hint'; this.hint.setAttribute('aria-hidden', 'true');
+        this.hint.innerHTML = '<span class="tap-ico"><i class="tap-ripple"></i><svg viewBox="0 0 48 56"><path d="M18 26V8a4 4 0 0 1 8 0v14l2-.5a4 4 0 0 1 4.6 2.6l.3.9 1.9-.4a4 4 0 0 1 4.7 3l.3 1.2 1-.2a4 4 0 0 1 4.8 3.9V42c0 7-6 12-13 12h-4c-5 0-8.6-2.3-11-6L4.5 36.6a4.3 4.3 0 0 1 6.5-5.5L18 37" fill="#EEEAE0" stroke="#202020" stroke-width="3" stroke-linejoin="round"/></svg></span><b>눌러서 걸음 재촉하기</b>';
+        this.root.appendChild(this.hint);
         this.tapBtn.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); this.tap(); } });
         this.autoBtn = Object.assign(document.createElement('button'), { className: 'ghost', type: 'button', textContent: '자동으로 보기' });
-        this.autoBtn.addEventListener('click', () => { this.auto = true; this.start(); });
+        this.autoBtn.addEventListener('click', () => { if (this.hint) this.hint.hidden = true; this.auto = true; this.start(); });
         bar.appendChild(this.autoBtn);
       } else {
         this.playBtn = Object.assign(document.createElement('button'), { className: 'tap', type: 'button', textContent: '다시 건너기 ▶' });
@@ -728,6 +732,7 @@
     }
     setOpts(set) { this.opts = set; this.island.setAttribute('opacity', set.has('island') ? 1 : 0); this.reset(); }
     reset() {
+      if (this.hint) this.hint.hidden = false;
       cancelAnimationFrame(this.raf);
       this.pos = 0; this.t = 0; this.effort = 0; this.running = false; this.done = false; this.locked = false; this.auto = false;
       this.phase = 1; this.waitUntil = 0; this.carX = 0; this.endedOnce = false; this.leftAtRed = null;
@@ -740,6 +745,7 @@
       this.render();
     }
     tap() {
+      if (this.hint) this.hint.hidden = true;
       if (this.locked || this.done) return;
       if (!this.running) this.start();
       this.effort = Math.min(1, this.effort + .22);
@@ -828,6 +834,13 @@
       this.walkG.innerHTML = '';
       if (this.cart) clayCart(this.walkG, x, this.FOOT, 1.55, phase);
       clayWalker(this.walkG, x, this.FOOT, 'slow', 1.55, moving ? phase : 0);
+      // 신호등이 깜빡이기 시작하면 머리 위에 말풍선
+      if (flash && !this.done && this.pos < this.dist) {
+        const bx = Math.min(Math.max(x + 18, 120), 860), by = this.FOOT - 238;
+        const bg = el('g', {}, this.walkG);
+        el('path', { d: `M${bx - 86},${by - 26} h172 a12 12 0 0 1 12 12 v28 a12 12 0 0 1 -12 12 H${x + 10} l-14 18 l2 -18 H${bx - 86} a12 12 0 0 1 -12 -12 v-28 a12 12 0 0 1 12 -12z`, fill: '#fff', stroke: '#202020', 'stroke-width': 3, 'stroke-linejoin': 'round' }, bg);
+        text(bg, bx, by + 9, '빨리 가야 해!', 22, '#202020', 900, 'middle');
+      }
       const showB = this.done && !(this.dist - this.pos < .05) || (this.mode === 'A' && this.endedOnce);
       this.bracket.setAttribute('opacity', showB ? 1 : 0);
       if (showB) {
