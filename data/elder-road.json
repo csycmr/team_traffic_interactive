@@ -14576,9 +14576,10 @@
   "speed_go": "elderly_p15",
   "speed_return": "aid",
   "status": "가상 조건",
-  "source": "보행속도는 연구값, 거리·신호는 가상 조건. 신호 연장 6초는 종로구 2025-12-23 발표(최대 6초 연장), 우선 출발 3~7초는 미국 FHWA LPI",
+  "source": "보행속도는 연구값, 거리·신호는 가상 조건. 신호 연장 최대 6초는 종로구 2025-12-23 발표(노인복지센터·탑골공원 인근 2곳 운영), 산정속도 초속 0.7m는 동대문경찰서 신호운영 자료의 적용 사례, 우선 출발 3~7초는 미국 FHWA LPI",
   "speed_go_value": 0.88,
-  "speed_return_value": 0.78
+  "speed_return_value": 0.78,
+  "slow_speed": 0.7
  },
  "crossing_share": {
   "value": 32.4,

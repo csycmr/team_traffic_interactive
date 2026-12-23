@@ -141,7 +141,7 @@
   </div>
   <div class="steps">
     <div class="step" data-scene="map" data-map="zones"><div class="card"><p class="big-copy">서울의 노인보호구역 <b class="t" data-bind="zones">—</b>곳.</p><p><span data-bind="topTypes">—</span> 같은 시설 앞에 지정된 곳이 가장 많다.</p></div></div>
-    <div class="step" data-scene="map" data-map="hot"><div class="card"><p class="big-copy">여기에 고령 보행사고 다발지역 <b class="r" data-bind="hotspots">—</b>곳을 겹치면</p></div></div>
+    <div class="step" data-scene="map" data-map="hot"><div class="card"><p class="big-copy">여기에 고령 보행사고 다발지역 <b class="r" data-bind="hotspots">—</b>곳을 겹치면 <b class="r" data-bind="hotspotsOutZone">—</b>곳이 보호구역과 불일치한다.</p></div></div>
     <div class="step" data-scene="map" data-map="repeat"><div class="card"><p class="big-copy">다발지역으로 반복 지정되는 <span data-bind="repeat3">—</span>곳 가운데 <b class="r" data-bind="repeat3OutZone">—</b>곳은 보호구역 밖에 있다.</p><p>검은 원은 <span data-bind="repeatMin">—</span>년 이상 연속 지정된 곳이다.</p></div></div>
     <div class="step" data-scene="map" data-map="zoom"><div class="card"><p class="big-copy"><span data-bind="anchorName">—</span>에서 가장 가까운 보호구역 경계까지 <b class="y-ink" data-bind="anchorNearest">—</b>m.</p><p>보호구역은 <span data-bind="anchorNearestName">—</span> 앞에 그어져 있고, <span data-bind="anchorStreak">—</span>년 연속 위험한 사거리는 그 밖에 있다.</p></div></div>
   </div>
@@ -174,7 +174,8 @@
     <h3>그 돌아오는 길을, 조건을 바꿔 다시 건너 보자.</h3>
     <p class="lead">같은 걸음(초속 <span data-bind="speedReturn">—</span>m), 같은 횡단보도. 무엇을 바꾸면 끝까지 건널 수 있을까. <span class="badge virtual">가상 조건</span></p>
     <div class="options" id="optionsC" role="group" aria-label="바꿀 조건">
-      <label><input type="checkbox" value="extend"><div class="opt"><b>보행 시간 늘리기</b><small><i data-bind="extend">—</i>초 신호 연장</small></div></label>
+      <label><input type="checkbox" value="extend"><div class="opt"><b>보행 시간 늘리기</b><small>최대 <i data-bind="extend">—</i>초 연장 · 종로구 2곳 운영</small></div></label>
+      <label><input type="checkbox" value="slow07"><div class="opt"><b>산정속도 낮추기</b><small>초속 1.0m→0.7m · 동대문경찰서 적용 사례</small></div></label>
       <label><input type="checkbox" value="island"><div class="opt"><b>보행섬 설치하기</b><small>차로 중앙 안전지대</small></div></label>
       <label><input type="checkbox" value="lpi"><div class="opt"><b>보행자 우선 출발하기</b><small>회전 차량보다 <i data-bind="lpi">—</i>초 먼저</small></div></label>
     </div>

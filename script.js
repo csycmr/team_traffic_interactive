@@ -78,7 +78,8 @@
       speed_general: sp.general, speed_elderly_p15: sp.elderly_p15, speed_aid: sp.aid, speedSource: D.walking_speeds_source,
       distance: cr.distance_m, green: cr.green_s, speedGo: cr.speed_go_value, speedReturn: cr.speed_return_value,
       extend: cr.extend_s, lpi: cr.lpi_s, crossingSource: cr.source,
-      calcText: `계산: 초속 ${cr.speed_return_value}m × ${cr.green_s}초 = ${(cr.speed_return_value * cr.green_s).toFixed(1)}m · × ${cr.green_s + cr.extend_s}초 = ${(cr.speed_return_value * (cr.green_s + cr.extend_s)).toFixed(1)}m · 보행섬이 있으면 ${cr.island_segment_m}m씩 두 번(각 ${(cr.island_segment_m / cr.speed_return_value).toFixed(1)}초).`,
+      hotspotsOutZone: D.hotspots.filter(h => !h.overlap).length,
+      calcText: `계산: 초속 ${cr.speed_return_value}m × ${cr.green_s}초 = ${(cr.speed_return_value * cr.green_s).toFixed(1)}m · × ${cr.green_s + cr.extend_s}초 = ${(cr.speed_return_value * (cr.green_s + cr.extend_s)).toFixed(1)}m · 산정속도 초속 ${cr.slow_speed}m면 녹색 ${cr.distance_m}m ÷ ${cr.slow_speed} = ${Math.ceil(cr.distance_m / cr.slow_speed)}초 · 보행섬이 있으면 ${cr.island_segment_m}m씩 두 번(각 ${(cr.island_segment_m / cr.speed_return_value).toFixed(1)}초).`,
       crossingShare: D.crossing_share.value,
       topTypes: D.facility_types.slice(0, 2).map(pct).join('·'),
       eventsText: T.events.map(e => `${e.year}년 ${e.label}`).join(', '), eventsSource: T.source,
@@ -735,7 +736,8 @@
       cancelAnimationFrame(this.raf);
       this.pos = 0; this.t = 0; this.effort = 0; this.running = false; this.done = false; this.locked = false; this.auto = false;
       this.phase = 1; this.waitUntil = 0; this.carX = 0; this.endedOnce = false; this.leftAtRed = null;
-      this.signal = this.green + (this.opts.has('extend') ? this.cr.extend_s : 0);
+      // 산정속도를 0.7m/s로 낮추면 녹색 시간 = 횡단거리 ÷ 0.7
+      this.signal = (this.opts.has('slow07') ? Math.ceil(this.dist / this.cr.slow_speed) : this.green) + (this.opts.has('extend') ? this.cr.extend_s : 0);
       this.segment = this.opts.has('island') ? this.cr.island_segment_m : this.dist;
       if (this.tapBtn) { this.tapBtn.disabled = false; this.autoBtn.disabled = false; }
       this.msg.textContent = this.mode === 'C' ? '조건을 고르고 "다시 건너기"를 누르세요.' : '버튼(또는 스페이스바)을 빠르게 눌러 걸음을 재촉하세요.';
@@ -804,6 +806,7 @@
       if (this.tapBtn) this.tapBtn.disabled = true;
       if (ok) {
         const parts = [];
+        if (this.opts.has('slow07')) parts.push(`산정속도 초속 ${this.cr.slow_speed}m`);
         if (this.opts.has('extend')) parts.push(`신호 ${this.cr.extend_s}초 연장`);
         if (this.opts.has('island')) parts.push('보행섬');
         if (this.opts.has('lpi')) parts.push('보행자 우선 출발');
