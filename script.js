@@ -704,10 +704,11 @@
       this.walkG = el('g', {}, s);
       // Blender에서 만든 점토 인형의 투명 렌더. 발 위치는 기존 횡단 좌표에 고정한다.
       this.walkShadow = el('ellipse', { rx: this.cart ? 52 : 33, ry: 7, fill: '#181b20', opacity: .22 }, this.walkG);
-      this.footShadows = [-11, 16, ...(this.cart ? [57] : [32])].map((offset, i) => ({
-        offset,
-        node: el('ellipse', { rx: i === 2 ? 9 : 13, ry: 3.5, fill: '#121416', opacity: .52 }, this.walkG)
-      }));
+      // 그림 속 신발·바퀴 바닥 위치(이미지 기준으로 잰 값). 뒷발은 원근 때문에 조금 위에 있다
+      this.footShadows = (this.cart
+        ? [{ dx: -15, dy: -12, rx: 12 }, { dx: 17, dy: -5, rx: 12 }, { dx: 56, dy: 0, rx: 9 }]
+        : [{ dx: -4, dy: -7, rx: 12 }, { dx: 30, dy: 0, rx: 13 }]
+      ).map(f => ({ ...f, node: el('ellipse', { rx: f.rx, ry: 3.5, fill: '#121416', opacity: .52 }, this.walkG) }));
       this.walkImage = el('image', {
         href: `img/grandpa_${this.cart ? 'cart' : 'cane'}.webp`,
         width: this.cart ? 107 : 68, height: 190,
@@ -844,13 +845,13 @@
       const x = this.X0 + (this.pos / this.dist) * (this.X1 - this.X0);
       // 발·지팡이 끝(또는 장바구니 바퀴)을 도로면에 붙인 채 수평으로 이동시킨다.
       this.walkShadow.setAttribute('cx', x + (this.cart ? 17 : 2));
-      this.walkShadow.setAttribute('cy', this.FOOT + 1);
-      for (const { offset, node } of this.footShadows) {
-        node.setAttribute('cx', x + offset);
-        node.setAttribute('cy', this.FOOT + 1);
+      this.walkShadow.setAttribute('cy', this.FOOT - 2);
+      for (const { dx, dy, node } of this.footShadows) {
+        node.setAttribute('cx', x + dx);
+        node.setAttribute('cy', this.FOOT + dy + .5);
       }
       this.walkImage.setAttribute('x', x - (this.cart ? 32 : 21));
-      this.walkImage.setAttribute('y', this.FOOT - 187);
+      this.walkImage.setAttribute('y', this.FOOT - 185); // 앞발(장바구니는 바퀴) 바닥이 도로면에 닿게
       this.walkBubble.replaceChildren();
       // 신호등이 깜빡이기 시작하면 머리 위에 말풍선
       if (flash && !this.done && this.pos < this.dist) {
