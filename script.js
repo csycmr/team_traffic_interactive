@@ -486,16 +486,16 @@
     // 서울 땅: 종이를 오려 올린 듯한 그림자 + 종이결 + 가장자리 밝은 테두리
     const defs = el('defs', {}, s);
     const sh = el('filter', { id: 'landShadow', x: '-10%', y: '-10%', width: '120%', height: '125%' }, defs);
-    el('feDropShadow', { dx: 0, dy: 5, stdDeviation: 7, 'flood-color': '#5a4a30', 'flood-opacity': .28 }, sh);
+    el('feDropShadow', { dx: 0, dy: 5, stdDeviation: 7, 'flood-color': '#5a4a30', 'flood-opacity': .16 }, sh);
     const grain = el('filter', { id: 'paperGrain', x: 0, y: 0, width: '100%', height: '100%' }, defs);
     el('feTurbulence', { type: 'fractalNoise', baseFrequency: .55, numOctaves: 3, seed: 7, result: 'n' }, grain);
     el('feColorMatrix', { in: 'n', type: 'matrix', values: '0 0 0 0 .35  0 0 0 0 .29  0 0 0 0 .2  0 0 0 -1.6 1.05' }, grain);
     const clip = el('clipPath', { id: 'seoulClip' }, defs);
     el('path', { d: ringD(whole.ring) }, clip);
     L.gu = el('g', {}, s);
-    el('path', { d: ringD(whole.ring), fill: '#F1DE9A', filter: 'url(#landShadow)' }, L.gu); // 버터 옐로
+    el('path', { d: ringD(whole.ring), fill: '#EBDA9E', filter: 'url(#landShadow)' }, L.gu); // 매트한 버터 옐로
     const inLand = el('g', { 'clip-path': 'url(#seoulClip)' }, L.gu);
-    el('rect', { x: 0, y: 0, width: W0, height: H0, filter: 'url(#paperGrain)', opacity: .35 }, inLand);
+    el('rect', { x: 0, y: 0, width: W0, height: H0, filter: 'url(#paperGrain)', opacity: .22 }, inLand);
     // 한강(자치구 경계에서 근사한 장식용 선)
     if (D.han_river) {
       const rd = 'M' + D.han_river.line.map(c => proj(...c).map(v => v.toFixed(1)).join(',')).join('L');
@@ -504,7 +504,6 @@
     }
     // 자치구 경계는 가는 점선으로만
     for (const g of gus) el('path', { d: ringD(g.ring), fill: 'none', stroke: '#c9b26a', 'stroke-width': .8, 'stroke-dasharray': '2 3', 'vector-effect': 'non-scaling-stroke' }, inLand);
-    el('path', { d: ringD(whole.ring), fill: 'none', stroke: '#f4efe3', 'stroke-width': 3, opacity: .7, 'vector-effect': 'non-scaling-stroke' }, inLand);
     el('path', { d: ringD(whole.ring), fill: 'none', stroke: '#cdb76e', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, L.gu);
     // 점은 점토 원반 이미지(확대 시 크기는 setVb에서 맞춘다)
     const disc = (parent, x, y, r, img, extra = {}) => el('image', { href: img, x: x - r, y: y - r, width: r * 2, height: r * 2, 'data-r': r, 'data-cx': x, 'data-cy': y, ...extra }, parent);
