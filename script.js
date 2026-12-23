@@ -482,7 +482,7 @@
     s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     const L = map.layers;
     L.gu = el('g', {}, s);
-    for (const g of D.districts) el('path', { d: 'M' + g.ring.map(c => proj(...c).map(v => v.toFixed(1)).join(',')).join('L') + 'Z', fill: C.side, stroke: C.p, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }, L.gu);
+    for (const g of D.districts) el('path', { d: 'M' + g.ring.map(c => proj(...c).map(v => v.toFixed(1)).join(',')).join('L') + 'Z', fill: C.side, stroke: C.side, 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }, L.gu); // 자치구 경계선과 겹친 외곽선 없이 서울 윤곽 하나로
     L.zonePoly = el('g', {}, s);
     for (const z of D.zone_polygons) el('path', { d: 'M' + z.ring.map(c => proj(...c).map(v => v.toFixed(1)).join(',')).join('L') + 'Z', fill: C.t, opacity: .85 }, L.zonePoly);
     L.zonePt = el('g', {}, s);
@@ -492,7 +492,7 @@
     for (const h of D.hotspots) {
       const [x, y] = proj(h.lng, h.lat);
       el('circle', { cx: x, cy: y, r: 3.2, fill: C.r, 'data-r': 3.2, 'data-repeat': h.streak >= 3 ? 1 : 0 }, L.hot);
-      if (h.streak >= 3) el('circle', { cx: x, cy: y, r: 11, fill: 'none', stroke: C.k, 'stroke-width': 2.4, 'data-r': 11, 'data-sw': 2.4 }, L.ring);
+      if (h.streak >= 3) el('circle', { cx: x, cy: y, r: 11, fill: 'none', stroke: C.k, 'stroke-width': 1.3, 'data-r': 11, 'data-sw': 1.3 }, L.ring);
     }
     L.zoom = el('g', { opacity: 0, style: 'transition:opacity .5s' }, s);
     const [ax, ay] = proj(D.anchor.lng, D.anchor.lat);
