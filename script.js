@@ -480,17 +480,43 @@
     const s = $('#mapSvg'); s.innerHTML = '';
     s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     const L = map.layers;
+    const ringD = r => 'M' + r.map(c => proj(...c).map(v => v.toFixed(1)).join(',')).join('L') + 'Z';
+    const whole = D.districts.find(g => g.name === '서울 전체');
+    const gus = D.districts.filter(g => g !== whole);
+    // 서울 땅: 종이를 오려 올린 듯한 그림자 + 종이결 + 가장자리 밝은 테두리
+    const defs = el('defs', {}, s);
+    const sh = el('filter', { id: 'landShadow', x: '-10%', y: '-10%', width: '120%', height: '125%' }, defs);
+    el('feDropShadow', { dx: 0, dy: 5, stdDeviation: 7, 'flood-color': '#5a4a30', 'flood-opacity': .28 }, sh);
+    const grain = el('filter', { id: 'paperGrain', x: 0, y: 0, width: '100%', height: '100%' }, defs);
+    el('feTurbulence', { type: 'fractalNoise', baseFrequency: .55, numOctaves: 3, seed: 7, result: 'n' }, grain);
+    el('feColorMatrix', { in: 'n', type: 'matrix', values: '0 0 0 0 .35  0 0 0 0 .29  0 0 0 0 .2  0 0 0 -1.6 1.05' }, grain);
+    const clip = el('clipPath', { id: 'seoulClip' }, defs);
+    el('path', { d: ringD(whole.ring) }, clip);
     L.gu = el('g', {}, s);
-    for (const g of D.districts) el('path', { d: 'M' + g.ring.map(c => proj(...c).map(v => v.toFixed(1)).join(',')).join('L') + 'Z', fill: C.side, stroke: C.side, 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }, L.gu); // 자치구 경계선과 겹친 외곽선 없이 서울 윤곽 하나로
+    el('path', { d: ringD(whole.ring), fill: C.side, filter: 'url(#landShadow)' }, L.gu);
+    const inLand = el('g', { 'clip-path': 'url(#seoulClip)' }, L.gu);
+    el('rect', { x: 0, y: 0, width: W0, height: H0, filter: 'url(#paperGrain)', opacity: .35 }, inLand);
+    // 한강(자치구 경계에서 근사한 장식용 선)
+    if (D.han_river) {
+      const rd = 'M' + D.han_river.line.map(c => proj(...c).map(v => v.toFixed(1)).join(',')).join('L');
+      el('path', { d: rd, fill: 'none', stroke: '#a9bfbd', 'stroke-width': 15, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, inLand);
+      el('path', { d: rd, fill: 'none', stroke: '#c3d3cf', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .8 }, inLand);
+    }
+    // 자치구 경계는 가는 점선으로만
+    for (const g of gus) el('path', { d: ringD(g.ring), fill: 'none', stroke: '#b3a991', 'stroke-width': .8, 'stroke-dasharray': '2 3', 'vector-effect': 'non-scaling-stroke' }, inLand);
+    el('path', { d: ringD(whole.ring), fill: 'none', stroke: '#f4efe3', 'stroke-width': 3, opacity: .7, 'vector-effect': 'non-scaling-stroke' }, inLand);
+    el('path', { d: ringD(whole.ring), fill: 'none', stroke: '#bdb29b', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, L.gu);
+    // 점은 점토 원반 이미지(확대 시 크기는 setVb에서 맞춘다)
+    const disc = (parent, x, y, r, img, extra = {}) => el('image', { href: img, x: x - r, y: y - r, width: r * 2, height: r * 2, 'data-r': r, 'data-cx': x, 'data-cy': y, ...extra }, parent);
     L.zonePoly = el('g', {}, s);
     for (const z of D.zone_polygons) el('path', { d: 'M' + z.ring.map(c => proj(...c).map(v => v.toFixed(1)).join(',')).join('L') + 'Z', fill: C.t, opacity: .85 }, L.zonePoly);
     L.zonePt = el('g', {}, s);
-    for (const z of D.zones) { const [x, y] = proj(z.lng, z.lat); el('circle', { cx: x, cy: y, r: 3.2, fill: C.t, 'data-r': 3.2 }, L.zonePt); }
+    for (const z of D.zones) { const [x, y] = proj(z.lng, z.lat); disc(L.zonePt, x, y, 3.6, 'img/clay_teal.png'); }
     L.hot = el('g', { style: 'transition:opacity .5s' }, s);
     L.ring = el('g', { style: 'transition:opacity .5s' }, s);
     for (const h of D.hotspots) {
       const [x, y] = proj(h.lng, h.lat);
-      el('circle', { cx: x, cy: y, r: 3.2, fill: C.r, 'data-r': 3.2, 'data-repeat': h.streak >= 3 ? 1 : 0 }, L.hot);
+      disc(L.hot, x, y, 3.6, 'img/clay_red.png', { 'data-repeat': h.streak >= 3 ? 1 : 0 });
       if (h.streak >= 3) el('circle', { cx: x, cy: y, r: 11, fill: 'none', stroke: C.k, 'stroke-width': 1.3, 'data-r': 11, 'data-sw': 1.3 }, L.ring);
     }
     L.zoom = el('g', { opacity: 0, style: 'transition:opacity .5s' }, s);
@@ -505,13 +531,17 @@
     const span = 34;
     map.zoomVb = [ax - span * 1.6, ay - span, span * 3.2, span * 2];
     setVb(map.full);
-    $('#mapLegend').innerHTML = `<span><i style="background:${C.t};border-radius:50%"></i>노인보호구역</span><span><i style="background:${C.r};border-radius:50%"></i>고령 보행사고 다발지역(2025)</span><span><i style="border:2px solid ${C.k};border-radius:50%"></i>3년 이상 연속</span>`;
+    $('#mapLegend').innerHTML = `<span><i style="background:url(img/clay_teal.png) center/cover"></i>노인보호구역</span><span><i style="background:url(img/clay_red.png) center/cover"></i>고령 보행사고 다발지역(2025)</span><span><i style="background:#a9bfbd;border-radius:3px;height:5px"></i>한강</span><span><i style="border:2px solid ${C.k};border-radius:50%"></i>3년 이상 연속</span>`;
   }
   function setVb(vb) {
     map.vb = vb;
     const s = $('#mapSvg'); s.setAttribute('viewBox', vb.map(v => v.toFixed(2)).join(' '));
     const k = vb[2] / W0; // 확대할수록 점이 커지지 않게
-    $$('[data-r]', s).forEach(c => c.setAttribute('r', c.dataset.r * k * 1.6));
+    $$('[data-r]', s).forEach(c => {
+      const r = c.dataset.r * k * 1.6;
+      if (c.tagName === 'image') { c.setAttribute('x', c.dataset.cx - r); c.setAttribute('y', c.dataset.cy - r); c.setAttribute('width', r * 2); c.setAttribute('height', r * 2); }
+      else c.setAttribute('r', r);
+    });
     $$('[data-sw]', s).forEach(c => c.setAttribute('stroke-width', c.dataset.sw * k * 1.6));
     if (map.label) { map.label.setAttribute('font-size', 18 * k * 1.6); }
   }
@@ -583,7 +613,7 @@
     const L = map.layers;
     L.hot.style.opacity = mode === 'zones' ? 0 : 1;
     L.ring.style.opacity = mode === 'repeat' || mode === 'zoom' ? 1 : 0;
-    $$('circle', L.hot).forEach(c => c.setAttribute('opacity', mode === 'repeat' && c.dataset.repeat === '0' ? .25 : 1));
+    $$('image', L.hot).forEach(c => c.setAttribute('opacity', mode === 'repeat' && c.dataset.repeat === '0' ? .25 : 1));
     L.zoom.style.opacity = mode === 'zoom' ? 1 : 0;
     animateVb(mode === 'zoom' ? map.zoomVb : map.full);
   }
