@@ -590,8 +590,14 @@
   /* ---------- 3·4부 도식 ---------- */
   function drawTypeBars() {
     const types = D.facility_types;
+    // 화면에 들어오면 왼쪽에서 오른쪽으로 펼쳐진다
+    const bars = $('#typeBars');
+    if (bars && 'IntersectionObserver' in window) {
+      const ob = new IntersectionObserver(es => es.forEach(e => { bars.classList.toggle("grow", e.isIntersecting); }), { threshold: .3 });
+      ob.observe(bars.parentElement); // 자기 자신은 잘려 있어 감지되지 않으므로 부모를 본다
+    } else if (bars) bars.classList.add('grow');
     const cols = [C.t, C.y, C.g, C.r, '#cfc7b6', '#8f877a', '#bfb7a6'];
-    $('#typeBars').innerHTML = types.map((r, i) => `<div style="flex:${r.zones};background:${cols[i % cols.length]}" title="${r.type} ${r.zones}곳 (${r.percent}%)"><span>${r.percent > 7 ? `${r.type} ${r.zones}` : ''}</span></div>`).join('');
+    $('#typeBars').innerHTML = types.map((r, i) => `<div style="flex:${r.zones};background:${cols[i % cols.length]}" title="${r.type} ${r.zones}곳 (${r.percent}%)"><span>${i < 2 ? `${r.type} ${r.zones}` : ''}</span></div>`).join('');
   }
   function box(s, x, y, w, h, fill, label, color, dash) {
     el('rect', { x, y, width: w, height: h, fill, stroke: dash ? C.k : 'none', 'stroke-dasharray': dash ? '6 4' : 'none', 'stroke-width': 2 }, s);

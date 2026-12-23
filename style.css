@@ -229,3 +229,4 @@ a{color:inherit}
 @keyframes tapRipple{0%,35%{opacity:0;transform:scale(.4)}45%{opacity:1}100%{opacity:0;transform:scale(1.9)}}
 @media (prefers-reduced-motion:reduce){.tap-ico svg,.tap-ripple{animation:none}}
 .tap-hint[hidden]{display:none}
+.bars{clip-path:inset(0 100% -40px 0);transition:clip-path 1.4s cubic-bezier(.3,.7,.2,1)}.bars.grow{clip-path:inset(0 0 -40px 0)}@media (prefers-reduced-motion:reduce){.bars{clip-path:none;transition:none}}
