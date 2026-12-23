@@ -283,7 +283,6 @@
       el('rect', Object.assign({ x: x(e.year) - 10, y: 410, width: 20, height: 20, fill: C.t }, pop(x(e.year), 420, 1.6 + yd(e.year))), s);
       text(el('g', fade(1.75 + yd(e.year)), s), x(e.year), 466 + (k % 2) * 28, e.label, 14, C.k, 700, 'middle');
     });
-    text(s, 40, 560, `* ${A.note}`, 13, C.g, 500);
   }
 
   /* ---------- 2부 차트 ---------- */
@@ -402,7 +401,6 @@
       el('circle', { cx, cy: AX, r: 13, fill: c }, s);
       text(s, cx, ly, `${w.label} ${w.value}`, 19, c, 900, an);
     });
-    text(s, 80, 480, `${D.walking_speeds_source}. 개인의 능력을 이 값으로 규정하지 않는다.`, 14, C.g, 500);
   }
   // 2장: 횡단 현시 359건 중 신호 안에 건널 수 없는 현시(0.88m/s 10건, 0.78m/s 49건)
   const PHASE_ORDER = (() => { const a = [...Array(359).keys()]; let r = 7; for (let i = a.length - 1; i > 0; i--) { r = (r * 9301 + 49297) % 233280; const j = Math.floor(r / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })();
@@ -506,7 +504,7 @@
     const span = 34;
     map.zoomVb = [ax - span * 1.6, ay - span, span * 3.2, span * 2];
     setVb(map.full);
-    $('#mapLegend').innerHTML = `<span><i style="background:${C.t}"></i>노인보호구역</span><span><i style="background:${C.r};border-radius:50%"></i>고령 보행사고 다발지역(2025)</span><span><i style="border:2px solid ${C.k};border-radius:50%"></i>3년 이상 연속</span>`;
+    $('#mapLegend').innerHTML = `<span><i style="background:${C.t};border-radius:50%"></i>노인보호구역</span><span><i style="background:${C.r};border-radius:50%"></i>고령 보행사고 다발지역(2025)</span><span><i style="border:2px solid ${C.k};border-radius:50%"></i>3년 이상 연속</span>`;
   }
   function setVb(vb) {
     map.vb = vb;
@@ -711,10 +709,6 @@
         this.tapBtn.setAttribute('aria-describedby', 'tapHelp' + this.mode);
         bar.appendChild(this.tapBtn);
         this.tapBtn.addEventListener('pointerdown', e => { e.preventDefault(); this.tap(); });
-        // 게임 안내: 화면 위쪽 가운데에서 손가락이 톡톡 누르는 움직임. 첫 입력 때 사라진다
-        this.hint = document.createElement('div'); this.hint.className = 'tap-hint'; this.hint.setAttribute('aria-hidden', 'true');
-        this.hint.innerHTML = '<span class="tap-ico"><i class="tap-ripple"></i><svg viewBox="0 0 48 56"><path d="M18 26V8a4 4 0 0 1 8 0v14l2-.5a4 4 0 0 1 4.6 2.6l.3.9 1.9-.4a4 4 0 0 1 4.7 3l.3 1.2 1-.2a4 4 0 0 1 4.8 3.9V42c0 7-6 12-13 12h-4c-5 0-8.6-2.3-11-6L4.5 36.6a4.3 4.3 0 0 1 6.5-5.5L18 37" fill="#EEEAE0" stroke="#202020" stroke-width="3" stroke-linejoin="round"/></svg></span><b>눌러서 걸음 재촉하기</b>';
-        this.root.appendChild(this.hint);
         this.tapBtn.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); this.tap(); } });
         this.autoBtn = Object.assign(document.createElement('button'), { className: 'ghost', type: 'button', textContent: '자동으로 보기' });
         this.autoBtn.addEventListener('click', () => { if (this.hint) this.hint.hidden = true; this.auto = true; this.start(); });
