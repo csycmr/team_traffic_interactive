@@ -14,10 +14,14 @@
 | `script.js` | 스크롤텔링, SVG 차트, 횡단 시뮬레이터 A·B·C, 카카오 로드뷰 |
 | `data/elder-road.json` | 화면 수치 전체. 서울 교통안전 라이브 `GET /api/feature/elder-road` 응답의 스냅숏 |
 | `img/` | TAAS 다발지역 지도 캡처와 프롤로그 AI 재구성 일러스트 |
+| `img/grandpa_*.webp` | 횡단 시뮬레이터 A·B·C에 쓰는 투명 배경 3D 점토 인형 렌더 |
+| `assets/grandpa_*.glb` · `tools/make_grandpa.py` | 지팡이/장바구니 3D 원형과 Blender 생성 스크립트 |
 
 화면의 숫자는 HTML에 적지 않고 `data/elder-road.json`에서 채운다. 서버 없이 정적 파일만으로 동작한다.
 
 프롤로그의 `img/gyeongdong_clay_reconstruction.webp`는 참고 도로 사진의 구도를 바탕으로 만든 AI 일러스트다. 상호와 간판은 식별되지 않도록 만들었으며, 2021년 사고의 실제 장소를 확인한 현장 사진이 아니다. 화면에도 사고 위치 미확정을 표시한다.
+
+횡단 시뮬레이터는 A에서 지팡이, B·C에서 장바구니 캐릭터를 사용한다. Blender에서 만든 3D 모델을 투명 WebP로 렌더해 SVG 화면 안에서 움직인다. 걸음 속도, 신호 시간, 거리 계산은 기존 시뮬레이터 로직을 따른다. 원형은 `assets/`의 GLB 파일에 보관한다. `blender -b --python tools/make_grandpa.py -- --cane` 또는 `-- --cart`로 다시 렌더할 수 있으며, 렌더된 PNG를 투명 영역에 맞게 잘라 `img/`의 WebP로 교체한다.
 
 ## 자료 갱신
 

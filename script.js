@@ -702,6 +702,14 @@
       this.clock = text(s, 128, 92, String(this.green), 48, '#2b3138', 900, 'start');
       text(s, 130, 116, '초 남음', 14, '#566471', 700, 'start');
       this.walkG = el('g', {}, s);
+      // Blender에서 만든 점토 인형의 투명 렌더. 발 위치는 기존 횡단 좌표에 고정한다.
+      this.walkShadow = el('ellipse', { rx: this.cart ? 38 : 26, ry: 5, fill: '#181b20', opacity: .25 }, this.walkG);
+      this.walkImage = el('image', {
+        href: `img/grandpa_${this.cart ? 'cart' : 'cane'}.webp`,
+        width: this.cart ? 107 : 68, height: 190,
+        'preserveAspectRatio': 'xMidYMid meet'
+      }, this.walkG);
+      this.walkBubble = el('g', {}, this.walkG);
       this.bracket = el('g', { opacity: 0 }, s);
       this.bLine = el('line', { y1: 140, y2: 140, x2: this.X1, stroke: C.r, 'stroke-width': 4 }, this.bracket);
       this.bL = el('line', { y1: 128, y2: 152, stroke: C.r, 'stroke-width': 4 }, this.bracket);
@@ -830,16 +838,19 @@
       this.lr.setAttribute('filter', red ? 'drop-shadow(0 0 6px #e0443a)' : ''); this.lg.setAttribute('filter', red ? '' : 'drop-shadow(0 0 6px #2fbf71)');
       this.clock.textContent = this.waitUntil ? '–' : Math.ceil(sig);
       const x = this.X0 + (this.pos / this.dist) * (this.X1 - this.X0);
-      // 걷는 사람: 보행속도 장의 클레이 아이콘(고령 하위 15%)을 그대로 쓰고, 움직인 거리만큼 걸음을 옮긴다
+      // 점토 3D 렌더를 이동 거리와 연결한다. 정지 시에는 발 위치가 흔들리지 않는다.
       const moving = this.running && !this.waitUntil && this.pos < this.dist;
       const phase = moving ? (x - this.X0) / 18 : 0;
-      this.walkG.innerHTML = '';
-      if (this.cart) clayCart(this.walkG, x, this.FOOT, 1.55, phase);
-      clayWalker(this.walkG, x, this.FOOT, 'slow', 1.55, moving ? phase : 0);
+      const bob = moving && !reduce ? Math.abs(Math.sin(phase)) * 2.5 : 0;
+      this.walkShadow.setAttribute('cx', x + (this.cart ? 12 : 2));
+      this.walkShadow.setAttribute('cy', this.FOOT + 3);
+      this.walkImage.setAttribute('x', x - (this.cart ? 32 : 21));
+      this.walkImage.setAttribute('y', this.FOOT - 185 - bob);
+      this.walkBubble.replaceChildren();
       // 신호등이 깜빡이기 시작하면 머리 위에 말풍선
       if (flash && !this.done && this.pos < this.dist) {
         const bx = Math.min(Math.max(x + 18, 120), 860), by = this.FOOT - 238;
-        const bg = el('g', {}, this.walkG);
+        const bg = el('g', {}, this.walkBubble);
         el('path', { d: `M${bx - 86},${by - 26} h172 a12 12 0 0 1 12 12 v28 a12 12 0 0 1 -12 12 H${x + 10} l-14 18 l2 -18 H${bx - 86} a12 12 0 0 1 -12 -12 v-28 a12 12 0 0 1 12 -12z`, fill: '#fff', stroke: '#202020', 'stroke-width': 3, 'stroke-linejoin': 'round' }, bg);
         text(bg, bx, by + 9, '빨리 가야 해!', 22, '#202020', 900, 'middle');
       }
