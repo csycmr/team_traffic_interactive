@@ -493,7 +493,7 @@
     const clip = el('clipPath', { id: 'seoulClip' }, defs);
     el('path', { d: ringD(whole.ring) }, clip);
     L.gu = el('g', {}, s);
-    el('path', { d: ringD(whole.ring), fill: C.side, filter: 'url(#landShadow)' }, L.gu);
+    el('path', { d: ringD(whole.ring), fill: '#F1DE9A', filter: 'url(#landShadow)' }, L.gu); // 버터 옐로
     const inLand = el('g', { 'clip-path': 'url(#seoulClip)' }, L.gu);
     el('rect', { x: 0, y: 0, width: W0, height: H0, filter: 'url(#paperGrain)', opacity: .35 }, inLand);
     // 한강(자치구 경계에서 근사한 장식용 선)
@@ -503,9 +503,9 @@
       el('path', { d: rd, fill: 'none', stroke: '#c3d3cf', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .8 }, inLand);
     }
     // 자치구 경계는 가는 점선으로만
-    for (const g of gus) el('path', { d: ringD(g.ring), fill: 'none', stroke: '#b3a991', 'stroke-width': .8, 'stroke-dasharray': '2 3', 'vector-effect': 'non-scaling-stroke' }, inLand);
+    for (const g of gus) el('path', { d: ringD(g.ring), fill: 'none', stroke: '#c9b26a', 'stroke-width': .8, 'stroke-dasharray': '2 3', 'vector-effect': 'non-scaling-stroke' }, inLand);
     el('path', { d: ringD(whole.ring), fill: 'none', stroke: '#f4efe3', 'stroke-width': 3, opacity: .7, 'vector-effect': 'non-scaling-stroke' }, inLand);
-    el('path', { d: ringD(whole.ring), fill: 'none', stroke: '#bdb29b', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, L.gu);
+    el('path', { d: ringD(whole.ring), fill: 'none', stroke: '#cdb76e', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, L.gu);
     // 점은 점토 원반 이미지(확대 시 크기는 setVb에서 맞춘다)
     const disc = (parent, x, y, r, img, extra = {}) => el('image', { href: img, x: x - r, y: y - r, width: r * 2, height: r * 2, 'data-r': r, 'data-cx': x, 'data-cy': y, ...extra }, parent);
     L.zonePoly = el('g', {}, s);
@@ -525,7 +525,7 @@
     let best = null;
     for (const z of D.zone_polygons) for (const c of z.ring) { const [x, y] = proj(...c); const d = Math.hypot(x - ax, y - ay); if (!best || d < best.d) best = { x, y, d }; }
     if (best) el('line', { x1: ax, y1: ay, x2: best.x, y2: best.y, stroke: C.k, 'stroke-width': 2, 'stroke-dasharray': '5 4', 'vector-effect': 'non-scaling-stroke' }, L.zoom);
-    el('circle', { cx: ax, cy: ay, r: 9, fill: C.y, stroke: C.k, 'stroke-width': 3, 'data-r': 9, 'data-sw': 3 }, L.zoom);
+    el('circle', { cx: ax, cy: ay, r: 9, fill: C.y, stroke: C.k, 'stroke-width': 4, 'data-r': 9, 'data-sw': 4 }, L.zoom);
     map.label = text(L.zoom, ax + 14, ay - 14, D.anchor.name, 18, C.k, 900);
     map.full = [0, 0, W0, H0];
     const span = 34;
