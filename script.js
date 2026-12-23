@@ -87,7 +87,7 @@
       srcDamage: sm.repeat3_cases.source, srcHotspots: D.sources.hotspots, srcTypes: D.sources.facility_types,
     };
     $$('[data-bind]').forEach(n => { if (v[n.dataset.bind] != null) n.textContent = fmt(v[n.dataset.bind]); });
-    $('#planList').innerHTML = D.plan_2021.items.map(p => `<li><b>${p.type}</b> ${p.target ? p.target + ' ' : ''}${p.count}곳</li>`).join('');
+    if ($('#planList')) $('#planList').innerHTML = D.plan_2021.items.map(p => `<li><b>${p.type}</b> ${p.target ? p.target + ' ' : ''}${p.count}곳</li>`).join('');
     const srcs = [...Object.values(D.sources), D.walking_speeds_source, D.crossing.source, `${cs.source} — 기사에 없는 내용은 쓰지 않았다`, `${D.crossing_share.label}: ${D.crossing_share.source}`];
     $('#sourceList').innerHTML = srcs.map(t => `<li>${t}</li>`).join('');
     // 2021년 이후 선정 자료의 사고건수는 최근 3년 합계라 해마다 겹친다. 연도별로 더하지 않고 명단 등재만 쌓는다.
@@ -597,7 +597,7 @@
       ob.observe(bars.parentElement); // 자기 자신은 잘려 있어 감지되지 않으므로 부모를 본다
     } else if (bars) bars.classList.add('grow');
     const cols = [C.t, C.y, C.g, C.r, '#cfc7b6', '#8f877a', '#bfb7a6'];
-    $('#typeBars').innerHTML = types.map((r, i) => `<div style="flex:${r.zones};background:${cols[i % cols.length]}" title="${r.type} ${r.zones}곳 (${r.percent}%)"><span>${i < 2 ? `${r.type} ${r.zones}` : ''}</span></div>`).join('');
+    $('#typeBars').innerHTML = types.map((r, i) => `<div style="flex:${r.zones};background:${cols[i % cols.length]}" title="${r.type} ${r.zones}곳 (${r.percent}%)"><span>${i < 2 ? `${r.type} ${r.zones}` : i === 2 ? `기타 공원·노인교실 등 · ${types.slice(2).reduce((a, t) => a + t.zones, 0)}곳` : ''}</span></div>`).join('');
   }
   function box(s, x, y, w, h, fill, label, color, dash) {
     el('rect', { x, y, width: w, height: h, fill, stroke: dash ? C.k : 'none', 'stroke-dasharray': dash ? '6 4' : 'none', 'stroke-width': 2 }, s);
@@ -615,7 +615,6 @@
     box(s, 280, 135, 150, 80, C.k, '지자체 검토', C.y);
     box(s, 480, 135, 140, 80, C.y, '지정', C.k);
     arrow(s, 210, 85, 278, 160); arrow(s, 210, 255, 278, 195, true); arrow(s, 430, 175, 478, 175);
-    text(s, 20, 335, '사고 기록은 어디에서 반영되나?', 18, C.r, 900);
   }
   function drawFlow() {
     const s = $('#flowSvg'); s.innerHTML = '';
