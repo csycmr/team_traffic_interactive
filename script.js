@@ -89,7 +89,7 @@
     };
     $$('[data-bind]').forEach(n => { if (v[n.dataset.bind] != null) n.textContent = fmt(v[n.dataset.bind]); });
     if ($('#planList')) $('#planList').innerHTML = D.plan_2021.items.map(p => `<li><b>${p.type}</b> ${p.target ? p.target + ' ' : ''}${p.count}곳</li>`).join('');
-    const srcs = [...Object.values(D.sources), D.walking_speeds_source, D.crossing.source, `${cs.source} — 기사에 없는 내용은 쓰지 않았다`, `${D.crossing_share.label}: ${D.crossing_share.source}`];
+    const srcs = [...Object.values(D.sources), D.walking_speeds_source, D.crossing.source];
     $('#sourceList').innerHTML = srcs.map(t => `<li>${t}</li>`).join('');
     // 2021년 이후 선정 자료의 사고건수는 최근 3년 합계라 해마다 겹친다. 연도별로 더하지 않고 명단 등재만 쌓는다.
     for (const r of a.series) {
