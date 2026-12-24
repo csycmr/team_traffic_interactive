@@ -733,10 +733,19 @@
     build() {
       const s = el('svg', { viewBox: '0 0 1000 380', role: 'img', 'aria-label': `${this.dist}m 횡단보도를 건너는 모의 화면` });
       this.root.appendChild(s); this.svg = s;
-      // 배경: 「고령자의 교통안전」 뉴스룸 푸터의 길 그래픽을 차용 — 종이 바탕, 뒤로 눕힌 아스팔트 평면,
-      // 테라코타 보도블록과 밝은 연석, 흰 횡단보도 줄, 단순한 신호등
+      // 원래 횡단보도·인도·보행섬의 좌표를 유지하고 점토 재질만 입힌다.
       clayDefs(s);
       const defs = el('defs', {}, s);
+      const claySurface = (id, file, fallback) => {
+        const pattern = el('pattern', { id, patternUnits: 'userSpaceOnUse', width: 220, height: 220 }, defs);
+        el('rect', { width: 220, height: 220, fill: fallback }, pattern);
+        el('image', { href: `img/${file}`, width: 220, height: 220, preserveAspectRatio: 'none' }, pattern);
+      };
+      claySurface(`simRoad${this.mode}`, 'sim_clay_road.webp', '#2b3138');
+      claySurface(`simSidewalk${this.mode}`, 'sim_clay_sidewalk.webp', '#c2571c');
+      claySurface(`simCrosswalk${this.mode}`, 'sim_clay_crosswalk.webp', '#f3f1e9');
+      const relief = el('filter', { id: `simRelief${this.mode}`, x: '-10%', y: '-10%', width: '120%', height: '125%' }, defs);
+      el('feDropShadow', { dx: 1, dy: 2, stdDeviation: 1.1, 'flood-color': '#16171a', 'flood-opacity': .42 }, relief);
       const glow = el('radialGradient', { id: 'simGlow' + this.mode, cx: '85%', cy: '0%', r: '75%' }, defs);
       el('stop', { offset: '0%', 'stop-color': '#f4c20d', 'stop-opacity': .2 }, glow); el('stop', { offset: '60%', 'stop-color': '#f4c20d', 'stop-opacity': 0 }, glow);
       el('rect', { width: 1000, height: 380, fill: '#EEEAE0' }, s);
@@ -748,18 +757,19 @@
         return el('polygon', Object.assign({ points: pts }, attrs), s);
       };
       const SW = .15;
-      quad(0, 1, 0, 1, { fill: '#2b3138' });
-      quad(0, SW, 0, 1, { fill: '#c2571c' }); quad(1 - SW, 1, 0, 1, { fill: '#c2571c' });
+      quad(0, 1, 0, 1, { fill: `url(#simRoad${this.mode})` });
+      quad(0, SW, 0, 1, { fill: `url(#simSidewalk${this.mode})`, filter: `url(#simRelief${this.mode})` });
+      quad(1 - SW, 1, 0, 1, { fill: `url(#simSidewalk${this.mode})`, filter: `url(#simRelief${this.mode})` });
       // 보도블록 줄눈: 폭 4칸 × 깊이 3칸
       for (const [u0, u1] of [[0, SW], [1 - SW, 1]]) {
-        for (let i = 1; i < 4; i++) { const u = u0 + (u1 - u0) * i / 4; const [x1, y1] = P(u, 0), [x2, y2] = P(u, 1); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, s); }
-        for (let j = 1; j < 3; j++) { const v = j / 3; const [x1, y1] = P(u0, v), [x2, y2] = P(u1, v); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, s); }
+        for (let i = 1; i < 4; i++) { const u = u0 + (u1 - u0) * i / 4; const [x1, y1] = P(u, 0), [x2, y2] = P(u, 1); el('line', { x1, y1, x2, y2, stroke: '#7f351c', 'stroke-width': 2, opacity: .62, 'stroke-linecap': 'round' }, s); }
+        for (let j = 1; j < 3; j++) { const v = j / 3; const [x1, y1] = P(u0, v), [x2, y2] = P(u1, v); el('line', { x1, y1, x2, y2, stroke: '#7f351c', 'stroke-width': 2, opacity: .62, 'stroke-linecap': 'round' }, s); }
       }
       // 연석
-      for (const u of [SW, 1 - SW]) { const [x1, y1] = P(u, 0), [x2, y2] = P(u, 1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 6 }, s); }
+      for (const u of [SW, 1 - SW]) { const [x1, y1] = P(u, 0), [x2, y2] = P(u, 1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 6, 'stroke-linecap': 'round', filter: `url(#simRelief${this.mode})` }, s); }
       // 횡단보도 흰 줄(칸 폭의 가운데 절반)
       const NB = 14;
-      for (let k = 0; k < NB; k++) { const u0 = SW + (1 - 2 * SW) * (k + .25) / NB, u1 = SW + (1 - 2 * SW) * (k + .75) / NB; quad(u0, u1, .06, .94, { fill: '#f3f5f6' }); }
+      for (let k = 0; k < NB; k++) { const u0 = SW + (1 - 2 * SW) * (k + .25) / NB, u1 = SW + (1 - 2 * SW) * (k + .75) / NB; quad(u0, u1, .06, .94, { fill: `url(#simCrosswalk${this.mode})`, filter: `url(#simRelief${this.mode})` }); }
       this.VW = .5; // 걷는 깊이
       [this.X0] = P(SW, this.VW); [this.X1] = P(1 - SW, this.VW); this.FOOT = P(0, this.VW)[1];
       const lb = (x, t, an) => { const n = text(s, x, 370, t, 17, '#EEEAE0', 900, an); n.setAttribute('stroke', '#2b3138'); n.setAttribute('stroke-width', 5); n.setAttribute('paint-order', 'stroke'); };
@@ -768,12 +778,12 @@
       this.island = el('g', { opacity: 0 }, s);
       const IW = .054, iv0 = .06, iv1 = .94;
       const iq = (u0, u1, v0, v1, attrs) => el('polygon', Object.assign({ points: [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map(p => p.map(n => n.toFixed(1)).join(',')).join(' ') }, attrs), this.island);
-      iq(.5 - IW, .5 + IW, iv0, iv1, { fill: '#c2571c' });
-      for (let i = 1; i < 3; i++) { const u = .5 - IW + 2 * IW * i / 3; const [x1, y1] = P(u, iv0), [x2, y2] = P(u, iv1); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, this.island); } // 보도블록 3×3
-      for (let j = 1; j < 3; j++) { const v = iv0 + (iv1 - iv0) * j / 3; const [x1, y1] = P(.5 - IW, v), [x2, y2] = P(.5 + IW, v); el('line', { x1, y1, x2, y2, stroke: '#e08a45', 'stroke-width': 2 }, this.island); }
-      for (const u of [.5 - IW, .5 + IW]) { const [x1, y1] = P(u, iv0), [x2, y2] = P(u, iv1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 5 }, this.island); }
-      { const [x1, y1] = P(.5 - IW, iv0), [x2, y2] = P(.5 + IW, iv0); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 5 }, this.island); }
-      { const [x1, y1] = P(.5 - IW, iv1), [x2, y2] = P(.5 + IW, iv1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 4 }, this.island); }
+      iq(.5 - IW, .5 + IW, iv0, iv1, { fill: `url(#simSidewalk${this.mode})`, filter: `url(#simRelief${this.mode})` });
+      for (let i = 1; i < 3; i++) { const u = .5 - IW + 2 * IW * i / 3; const [x1, y1] = P(u, iv0), [x2, y2] = P(u, iv1); el('line', { x1, y1, x2, y2, stroke: '#7f351c', 'stroke-width': 2, opacity: .62 }, this.island); } // 보도블록 3×3
+      for (let j = 1; j < 3; j++) { const v = iv0 + (iv1 - iv0) * j / 3; const [x1, y1] = P(.5 - IW, v), [x2, y2] = P(.5 + IW, v); el('line', { x1, y1, x2, y2, stroke: '#7f351c', 'stroke-width': 2, opacity: .62 }, this.island); }
+      for (const u of [.5 - IW, .5 + IW]) { const [x1, y1] = P(u, iv0), [x2, y2] = P(u, iv1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 5, filter: `url(#simRelief${this.mode})` }, this.island); }
+      { const [x1, y1] = P(.5 - IW, iv0), [x2, y2] = P(.5 + IW, iv0); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 5, filter: `url(#simRelief${this.mode})` }, this.island); }
+      { const [x1, y1] = P(.5 - IW, iv1), [x2, y2] = P(.5 + IW, iv1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 4, filter: `url(#simRelief${this.mode})` }, this.island); }
       const [ix] = P(.5, 0);
       const itx = text(this.island, ix, 372, '보행섬', 17, '#EEEAE0', 900, 'middle'); itx.setAttribute('stroke', '#2b3138'); itx.setAttribute('stroke-width', 5); itx.setAttribute('paint-order', 'stroke');
       this.car = el('g', {}, s); this.carShade = el('rect', {}, this.car); // 차량 그림은 쓰지 않는다

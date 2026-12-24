@@ -23,6 +23,8 @@
 
 보행속도 그래프에는 일반 보행자, 할머니, 느린 걸음의 할아버지, 보행기를 미는 할머니 이미지를 차례로 사용한다. 횡단 시뮬레이터는 A에서 걷는 할아버지, B에서 보행기를 미는 할머니, C에서 장바구니를 끄는 할아버지 이미지를 사용한다. 여섯 이미지는 사용자가 제공한 클레이 캐릭터 파일이다. 걸음 속도, 신호 시간, 거리 계산은 기존 로직을 따른다. 캐릭터 전체는 [`characters.html`](characters.html)에서 볼 수 있다.
 
+횡단 시뮬레이터 A·B·C의 도로·인도·흰 횡단보도 줄은 손으로 빚은 점토 표면 이미지(`img/sim_clay_*.webp`)를 SVG 패턴으로 입혔다. C의 보행섬도 인도와 같은 점토 표면을 쓴다. 횡단보도와 보행섬의 도형 좌표 및 게임 계산은 그대로다.
+
 ## 자료 갱신
 
 원자료와 계산은 [csycmr/team_traffic_live](https://github.com/csycmr/team_traffic_live)의 `data/`와 `app/services/elder_road_service.py`에 있다. 수치가 바뀌면 그 저장소에서 아래처럼 JSON을 다시 만들어 이 저장소의 `data/elder-road.json`을 교체한다.
