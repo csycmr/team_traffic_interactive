@@ -390,14 +390,25 @@
     text(s, 40, 50, '보행속도 (m/s)', 26, C.k, 900);
     el('line', { x1: 80, y1: AX, x2: 920, y2: AX, stroke: C.k, 'stroke-width': 2 }, s);
     for (let v = lo; v <= hi + 1e-9; v += .2) { el('line', { x1: x(v), y1: AX - 8, x2: x(v), y2: AX + 8, stroke: C.k }, s); text(s, x(v), AX + 34, v.toFixed(1), 15, C.g, 700, 'middle'); }
-    const kindOf = { aid: 'aid', elderly_p15: 'slow', elderly: 'elder', general: 'adult' };
+    const figures = {
+      aid: ['grandmother_walker', 1132 / 1390],
+      elderly_p15: ['grandfather', 874 / 1800],
+      elderly: ['grandmother', 1132 / 1390],
+      general: ['adult', 1087 / 1446]
+    };
     const sorted = [...D.walking_speeds].sort((a, b) => b.value - a.value);
     sorted.forEach((w, i) => {
       const slow = w.value < 1, ly = i % 2 ? 268 : 238;
       const an = i === sorted.length - 1 ? 'end' : i === sorted.length - 2 ? 'start' : 'middle';
       const c = slow ? C.r : C.k;
       const cx = x(w.value);
-      clayWalker(s, cx - (w.key === 'aid' ? 14 : 0), 200, kindOf[w.key] || 'elder', .82);
+      const [figure, ratio] = figures[w.key];
+      const height = 120, width = height * ratio;
+      el('image', {
+        href: `img/characters/${figure}.webp`,
+        x: cx - width / 2, y: 202 - height, width, height,
+        preserveAspectRatio: 'xMidYMax meet'
+      }, s);
       el('line', { x1: cx, y1: ly + 12, x2: cx, y2: AX - 12, stroke: c, 'stroke-dasharray': '4 4' }, s);
       el('circle', { cx, cy: AX, r: 13, fill: c }, s);
       text(s, cx, ly, `${w.label} ${w.value}`, 19, c, 900, an);
@@ -670,7 +681,12 @@
   class Crossing {
     constructor(root, mode, cr) {
       this.root = root; this.mode = mode; this.cr = cr;
-      this.cap = mode === 'A' ? cr.speed_go_value : cr.speed_return_value; this.cart = mode !== 'A';
+      this.cap = mode === 'A' ? cr.speed_go_value : cr.speed_return_value;
+      this.character = {
+        A: { file: 'grandfather_stride', width: 138, foot: 190, offset: 43 },
+        B: { file: 'grandmother_walker', width: 155, foot: 190, offset: 45 },
+        C: { file: 'grandfather_trolley', width: 138, foot: 184.8, offset: 42 }
+      }[mode];
       this.dist = cr.distance_m; this.green = cr.green_s; this.timeScale = cr.time_scale; // 화면 1초 = 가상 time_scale초
       this.opts = new Set();
       this.build(); this.reset();
@@ -731,16 +747,18 @@
       this.clock = text(s, 128, 92, String(this.green), 48, '#2b3138', 900, 'start');
       text(s, 130, 116, '초 남음', 14, '#566471', 700, 'start');
       this.walkG = el('g', {}, s);
-      // Blender에서 만든 점토 인형의 투명 렌더. 발 위치는 기존 횡단 좌표에 고정한다.
-      this.walkShadow = el('ellipse', { rx: this.cart ? 52 : 33, ry: 7, fill: '#181b20', opacity: .22 }, this.walkG);
-      // 그림 속 신발·바퀴 바닥 위치(이미지 기준으로 잰 값). 뒷발은 원근 때문에 조금 위에 있다
-      this.footShadows = (this.cart
-        ? [{ dx: -15, dy: -12, rx: 12 }, { dx: 17, dy: -5, rx: 12 }, { dx: 56, dy: 0, rx: 9 }]
-        : [{ dx: -4, dy: -7, rx: 12 }, { dx: 30, dy: 0, rx: 13 }]
-      ).map(f => ({ ...f, node: el('ellipse', { rx: f.rx, ry: 3.5, fill: '#121416', opacity: .52 }, this.walkG) }));
+      // 영상 속 클레이 인물의 투명 이미지. 신발과 바퀴를 도로면에 맞춘다.
+      this.walkShadow = el('ellipse', { rx: this.mode === 'A' ? 45 : 65, ry: 7, fill: '#181b20', opacity: .2 }, this.walkG);
+      // 이미지의 발끝·바퀴 기준점은 assets/characters/manifest.json에도 기록했다.
+      const contacts = {
+        A: [{ dx: -22, dy: -3, rx: 14 }, { dx: 52, dy: -2, rx: 14 }],
+        B: [{ dx: -17, dy: -3, rx: 13 }, { dx: 9, dy: -2, rx: 12 }, { dx: 42, dy: 0, rx: 11 }, { dx: 98, dy: 0, rx: 11 }],
+        C: [{ dx: -18, dy: -3, rx: 13 }, { dx: 22, dy: -6, rx: 12 }, { dx: 82, dy: 0, rx: 11 }]
+      };
+      this.footShadows = contacts[this.mode].map(f => ({ ...f, node: el('ellipse', { rx: f.rx, ry: 3.5, fill: '#121416', opacity: .52 }, this.walkG) }));
       this.walkImage = el('image', {
-        href: `img/grandpa_${this.cart ? 'cart' : 'cane'}.webp`,
-        width: this.cart ? 107 : 68, height: 190,
+        href: `img/characters/${this.character.file}.webp`,
+        width: this.character.width, height: 190,
         'preserveAspectRatio': 'xMidYMid meet'
       }, this.walkG);
       this.walkBubble = el('g', {}, this.walkG);
@@ -873,14 +891,14 @@
       this.clock.textContent = this.waitUntil ? '–' : Math.ceil(sig);
       const x = this.X0 + (this.pos / this.dist) * (this.X1 - this.X0);
       // 발·지팡이 끝(또는 장바구니 바퀴)을 도로면에 붙인 채 수평으로 이동시킨다.
-      this.walkShadow.setAttribute('cx', x + (this.cart ? 17 : 2));
+      this.walkShadow.setAttribute('cx', x + (this.mode === 'A' ? 10 : 25));
       this.walkShadow.setAttribute('cy', this.FOOT - 2);
       for (const { dx, dy, node } of this.footShadows) {
         node.setAttribute('cx', x + dx);
         node.setAttribute('cy', this.FOOT + dy + .5);
       }
-      this.walkImage.setAttribute('x', x - (this.cart ? 32 : 21));
-      this.walkImage.setAttribute('y', this.FOOT - 185); // 앞발(장바구니는 바퀴) 바닥이 도로면에 닿게
+      this.walkImage.setAttribute('x', x - this.character.offset);
+      this.walkImage.setAttribute('y', this.FOOT - this.character.foot);
       this.walkBubble.replaceChildren();
       // 신호등이 깜빡이기 시작하면 머리 위에 말풍선
       if (flash && !this.done && this.pos < this.dist) {

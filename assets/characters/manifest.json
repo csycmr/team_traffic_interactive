@@ -1,12 +1,73 @@
 {
-  "reference": "User-provided crossing video; stylized interpretation, not a direct frame extraction",
-  "canvas_px": [768, 768],
-  "facing": "right, three-quarter side view",
+  "style": "영상 속 손으로 빚은 점토 인물의 표정과 질감을 유지한 투명 이미지",
+  "source": "사용자가 제공한 클레이 캐릭터 이미지 6장(WebP 원본, PNG는 무손실 형식 변환)",
+  "facing": "right",
   "characters": [
-    { "id": "grandfather", "label": "할아버지", "foot_y_px": 692, "webp": "img/characters/grandfather.webp", "model": "assets/characters/grandfather.glb" },
-    { "id": "grandmother", "label": "할머니", "foot_y_px": 692, "webp": "img/characters/grandmother.webp", "model": "assets/characters/grandmother.glb" },
-    { "id": "adult", "label": "일반 보행자", "foot_y_px": 694, "webp": "img/characters/adult.webp", "model": "assets/characters/adult.glb" },
-    { "id": "grandmother_walker", "label": "보행기 잡고 걷는 할머니", "foot_y_px": 720, "webp": "img/characters/grandmother_walker.webp", "model": "assets/characters/grandmother_walker.glb" },
-    { "id": "grandfather_trolley", "label": "장바구니 끄는 할아버지", "foot_y_px": 716, "webp": "img/characters/grandfather_trolley.webp", "model": "assets/characters/grandfather_trolley.glb" }
+    {
+      "id": "grandfather",
+      "label": "할아버지",
+      "size_px": [
+        874,
+        1800
+      ],
+      "foot_y_px": 1800,
+      "webp": "img/characters/grandfather.webp",
+      "png": "assets/characters/grandfather.png"
+    },
+    {
+      "id": "grandmother",
+      "label": "할머니",
+      "size_px": [
+        1132,
+        1390
+      ],
+      "foot_y_px": 1390,
+      "webp": "img/characters/grandmother.webp",
+      "png": "assets/characters/grandmother.png"
+    },
+    {
+      "id": "adult",
+      "label": "일반 보행자",
+      "size_px": [
+        1087,
+        1446
+      ],
+      "foot_y_px": 1446,
+      "webp": "img/characters/adult.webp",
+      "png": "assets/characters/adult.png"
+    },
+    {
+      "id": "grandmother_walker",
+      "label": "보행기 할머니",
+      "size_px": [
+        1132,
+        1390
+      ],
+      "foot_y_px": 1390,
+      "webp": "img/characters/grandmother_walker.webp",
+      "png": "assets/characters/grandmother_walker.png"
+    },
+    {
+      "id": "grandfather_trolley",
+      "label": "장바구니 할아버지",
+      "size_px": [
+        1068,
+        1472
+      ],
+      "foot_y_px": 1432,
+      "webp": "img/characters/grandfather_trolley.webp",
+      "png": "assets/characters/grandfather_trolley.png"
+    },
+    {
+      "id": "grandfather_stride",
+      "label": "할아버지 느린 걸음 보조 컷",
+      "size_px": [
+        1069,
+        1472
+      ],
+      "foot_y_px": 1472,
+      "webp": "img/characters/grandfather_stride.webp",
+      "png": "assets/characters/grandfather_stride.png"
+    }
   ]
 }
