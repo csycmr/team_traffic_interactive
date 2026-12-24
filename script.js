@@ -1076,8 +1076,8 @@
     const pb = $('#kimPlay'), mb = $('#kimMute');
     let userPaused = false;
     const sync = () => {
-      pb.textContent = v.paused ? '▶ 재생' : '❚❚ 일시정지'; pb.setAttribute('aria-label', v.paused ? '재생' : '일시정지');
-      mb.textContent = v.muted ? '🔇 소리 켜기' : '🔊 소리 끄기'; mb.setAttribute('aria-label', v.muted ? '소리 켜기' : '소리 끄기'); mb.setAttribute('aria-pressed', String(!v.muted));
+      pb.textContent = v.paused ? '▶' : '❚❚'; pb.setAttribute('aria-label', v.paused ? '재생' : '일시정지'); pb.title = pb.getAttribute('aria-label');
+      mb.textContent = v.muted ? '🔇' : '🔊'; mb.setAttribute('aria-label', v.muted ? '소리 켜기' : '소리 끄기'); mb.title = mb.getAttribute('aria-label'); mb.setAttribute('aria-pressed', String(!v.muted));
     };
     pb.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(() => {}); } else { userPaused = true; v.pause(); } });
     mb.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted && v.paused && !userPaused) v.play().catch(() => {}); sync(); });

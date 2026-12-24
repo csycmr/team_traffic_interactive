@@ -249,3 +249,6 @@ a{color:inherit}
 .qv-frame{position:relative;aspect-ratio:16/9;background:#141414;box-shadow:0 10px 28px #0003}
 .qv-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .qv-box figcaption{margin-top:.5rem;font-size:.8rem;font-weight:700;opacity:.7}
+.qv-controls button{min-width:2.4rem;height:2.2rem;padding:0 .6rem;font-size:1rem;line-height:1}
+.wrap.qv-split{width:min(1400px,94vw);grid-template-columns:1.9fr 1fr;gap:clamp(1.5rem,3vw,3rem)}
+@media(max-width:900px){.wrap.qv-split{grid-template-columns:1fr}}
