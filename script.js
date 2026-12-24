@@ -820,7 +820,7 @@
       // 조작부
       const bar = document.createElement('div'); bar.className = 'sim-bar'; this.root.appendChild(bar);
       if (this.mode !== 'C') {
-        this.tapBtn = Object.assign(document.createElement('button'), { className: 'tap', type: 'button', textContent: '걸음 재촉하기 ▶' });
+        this.tapBtn = Object.assign(document.createElement('button'), { className: 'tap', type: 'button', textContent: '출발하기 ▶' });
         this.tapBtn.setAttribute('aria-describedby', 'tapHelp' + this.mode);
         bar.appendChild(this.tapBtn);
         this.tapBtn.addEventListener('pointerdown', e => { e.preventDefault(); this.tap(); });
@@ -829,13 +829,24 @@
         this.autoBtn.addEventListener('click', () => { if (this.hint) this.hint.hidden = true; this.auto = true; this.start(); });
         bar.appendChild(this.autoBtn);
       } else {
-        this.playBtn = Object.assign(document.createElement('button'), { className: 'tap', type: 'button', textContent: '다시 건너기 ▶' });
+        // 출발하기 → (출발 후) 다시 시작: 처음 자리에서 새로 건넌다
+        this.playBtn = Object.assign(document.createElement('button'), { className: 'tap', type: 'button', textContent: '출발하기 ▶' });
         this.playBtn.addEventListener('click', () => { this.reset(); this.auto = true; this.start(); });
         bar.appendChild(this.playBtn);
+        // 멈추기: 지금 자리에 멈춘다(다시 누르면 이어 간다)
+        this.stopBtn = Object.assign(document.createElement('button'), { className: 'ghost', type: 'button', textContent: '멈추기' });
+        this.stopBtn.addEventListener('click', () => {
+          if (this.done) return;
+          if (this.running) { cancelAnimationFrame(this.raf); this.running = false; this.paused = true; this.stopBtn.textContent = '이어 가기'; }
+          else if (this.paused) { this.paused = false; this.stopBtn.textContent = '멈추기'; this.start(); }
+        });
+        bar.appendChild(this.stopBtn);
       }
-      this.resetBtn = Object.assign(document.createElement('button'), { className: 'ghost', type: 'button', textContent: '처음부터' });
-      this.resetBtn.addEventListener('click', () => this.reset());
-      bar.appendChild(this.resetBtn);
+      if (this.mode !== 'C') {
+        this.resetBtn = Object.assign(document.createElement('button'), { className: 'ghost', type: 'button', textContent: '처음부터' });
+        this.resetBtn.addEventListener('click', () => this.reset());
+        bar.appendChild(this.resetBtn);
+      }
       this.msg = document.createElement('p'); this.msg.className = 'msg'; this.msg.setAttribute('aria-live', 'polite'); this.msg.id = 'tapHelp' + this.mode;
       bar.appendChild(this.msg);
     }
@@ -848,8 +859,11 @@
       // 산정속도를 0.7m/s로 낮추면 녹색 시간 = 횡단거리 ÷ 0.7
       this.signal = (this.opts.has('slow07') ? Math.ceil(this.dist / this.cr.slow_speed) : this.green) + (this.opts.has('extend') ? this.cr.extend_s : 0);
       this.segment = this.opts.has('island') ? this.cr.island_segment_m : this.dist;
-      if (this.tapBtn) { this.tapBtn.disabled = false; this.autoBtn.disabled = false; }
-      this.msg.textContent = this.mode === 'C' ? '조건을 고르고 "다시 건너기"를 누르세요.' : '버튼(또는 스페이스바)을 빠르게 눌러 걸음을 재촉하세요.';
+      this.paused = false;
+      if (this.tapBtn) { this.tapBtn.disabled = false; this.autoBtn.disabled = false; this.tapBtn.textContent = '출발하기 ▶'; }
+      if (this.playBtn) this.playBtn.textContent = '출발하기 ▶';
+      if (this.stopBtn) { this.stopBtn.textContent = '멈추기'; this.stopBtn.disabled = true; }
+      this.msg.textContent = this.mode === 'C' ? '조건을 고르고 "출발하기"를 누르세요.' : '버튼(또는 스페이스바)을 빠르게 눌러 걸음을 재촉하세요.';
       this.lpiTag.textContent = '';
       if (this.mode === 'B') { const a = $('#afterB'); if (a) a.hidden = true; }
       this.render();
@@ -864,6 +878,9 @@
       if (this.running) return;
       this.running = true; this.last = performance.now();
       if (this.autoBtn) this.autoBtn.disabled = true;
+      if (this.tapBtn) this.tapBtn.textContent = '재촉하기 ▶';
+      if (this.playBtn) this.playBtn.textContent = '다시 시작 ▶';
+      if (this.stopBtn) this.stopBtn.disabled = false;
       const loop = now => {
         const dt = Math.min(.05, (now - this.last) / 1000); this.last = now;
         this.step(dt);
@@ -911,6 +928,7 @@
     }
     finish(ok) {
       this.running = false; this.done = true;
+      if (this.stopBtn) this.stopBtn.disabled = true;
       if (this.tapBtn) this.tapBtn.disabled = true;
       if (ok) {
         const parts = [];
