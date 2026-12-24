@@ -893,12 +893,19 @@
       this.walkImage.setAttribute('x', x - this.character.offset);
       this.walkImage.setAttribute('y', this.FOOT - this.character.foot);
       this.walkBubble.replaceChildren();
-      // 신호등이 깜빡이기 시작하면 머리 위에 말풍선
+      // 신호등이 깜빡이기 시작하면 캐릭터 오른쪽에 말풍선(오른쪽 끝에 닿으면 왼쪽으로)
       if (flash && !this.done && this.pos < this.dist) {
-        const bx = Math.min(Math.max(x + 18, 120), 860), by = this.FOOT - 238;
+        const bw = 150, bh = 40, cy = this.FOOT - 150;
+        const right = x - this.character.offset + this.character.width - 6, left = x - this.character.offset + 6;
+        const onRight = right + 16 + bw <= 990;
+        const bx0 = onRight ? right + 16 : left - 16 - bw;
+        const tip = onRight ? `M${bx0},${cy - 6} L${bx0 - 14},${cy + 4} L${bx0},${cy + 8}` : `M${bx0 + bw},${cy - 6} L${bx0 + bw + 14},${cy + 4} L${bx0 + bw},${cy + 8}`;
         const bg = el('g', {}, this.walkBubble);
-        el('path', { d: `M${bx - 86},${by - 26} h172 a12 12 0 0 1 12 12 v28 a12 12 0 0 1 -12 12 H${x + 10} l-14 18 l2 -18 H${bx - 86} a12 12 0 0 1 -12 -12 v-28 a12 12 0 0 1 12 -12z`, fill: '#fff', stroke: '#202020', 'stroke-width': 3, 'stroke-linejoin': 'round' }, bg);
-        text(bg, bx, by + 9, '빨리 가야 해!', 22, '#202020', 900, 'middle');
+        el('rect', { x: bx0, y: cy - bh / 2, width: bw, height: bh, rx: 12, fill: '#fff', stroke: '#202020', 'stroke-width': 2 }, bg);
+        el('path', { d: tip, fill: '#fff', stroke: '#202020', 'stroke-width': 2, 'stroke-linejoin': 'round' }, bg);
+        el('rect', { x: onRight ? bx0 - 1 : bx0 + bw - 2, y: cy - 4, width: 3, height: 10, fill: '#fff' }, bg); // 꼬리와 몸통 이음새 지우기
+        const t = text(bg, bx0 + bw / 2, cy + 7, '빨리 가야 해!', 19, '#202020', 400, 'middle');
+        t.setAttribute('font-family', "'BubbleFont','AliceDigitalLearning',sans-serif");
       }
       const showB = this.done && !(this.dist - this.pos < .05) || (this.mode === 'A' && this.endedOnce);
       this.bracket.setAttribute('opacity', showB ? 1 : 0);
