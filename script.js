@@ -1069,7 +1069,23 @@
   })();
 
   /* ---------- 시작 ---------- */
-  drawPath(); drawFlow(); drawCycle();
+  drawPath(); drawFlow();
+  // 4장 인터뷰 배경 영상: 화면에 들어오면 재생, 벗어나면 멈춤
+  (function () {
+    const v = $('#kimVideo'); if (!v) return;
+    const pb = $('#kimPlay'), mb = $('#kimMute');
+    let userPaused = false;
+    const sync = () => {
+      pb.textContent = v.paused ? '▶ 재생' : '❚❚ 일시정지'; pb.setAttribute('aria-label', v.paused ? '재생' : '일시정지');
+      mb.textContent = v.muted ? '🔇 소리 켜기' : '🔊 소리 끄기'; mb.setAttribute('aria-label', v.muted ? '소리 켜기' : '소리 끄기'); mb.setAttribute('aria-pressed', String(!v.muted));
+    };
+    pb.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(() => {}); } else { userPaused = true; v.pause(); } });
+    mb.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted && v.paused && !userPaused) v.play().catch(() => {}); sync(); });
+    ['play', 'pause', 'volumechange'].forEach(ev => v.addEventListener(ev, sync));
+    // 화면에 들어오면 재생(직접 멈춘 경우는 그대로), 벗어나면 멈춘다
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!userPaused) v.play().catch(() => {}); } else v.pause(); }), { threshold: .25 }).observe(v);
+    sync();
+  })();
   fetch(DATA_URL).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(data => {
     D = data;
     bindNumbers(); setCounter(0);
