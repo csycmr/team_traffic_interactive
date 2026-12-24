@@ -751,9 +751,9 @@
       const SW = .15;
       // 사진의 차도·인도·횡단보도를 그대로 쓴다. SVG는 움직이는 요소만 담당한다.
       this.VW = .5; // 걷는 깊이
-      // 배경 이미지의 인도 경계는 이 높이에서 왼쪽 약 120, 오른쪽 약 870이다.
-      // 첫 프레임은 뒷발이 인도에 놓이고, 완주 프레임은 앞발이 반대편 인도에 닿는다.
-      this.X0 = 125; this.X1 = 870; this.FOOT = P(0, this.VW)[1];
+      // 첫 프레임에서 발이 왼쪽 보도 안쪽에 보이도록 여유를 둔다.
+      // 완주 프레임은 오른쪽 보도 경계에 맞춘다.
+      this.X0 = 65; this.X1 = 870; this.FOOT = P(0, this.VW)[1];
       const lb = (x, t, an) => { const n = text(s, x, 370, t, 17, '#EEEAE0', 900, an); n.setAttribute('stroke', '#2b3138'); n.setAttribute('stroke-width', 5); n.setAttribute('paint-order', 'stroke'); };
       lb(this.X0, '0m', 'start'); lb(this.X1, `${this.dist}m`, 'end');
       // 보행섬: 중앙선 자리에 양끝 인도와 같은 보도블록을 횡단보도 흰 줄과 같은 깊이로 깐다
@@ -769,19 +769,14 @@
       const [ix] = P(.5, 0);
       const itx = text(this.island, ix, 372, '보행섬', 17, '#EEEAE0', 900, 'middle'); itx.setAttribute('stroke', '#2b3138'); itx.setAttribute('stroke-width', 5); itx.setAttribute('paint-order', 'stroke');
       this.car = el('g', {}, s); this.carShade = el('rect', {}, this.car); // 차량 그림은 쓰지 않는다
-      // 신호등(푸터와 같은 모양) · 남은 초
-      const clockPlate = el('g', {}, s);
-      el('rect', { x: 24, y: 18, width: 132, height: 66, rx: 12, fill: '#172126', stroke: '#f5cf42', 'stroke-width': 3 }, clockPlate);
-      this.clock = text(clockPlate, 90, 65, String(this.green), 46, '#f5d34d', 900, 'middle');
-      const lt = el('g', { transform: 'translate(65,93) scale(1.2)' }, s);
-      el('rect', { x: 6, y: 2, width: 32, height: 76, rx: 8, fill: '#1b2026', stroke: '#566471', 'stroke-width': 2 }, lt);
-      this.lr = el('circle', { cx: 22, cy: 22, r: 11, fill: '#e0443a' }, lt);
-      this.lg = el('circle', { cx: 22, cy: 58, r: 11, fill: '#2fbf71' }, lt);
-      el('rect', { x: 19, y: 78, width: 6, height: 34, fill: '#566471' }, lt);
-      const remainingLabel = text(s, 90, 230, '초 남음', 16, '#f5f2e9', 800, 'middle');
-      remainingLabel.setAttribute('stroke', '#172126');
-      remainingLabel.setAttribute('stroke-width', 4);
-      remainingLabel.setAttribute('paint-order', 'stroke');
+      // 신호등과 카운트를 우상단의 한 판에 배치한다. 기둥 없이 캐릭터와 분리된다.
+      const signalPanel = el('g', {}, s);
+      el('rect', { x: 735, y: 18, width: 245, height: 82, rx: 13, fill: '#172126', stroke: '#f5cf42', 'stroke-width': 3 }, signalPanel);
+      el('rect', { x: 750, y: 29, width: 42, height: 60, rx: 9, fill: '#0c1115', stroke: '#566471', 'stroke-width': 2 }, signalPanel);
+      this.lr = el('circle', { cx: 771, cy: 44, r: 10, fill: '#e0443a' }, signalPanel);
+      this.lg = el('circle', { cx: 771, cy: 73, r: 10, fill: '#2fbf71' }, signalPanel);
+      this.clock = text(signalPanel, 863, 74, String(this.green), 51, '#f5d34d', 900, 'middle');
+      text(signalPanel, 929, 67, '초 남음', 18, '#f5f2e9', 800, 'middle');
       this.walkG = el('g', {}, s);
       // 영상 속 클레이 인물의 투명 이미지. 신발과 바퀴를 도로면에 맞춘다.
       this.walkShadow = el('ellipse', { rx: this.mode === 'A' ? 45 : 65, ry: 7, fill: '#181b20', opacity: .2 }, this.walkG);
