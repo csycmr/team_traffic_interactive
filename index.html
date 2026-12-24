@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="style.css?v=clay-20261222">
+<link rel="stylesheet" href="style.css?v=article-20261224">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -72,6 +72,8 @@
     <div class="step" data-scene="matrix" data-hl="5"><div class="card"><p class="big-copy"><b class="r" data-bind="streak5">—</b>곳은 <span data-bind="yearsN">—</span>년 내리 빠지지 않았다.</p><p>경동시장교차로와 청량리전통시장이 모두 이 안에 있다.</p></div></div>
     <div class="step" data-scene="units"><div class="card"><p class="big-copy"><span class="c-pink"><span data-bind="hotspots">—</span>곳</span> → <span class="c-scarlet"><span data-bind="repeat3">—</span>곳</span> → <span class="c-deep"><span data-bind="streak5">—</span>곳</span>.</p><p>한 번 위험하다고 확인된 자리가 이듬해에도, 그 다음 해에도 다시 확인된다.</p></div></div>
     <div class="step" data-scene="kpi"><div class="card"><p><span data-bind="casesFrom">—</span>~<span data-bind="casesTo">—</span>년 반복된 <span data-bind="repeat3">—</span>곳의 다발지역 경계 안에서 노인이 포함된 보행사고의 수.</p></div></div>
+    <div class="step" data-scene="kpi"><div class="card"><p class="big-copy">청량리전통시장 다발지역에서는 30건 중 <b class="r">16건</b>, 강북구 미아사거리역 일대에서는 18건 중 <b class="r">13건</b>에서 사망자나 중상자가 나왔다.</p><p>시장과 역 주변, 일상적인 이동 공간에서 사고가 반복된다.</p></div></div>
+    <div class="step" data-scene="kpi"><div class="card"><p class="big-copy">노인 보행사고는 결과가 무겁다.</p><p>2022~2025년 서울의 보행사고 피해자 가운데 65세 이상은 <b class="r">52.1%</b>가 사망하거나 중상을 입었다. 65세 미만(24.9%)의 두 배가 넘는다.</p></div></div>
     <div class="step" data-scene="timeline"><div class="card"><p class="big-copy">청량리 일대는 개선 계획이 나오는 동안에도 사고가 이어졌다.</p><p><span data-bind="eventsText">—</span>. 그 사이 <span data-bind="timelineSite">—</span> 부근은 <span data-bind="timelineCount">—</span>년 연속 다발지역이었다.</p></div></div>
     <div class="step" data-scene="walker"><div class="card dark"><p class="big-copy">오늘도 많은 사람이 그곳으로 향한다.</p></div></div>
   </div>
@@ -107,8 +109,8 @@
     <div class="sim" data-sim="B"></div>
     <div class="after-sim" id="afterB" hidden>
       <p class="big-copy">신호가 끝났다. 아직 길 위에 있다.</p>
-      <div class="pict" id="pict" role="img" aria-label="고령 보행자 피해 중 횡단 중 비율 100명 환산"></div>
-      <p>고령 보행자 피해의 <b class="r"><span data-bind="crossingShare">—</span>%</b>는 길을 건너는 중에 일어났다. <span class="badge verify">분자·분모 확인</span></p>
+      <div class="pict" id="pict" role="img" aria-label="노인 보행사고 피해자 중 횡단 중 비율 100명 환산"></div>
+      <p>2022~2025년 서울에서 보행사고를 당한 노인 7,695명 중 <b class="r"><span data-bind="crossingShare">—</span>%</b>는 길을 건너던 중 사고를 당했다.</p>
     </div>
   </div>
 </section>
@@ -123,7 +125,7 @@
     <div class="step" data-scene="phases" data-ph="0"><div class="card"><p class="big-copy">동대문경찰서의 신호운영표로 교차로 205곳의 횡단 현시 359건을 살폈다.</p></div></div>
     <div class="step" data-scene="phases" data-ph="10"><div class="card"><p class="big-copy">고령 보행자 하위 15%의 걸음, 초속 0.88m로는 이 가운데 <b class="r">10건</b>에서 녹색신호가 끝나기 전에 횡단을 마칠 수 없었다.</p></div></div>
     <div class="step" data-scene="phases" data-ph="49"><div class="card"><p class="big-copy">보행보조기를 쓰는 사람의 걸음, 초속 0.78m로는 <b class="r">49건</b>으로 늘어난다.</p></div></div>
-    <div class="step" data-scene="starts" data-st="green"><div class="card"><p class="big-copy">녹색 고정신호에 출발하고도 횡단을 마치지 못한 고령 보행자는 1,059명 중 <b class="r">25명</b>. 일반 보행자의 약 5배였다.</p></div></div>
+    <div class="step" data-scene="starts" data-st="green"><div class="card"><p class="big-copy">녹색 고정신호에 출발하고도 횡단을 마치지 못한 고령 보행자는 1,059명 중 <b class="r">25명</b>(2.4%). 일반 보행자는 1,850명 중 9명(0.5%)으로, 약 5배 차이다.</p></div></div>
     <div class="step" data-scene="starts" data-st="flash"><div class="card"><p class="big-copy">녹색 점멸 중에 출발한 고령 보행자는 137명 중 <b class="r">100명</b>이 신호 안에 건너지 못했다.</p></div></div>
     <div class="step" data-scene="starts" data-st="flash"><div class="card"><p class="big-copy">늦은 출발 시점 또한 사고로 이어질 수 있다.</p></div></div>
   </div>
@@ -142,7 +144,9 @@
   <div class="steps">
     <div class="step" data-scene="map" data-map="zones"><div class="card"><p class="big-copy">서울의 노인보호구역 <b class="t" data-bind="zones">—</b>곳.</p><p><span data-bind="topTypes">—</span> 같은 시설 앞에 지정된 곳이 가장 많다.</p></div></div>
     <div class="step" data-scene="map" data-map="hot"><div class="card"><p class="big-copy">여기에 고령 보행사고 다발지역 <b class="r" data-bind="hotspots">—</b>곳을 겹치면 <b class="r" data-bind="hotspotsOutZone">—</b>곳이 보호구역과 불일치한다.</p></div></div>
+    <div class="step" data-scene="map" data-map="hot"><div class="card"><p class="big-copy">다발지역 안 횡단보도 904개 가운데 노인보호구역에 들어간 것은 <b class="r">9개</b>(1.0%)뿐이다.</p><p>노인 보행사고 피해자의 32.4%는 길을 건너다 다쳤다.</p></div></div>
     <div class="step" data-scene="map" data-map="repeat"><div class="card"><p class="big-copy">다발지역으로 반복 지정되는 <span data-bind="repeat3">—</span>곳 가운데 <b class="r" data-bind="repeat3OutZone">—</b>곳은 보호구역 밖에 있다.</p><p>검은 원은 <span data-bind="repeatMin">—</span>년 이상 연속 지정된 곳이다.</p></div></div>
+    <div class="step" data-scene="map" data-map="repeat"><div class="card"><p class="big-copy">3회 연속 선정된 강북구 미아사거리역 일대에서 가장 가까운 보호구역까지는 직선으로 약 <b class="r">1.37km</b>.</p><p>5회 연속 선정된 미아역교차로도 가장 가까운 보호구역과 약 582m 떨어져 있다.</p></div></div>
     <div class="step" data-scene="map" data-map="zoom"><div class="card"><p class="big-copy"><span data-bind="anchorName">—</span>에서 가장 가까운 보호구역 경계까지 <b class="y-ink" data-bind="anchorNearest">—</b>m.</p><p>보호구역은 <span data-bind="anchorNearestName">—</span> 앞에 그어져 있고, <span data-bind="anchorStreak">—</span>년 연속 위험한 사거리는 그 밖에 있다.</p></div></div>
   </div>
 </section>
@@ -177,7 +181,6 @@
       <label><input type="checkbox" value="extend"><div class="opt"><b>보행 시간 늘리기</b><small>최대 <i data-bind="extend">—</i>초 연장 · 종로구 2곳 운영</small></div></label>
       <label><input type="checkbox" value="slow07"><div class="opt"><b>산정속도 낮추기</b><small>초속 1.0m→0.7m · 동대문경찰서 적용 사례</small></div></label>
       <label><input type="checkbox" value="island"><div class="opt"><b>보행섬 설치하기</b><small>차로 중앙 안전지대</small></div></label>
-      <label><input type="checkbox" value="lpi"><div class="opt"><b>보행자 우선 출발하기</b><small>회전 차량보다 <i data-bind="lpi">—</i>초 먼저</small></div></label>
     </div>
     <div class="sim" data-sim="C"></div>
     <p class="small"><span data-bind="calcText">—</span> 실제 장소의 측정값이나 사고 감소 효과가 아니다.</p><p class="small" data-bind="crossingSource">—</p>
@@ -187,7 +190,7 @@
 <section class="interlude light" aria-label="재평가">
   <div class="wrap split">
     <div><svg id="cycleSvg" class="chart small-chart" viewBox="0 0 640 360" role="img" aria-label="선정 조치 재평가 순환"></svg></div>
-    <div><p class="big-copy">선정에서 끝나지 않게.</p><p>다발지역으로 선정한 뒤 무엇을 고쳤는지, 그 뒤 사고가 줄었는지 다시 평가하고 공개한다. 지금은 선정 이후의 기록이 끊겨 있다. <span class="badge wait">행정기관 취재 대기</span></p><p class="small">비용과 차량 소통에 대한 반론, 담당 기관의 답변은 취재 후 이 자리에 싣는다.</p></div>
+    <div><p class="big-copy">선정에서 끝나지 않게.</p><p>다발지역으로 선정한 뒤 무엇을 고쳤는지, 그 뒤 사고가 줄었는지 다시 평가하고 공개한다. 지금은 선정 이후의 기록이 끊겨 있다.</p><blockquote class="quote"><p>“단순한 지정 건수를 넘어 노인의 실제 보행 안전과 사고 감소, 주민이 체감하는 안전을 중심으로 성과지표를 설정할 필요가 있다.”</p><cite>김상태 성균관대 행정학과 교수</cite></blockquote></div>
   </div>
 </section>
 
@@ -197,7 +200,7 @@
     <div class="scene scene-roadview" data-scene="rv2"><div id="roadview2" class="roadview"></div><div class="rv-fallback" id="rvFallback2" hidden><div class="rv-fallback-art" aria-hidden="true"></div><p class="rv-reason"></p></div><div class="rv-ui" aria-hidden="true"><span>카카오맵 로드뷰 360°</span><span>경동시장사거리</span></div></div>
   </div>
   <div class="steps">
-    <div class="step" data-scene="rv2"><div class="card dark"><p class="kicker">다시, 경동시장사거리</p><p class="big-copy">위험한 자리는 이미 알려져 있다.</p><p><span data-bind="anchorStreak">—</span>년 연속 명단. <span data-bind="latestFrom">—</span>~<span data-bind="latestYear">—</span>년 선정 자료에 기록된 사고 <b class="y" data-bind="latestAcc">—</b>건, 사망 <b class="r" data-bind="latestDead">—</b>명. 보호구역 경계는 <span data-bind="anchorNearest">—</span>m 밖.</p></div></div>
+    <div class="step" data-scene="rv2"><div class="card dark"><p class="kicker">다시, 경동시장사거리</p><p class="big-copy">위험한 자리는 이미 알려져 있다.</p><p><span data-bind="anchorStreak">—</span>년 연속 명단. 보호구역 경계는 <span data-bind="anchorNearest">—</span>m 밖.</p></div></div>
     <div class="step" data-scene="rv2"><div class="card dark"><p class="display y">보호도 그 자리에서<br>시작해야 한다.</p></div></div>
     <div class="step" data-scene="rv2"><div class="card dark"><p class="big-copy">서로 다른 걸음이<br>모두 안전할 수 있도록.</p></div></div>
   </div>
@@ -212,6 +215,6 @@
 </main>
 
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=d1608fa2d10dd9f0ccae1a7049b4f0be&amp;autoload=false"></script>
-<script src="script.js?v=clay-cast-20261224"></script>
+<script src="script.js?v=article-20261224"></script>
 </body>
 </html>
