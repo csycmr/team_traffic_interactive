@@ -117,16 +117,16 @@
   const rvs = [];
   function rvFail(reason) {
     console.warn('로드뷰:', reason);
-    ['rvFallback', 'rvFallback2'].forEach(id => {
+    ['rvFallback'].forEach(id => {
       const n = document.getElementById(id); if (!n) return;
       n.hidden = false; const p = $('.rv-reason', n); if (p) p.textContent = `로드뷰를 불러오지 못했습니다 · ${reason}`;
     });
   }
-  // 서두·에필로그 로드뷰 시점: 카카오맵 제기동 고산자로(경동시장사거리 서쪽), 2026년 06월 촬영 파노라마
+  // 서두 로드뷰 시점: 카카오맵 제기동 고산자로(경동시장사거리 서쪽), 2026년 06월 촬영 파노라마
   // https://map.kakao.com/?map_attribute=ROADVIEW&panoid=1212407736&pan=0.0&tilt=13.0 (urlX=508459, urlY=1132972)
   const RV_VIEW = { panoId: 1212407736, lat: 37.578243, lng: 127.038305, pan: 0, tilt: 13 };
   function initRoadviews() {
-    const targets = ['roadview', 'roadview2'];
+    const targets = ['roadview'];
     if (!window.kakao || !kakao.maps || !kakao.maps.load) return rvFail('카카오맵 SDK가 로드되지 않음(키·허용 도메인 확인)');
     let settled = false;
     const timer = setTimeout(() => { if (!settled) rvFail('응답 시간 초과(키·허용 도메인 확인)'); }, 8000);
@@ -1000,7 +1000,7 @@
       $$('.scene', sec).forEach(s => s.classList.toggle('on', s.dataset.scene === id));
       active.set(sec, step);
       // 배경 영상: 해당 장면이 켜질 때만 처음부터 재생하고, 벗어나면 멈춘다
-      [['#walkerVideo', 'ch1', 'walker'], ['#nowVideo', 'prologue', 'now'], ['#fieldVideo', 'ch2', 'field']].forEach(([sel, stage, scene]) => {
+      [['#walkerVideo', 'ch1', 'walker'], ['#nowVideo', 'prologue', 'now'], ['#fieldVideo', 'ch2', 'field'], ['#epilogueVideo', 'epilogue', 'rv2']].forEach(([sel, stage, scene]) => {
         const v = $(sel); if (!v) return;
         if (sec.dataset.stage === stage && id === scene) { if (v.paused) { v.currentTime = 0; v.play().catch(() => {}); } }
         else v.pause();
@@ -1020,9 +1020,9 @@
         if (mode === 'total') setCounter(series.years.length - 1);
         if (mode === 'intro') setCounter(0);
       }
-      const rvOn = (sec.dataset.stage === 'prologue' && id === 'rv') || sec.dataset.stage === 'epilogue';
+      const rvOn = sec.dataset.stage === 'prologue' && id === 'rv';
       rvs.forEach((it, k) => {
-        const on = rvOn && ((k === 0) === (sec.dataset.stage === 'prologue'));
+        const on = rvOn && k === 0;
         if (on && !it.active && it.ready) { try { it.rv.relayout(); } catch (e) { /* 무시 */ } }
         it.active = on;
       });
