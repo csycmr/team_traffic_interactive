@@ -751,7 +751,9 @@
       const SW = .15;
       // 사진의 차도·인도·횡단보도를 그대로 쓴다. SVG는 움직이는 요소만 담당한다.
       this.VW = .5; // 걷는 깊이
-      [this.X0] = P(SW, this.VW); [this.X1] = P(1 - SW, this.VW); this.FOOT = P(0, this.VW)[1];
+      // 배경 이미지의 인도 경계는 이 높이에서 왼쪽 약 120, 오른쪽 약 870이다.
+      // 첫 프레임은 뒷발이 인도에 놓이고, 완주 프레임은 앞발이 반대편 인도에 닿는다.
+      this.X0 = 125; this.X1 = 870; this.FOOT = P(0, this.VW)[1];
       const lb = (x, t, an) => { const n = text(s, x, 370, t, 17, '#EEEAE0', 900, an); n.setAttribute('stroke', '#2b3138'); n.setAttribute('stroke-width', 5); n.setAttribute('paint-order', 'stroke'); };
       lb(this.X0, '0m', 'start'); lb(this.X1, `${this.dist}m`, 'end');
       // 보행섬: 중앙선 자리에 양끝 인도와 같은 보도블록을 횡단보도 흰 줄과 같은 깊이로 깐다
