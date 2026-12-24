@@ -724,7 +724,7 @@
       this.character = {
         A: { file: 'grandfather_stopmotion', width: 175, foot: 183, offset: 70, cropX: 130, cropW: 500 },
         B: { file: 'grandmother_walker_stopmotion', width: 192, foot: 183, offset: 60, cropX: 100, cropW: 550 },
-        C: { file: 'grandfather_trolley', width: 138, foot: 184.8, offset: 42 }
+        C: { file: 'grandfather_trolley_stopmotion', width: 182, foot: 181, offset: 55, cropX: 0, cropW: 623.5, frameW: 623.5, frameH: 630.5, sheetW: 1247, sheetH: 1261, ext: 'png' }
       }[mode];
       this.dist = cr.distance_m; this.green = cr.green_s; this.timeScale = cr.time_scale; // 화면 1초 = 가상 time_scale초
       this.opts = new Set();
@@ -733,7 +733,7 @@
     build() {
       const s = el('svg', { viewBox: '0 0 1000 380', role: 'img', 'aria-label': `${this.dist}m 횡단보도를 건너는 모의 화면` });
       this.root.appendChild(s); this.svg = s;
-      // 원래 횡단보도·인도·보행섬의 좌표를 유지하고 점토 재질만 입힌다.
+      // 원래 보행섬 좌표를 유지하고 새 도로 배경 위에 점토 질감을 입힌다.
       clayDefs(s);
       const defs = el('defs', {}, s);
       const claySurface = (id, file, fallback) => {
@@ -741,35 +741,15 @@
         el('rect', { width: 220, height: 220, fill: fallback }, pattern);
         el('image', { href: `img/${file}`, width: 220, height: 220, preserveAspectRatio: 'none' }, pattern);
       };
-      claySurface(`simRoad${this.mode}`, 'sim_clay_road.webp', '#2b3138');
       claySurface(`simSidewalk${this.mode}`, 'sim_clay_sidewalk.webp', '#c2571c');
-      claySurface(`simCrosswalk${this.mode}`, 'sim_clay_crosswalk.webp', '#f3f1e9');
       const relief = el('filter', { id: `simRelief${this.mode}`, x: '-10%', y: '-10%', width: '120%', height: '125%' }, defs);
       el('feDropShadow', { dx: 1, dy: 2, stdDeviation: 1.1, 'flood-color': '#16171a', 'flood-opacity': .42 }, relief);
-      const glow = el('radialGradient', { id: 'simGlow' + this.mode, cx: '85%', cy: '0%', r: '75%' }, defs);
-      el('stop', { offset: '0%', 'stop-color': '#f4c20d', 'stop-opacity': .2 }, glow); el('stop', { offset: '60%', 'stop-color': '#f4c20d', 'stop-opacity': 0 }, glow);
-      el('rect', { width: 1000, height: 380, fill: '#EEEAE0' }, s);
-      el('rect', { width: 1000, height: 380, fill: `url(#simGlow${this.mode})` }, s);
+      // 세로 방향의 차도를 화면 폭에 맞추고 하단 횡단보도가 걷는 발밑에 오도록 자른다.
+      el('image', { href: 'img/sim_clay_scene.png', x: 0, y: -180, width: 1000, height: 563, preserveAspectRatio: 'none' }, s);
       const TOP = 175, BOT = 380, SH = .3; // 평면 위·아래 y, 위쪽이 좁아지는 비율
       const P = (u, v) => [500 + (u - .5) * 1000 * (1 - SH * v), BOT - (BOT - TOP) * v];
-      const quad = (u0, u1, v0, v1, attrs) => {
-        const pts = [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
-        return el('polygon', Object.assign({ points: pts }, attrs), s);
-      };
       const SW = .15;
-      quad(0, 1, 0, 1, { fill: `url(#simRoad${this.mode})` });
-      quad(0, SW, 0, 1, { fill: `url(#simSidewalk${this.mode})`, filter: `url(#simRelief${this.mode})` });
-      quad(1 - SW, 1, 0, 1, { fill: `url(#simSidewalk${this.mode})`, filter: `url(#simRelief${this.mode})` });
-      // 보도블록 줄눈: 폭 4칸 × 깊이 3칸
-      for (const [u0, u1] of [[0, SW], [1 - SW, 1]]) {
-        for (let i = 1; i < 4; i++) { const u = u0 + (u1 - u0) * i / 4; const [x1, y1] = P(u, 0), [x2, y2] = P(u, 1); el('line', { x1, y1, x2, y2, stroke: '#7f351c', 'stroke-width': 2, opacity: .62, 'stroke-linecap': 'round' }, s); }
-        for (let j = 1; j < 3; j++) { const v = j / 3; const [x1, y1] = P(u0, v), [x2, y2] = P(u1, v); el('line', { x1, y1, x2, y2, stroke: '#7f351c', 'stroke-width': 2, opacity: .62, 'stroke-linecap': 'round' }, s); }
-      }
-      // 연석
-      for (const u of [SW, 1 - SW]) { const [x1, y1] = P(u, 0), [x2, y2] = P(u, 1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 6, 'stroke-linecap': 'round', filter: `url(#simRelief${this.mode})` }, s); }
-      // 횡단보도 흰 줄(칸 폭의 가운데 절반)
-      const NB = 14;
-      for (let k = 0; k < NB; k++) { const u0 = SW + (1 - 2 * SW) * (k + .25) / NB, u1 = SW + (1 - 2 * SW) * (k + .75) / NB; quad(u0, u1, .06, .94, { fill: `url(#simCrosswalk${this.mode})`, filter: `url(#simRelief${this.mode})` }); }
+      // 사진의 차도·인도·횡단보도를 그대로 쓴다. SVG는 움직이는 요소만 담당한다.
       this.VW = .5; // 걷는 깊이
       [this.X0] = P(SW, this.VW); [this.X1] = P(1 - SW, this.VW); this.FOOT = P(0, this.VW)[1];
       const lb = (x, t, an) => { const n = text(s, x, 370, t, 17, '#EEEAE0', 900, an); n.setAttribute('stroke', '#2b3138'); n.setAttribute('stroke-width', 5); n.setAttribute('paint-order', 'stroke'); };
@@ -788,13 +768,18 @@
       const itx = text(this.island, ix, 372, '보행섬', 17, '#EEEAE0', 900, 'middle'); itx.setAttribute('stroke', '#2b3138'); itx.setAttribute('stroke-width', 5); itx.setAttribute('paint-order', 'stroke');
       this.car = el('g', {}, s); this.carShade = el('rect', {}, this.car); // 차량 그림은 쓰지 않는다
       // 신호등(푸터와 같은 모양) · 남은 초
-      const lt = el('g', { transform: 'translate(38,18) scale(1.45)' }, s);
+      const clockPlate = el('g', {}, s);
+      el('rect', { x: 24, y: 18, width: 132, height: 66, rx: 12, fill: '#172126', stroke: '#f5cf42', 'stroke-width': 3 }, clockPlate);
+      this.clock = text(clockPlate, 90, 65, String(this.green), 46, '#f5d34d', 900, 'middle');
+      const lt = el('g', { transform: 'translate(65,93) scale(1.2)' }, s);
       el('rect', { x: 6, y: 2, width: 32, height: 76, rx: 8, fill: '#1b2026', stroke: '#566471', 'stroke-width': 2 }, lt);
       this.lr = el('circle', { cx: 22, cy: 22, r: 11, fill: '#e0443a' }, lt);
       this.lg = el('circle', { cx: 22, cy: 58, r: 11, fill: '#2fbf71' }, lt);
       el('rect', { x: 19, y: 78, width: 6, height: 34, fill: '#566471' }, lt);
-      this.clock = text(s, 128, 92, String(this.green), 48, '#2b3138', 900, 'start');
-      text(s, 130, 116, '초 남음', 14, '#566471', 700, 'start');
+      const remainingLabel = text(s, 90, 230, '초 남음', 16, '#f5f2e9', 800, 'middle');
+      remainingLabel.setAttribute('stroke', '#172126');
+      remainingLabel.setAttribute('stroke-width', 4);
+      remainingLabel.setAttribute('paint-order', 'stroke');
       this.walkG = el('g', {}, s);
       // 영상 속 클레이 인물의 투명 이미지. 신발과 바퀴를 도로면에 맞춘다.
       this.walkShadow = el('ellipse', { rx: this.mode === 'A' ? 45 : 65, ry: 7, fill: '#181b20', opacity: .2 }, this.walkG);
@@ -805,23 +790,16 @@
         C: [{ dx: -18, dy: -3, rx: 13 }, { dx: 22, dy: -6, rx: 12 }, { dx: 82, dy: 0, rx: 11 }]
       };
       this.footShadows = contacts[this.mode].map(f => ({ ...f, node: el('ellipse', { rx: f.rx, ry: 3.5, fill: '#121416', opacity: .52 }, this.walkG) }));
-      if (this.mode === 'C') {
-        this.walkImage = el('image', {
-          href: `img/characters/${this.character.file}.webp`,
-          width: this.character.width, height: 190,
-          preserveAspectRatio: 'xMidYMid meet'
-        }, this.walkG);
-      } else {
-        // 첨부된 2×2 컷 전체를 보관하고, 중첩 SVG의 viewBox로 한 컷만 보여 준다.
-        this.walkImage = el('svg', {
-          width: this.character.width, height: 190, overflow: 'hidden',
-          preserveAspectRatio: 'none'
-        }, this.walkG);
-        el('image', {
-          href: `img/characters/${this.character.file}.webp`,
-          width: 1448, height: 1086, preserveAspectRatio: 'none'
-        }, this.walkImage);
-      }
+      // 세 모드 모두 2×2 스톱모션 시트에서 한 컷씩 보여 준다.
+      this.walkImage = el('svg', {
+        width: this.character.width, height: 190, overflow: 'hidden',
+        preserveAspectRatio: 'none'
+      }, this.walkG);
+      el('image', {
+        href: `img/characters/${this.character.file}.${this.character.ext || 'webp'}`,
+        width: this.character.sheetW || 1448, height: this.character.sheetH || 1086,
+        preserveAspectRatio: 'none'
+      }, this.walkImage);
       this.walkBubble = el('g', {}, this.walkG);
       this.bracket = el('g', { opacity: 0 }, s);
       this.bLine = el('line', { y1: 140, y2: 140, x2: this.X1, stroke: C.r, 'stroke-width': 4 }, this.bracket);
@@ -960,11 +938,12 @@
     }
     render() {
       const sig = Math.max(0, this.signal - this.t);
-      const red = this.t >= this.signal && !this.waitUntil;
-      const flash = !red && sig < this.signal * .6;
+      const red = !!this.waitUntil || this.t >= this.signal;
+      const flash = this.running && !red && sig <= Math.min(10, this.signal / 3);
       this.lr.setAttribute('opacity', red ? 1 : .16);
-      this.lg.setAttribute('opacity', red ? .16 : flash && Math.floor(performance.now() / 300) % 2 ? .16 : 1);
-      this.lr.setAttribute('filter', red ? 'drop-shadow(0 0 6px #e0443a)' : ''); this.lg.setAttribute('filter', red ? '' : 'drop-shadow(0 0 6px #2fbf71)');
+      const greenLit = !red && (!flash || Math.floor(performance.now() / 300) % 2 === 0);
+      this.lg.setAttribute('opacity', greenLit ? 1 : .16);
+      this.lr.setAttribute('filter', red ? 'drop-shadow(0 0 6px #e0443a)' : ''); this.lg.setAttribute('filter', greenLit ? 'drop-shadow(0 0 6px #2fbf71)' : '');
       this.clock.textContent = this.waitUntil ? '–' : Math.ceil(sig);
       const x = this.X0 + (this.pos / this.dist) * (this.X1 - this.X0);
       // 발·지팡이 끝(또는 장바구니 바퀴)을 도로면에 붙인 채 수평으로 이동시킨다.
@@ -976,13 +955,11 @@
       }
       this.walkImage.setAttribute('x', x - this.character.offset);
       this.walkImage.setAttribute('y', this.FOOT - this.character.foot);
-      if (this.mode !== 'C') {
-        // 이동한 거리에 맞춰 컷을 넘긴다. 멈추면 프레임도 멈춘다.
-        const frame = Math.floor(this.pos / .75) % 4;
-        const sx = this.character.cropX + (frame % 2) * 724;
-        const sy = Math.floor(frame / 2) * 543;
-        this.walkImage.setAttribute('viewBox', `${sx} ${sy} ${this.character.cropW} 543`);
-      }
+      // 이동한 거리에 맞춰 컷을 넘긴다. 보행섬 대기·일시정지에는 멈춘다.
+      const frame = Math.floor(this.pos / .75) % 4;
+      const sx = this.character.cropX + (frame % 2) * (this.character.frameW || 724);
+      const sy = Math.floor(frame / 2) * (this.character.frameH || 543);
+      this.walkImage.setAttribute('viewBox', `${sx} ${sy} ${this.character.cropW} ${this.character.frameH || 543}`);
       this.walkBubble.replaceChildren();
       // 신호등이 깜빡이기 시작하면 캐릭터 오른쪽에 말풍선(오른쪽 끝에 닿으면 왼쪽으로)
       if (flash && !this.done && this.pos < this.dist) {
