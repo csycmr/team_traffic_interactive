@@ -173,7 +173,6 @@
       el('stop', { offset: '100%', 'stop-color': dark }, g);
     };
     gradient('clayRed', '#d16b59', '#a33b34');
-    gradient('clayPale', '#eee6d8', '#bfb6a8');
     const clayPath = (cx, cy, i, j) => {
       const points = [];
       for (let k = 0; k < 18; k++) {
@@ -204,12 +203,11 @@
           el('image', { href: 'img/clay_disc.png', x: cx - r, y: cy - r, width: r * 2, height: r * 2, transform: `rotate(${rot} ${cx} ${cy})` }, cell);
           return;
         }
-        el('path', { d: path, fill: '#8c8278', opacity: .32, transform: 'translate(1.5 2.5)' }, g);
-        el('path', { d: path, fill: 'url(#clayPale)', stroke: '#bab0a2', 'stroke-width': .8 }, g);
-        el('ellipse', { cx: cx - 3, cy: cy - 3, rx: 5, ry: 2, fill: '#fff', opacity: selected ? .17 : .3, transform: `rotate(-23 ${cx - 3} ${cy - 3})` }, g);
+        // 미선정 해: 그림자·광택 없이 낮은 대비의 평면 점토 자국으로 남긴다.
+        el('path', { d: path, fill: '#e2dfd5', opacity: .68, stroke: '#c9c5b9', 'stroke-width': .45, 'stroke-opacity': .42 }, g);
         for (let n = 0; n < 6; n++) {
           const angle = n * 2.4 + i + j * 1.7;
-          el('circle', { cx: cx + Math.cos(angle) * 7, cy: cy + Math.sin(angle) * 6, r: .5, fill: selected ? '#87382f' : '#a79e90', opacity: .48 }, g);
+          el('circle', { cx: cx + Math.cos(angle) * 7, cy: cy + Math.sin(angle) * 6, r: .5, fill: '#b7b2a7', opacity: .18 }, g);
         }
       });
       text(g, left + years.length * cw - 12, cy + 5, h.overlap ? '보호구역 안' : '보호구역 밖', 13, h.overlap ? C.t : C.k, 700);
