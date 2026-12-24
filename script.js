@@ -1025,6 +1025,21 @@
     }, { passive: true });
   }
 
+  /* ---------- 상단 메뉴: 지금 읽는 장 표시 ---------- */
+  (function navState() {
+    const links = $$('.topbar nav a');
+    const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+    let cur = -1;
+    const update = () => {
+      const line = innerHeight * .4;
+      let k = 0;
+      secs.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top <= line) k = i; });
+      if (k === cur) return; cur = k;
+      links.forEach((a, i) => { a.classList.toggle('on', i === k); if (i === k) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    };
+    addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+  })();
+
   /* ---------- 시작 ---------- */
   drawPath(); drawFlow(); drawCycle();
   fetch(DATA_URL).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(data => {
