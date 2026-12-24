@@ -14,6 +14,7 @@
 | `script.js` | 스크롤텔링, SVG 차트, 횡단 시뮬레이터 A·B·C, 카카오 로드뷰 |
 | `data/elder-road.json` | 화면 수치 전체. 서울 교통안전 라이브 `GET /api/feature/elder-road` 응답의 스냅숏 |
 | `img/` | TAAS 다발지역 지도 캡처와 프롤로그 AI 재구성 일러스트 |
+| `img/characters/` · `assets/characters/` | 영상 참고 클레이 보행자 5종의 투명 이미지·3D 모델·미리보기·배치 기준 |
 | `img/grandpa_*.webp` | 횡단 시뮬레이터 A·B·C에 쓰는 투명 배경 3D 점토 인형 렌더 |
 | `assets/grandpa_*.glb` · `tools/make_grandpa.py` | 지팡이/장바구니 3D 원형과 Blender 생성 스크립트 |
 

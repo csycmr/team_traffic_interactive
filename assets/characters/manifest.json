@@ -1,0 +1,12 @@
+{
+  "reference": "User-provided crossing video; stylized interpretation, not a direct frame extraction",
+  "canvas_px": [768, 768],
+  "facing": "right, three-quarter side view",
+  "characters": [
+    { "id": "grandfather", "label": "할아버지", "foot_y_px": 692, "webp": "img/characters/grandfather.webp", "model": "assets/characters/grandfather.glb" },
+    { "id": "grandmother", "label": "할머니", "foot_y_px": 692, "webp": "img/characters/grandmother.webp", "model": "assets/characters/grandmother.glb" },
+    { "id": "adult", "label": "일반 보행자", "foot_y_px": 694, "webp": "img/characters/adult.webp", "model": "assets/characters/adult.glb" },
+    { "id": "grandmother_walker", "label": "보행기 잡고 걷는 할머니", "foot_y_px": 720, "webp": "img/characters/grandmother_walker.webp", "model": "assets/characters/grandmother_walker.glb" },
+    { "id": "grandfather_trolley", "label": "장바구니 끄는 할아버지", "foot_y_px": 716, "webp": "img/characters/grandfather_trolley.webp", "model": "assets/characters/grandfather_trolley.glb" }
+  ]
+}
