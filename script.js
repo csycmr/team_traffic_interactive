@@ -722,8 +722,8 @@
       this.root = root; this.mode = mode; this.cr = cr;
       this.cap = mode === 'A' ? cr.speed_go_value : cr.speed_return_value;
       this.character = {
-        A: { file: 'grandfather_stride', width: 138, foot: 190, offset: 43 },
-        B: { file: 'grandmother_walker', width: 155, foot: 190, offset: 45 },
+        A: { file: 'grandfather_stopmotion', width: 175, foot: 183, offset: 70, cropX: 130, cropW: 500 },
+        B: { file: 'grandmother_walker_stopmotion', width: 192, foot: 183, offset: 60, cropX: 100, cropW: 550 },
         C: { file: 'grandfather_trolley', width: 138, foot: 184.8, offset: 42 }
       }[mode];
       this.dist = cr.distance_m; this.green = cr.green_s; this.timeScale = cr.time_scale; // 화면 1초 = 가상 time_scale초
@@ -805,11 +805,23 @@
         C: [{ dx: -18, dy: -3, rx: 13 }, { dx: 22, dy: -6, rx: 12 }, { dx: 82, dy: 0, rx: 11 }]
       };
       this.footShadows = contacts[this.mode].map(f => ({ ...f, node: el('ellipse', { rx: f.rx, ry: 3.5, fill: '#121416', opacity: .52 }, this.walkG) }));
-      this.walkImage = el('image', {
-        href: `img/characters/${this.character.file}.webp`,
-        width: this.character.width, height: 190,
-        'preserveAspectRatio': 'xMidYMid meet'
-      }, this.walkG);
+      if (this.mode === 'C') {
+        this.walkImage = el('image', {
+          href: `img/characters/${this.character.file}.webp`,
+          width: this.character.width, height: 190,
+          preserveAspectRatio: 'xMidYMid meet'
+        }, this.walkG);
+      } else {
+        // 첨부된 2×2 컷 전체를 보관하고, 중첩 SVG의 viewBox로 한 컷만 보여 준다.
+        this.walkImage = el('svg', {
+          width: this.character.width, height: 190, overflow: 'hidden',
+          preserveAspectRatio: 'none'
+        }, this.walkG);
+        el('image', {
+          href: `img/characters/${this.character.file}.webp`,
+          width: 1448, height: 1086, preserveAspectRatio: 'none'
+        }, this.walkImage);
+      }
       this.walkBubble = el('g', {}, this.walkG);
       this.bracket = el('g', { opacity: 0 }, s);
       this.bLine = el('line', { y1: 140, y2: 140, x2: this.X1, stroke: C.r, 'stroke-width': 4 }, this.bracket);
@@ -964,6 +976,13 @@
       }
       this.walkImage.setAttribute('x', x - this.character.offset);
       this.walkImage.setAttribute('y', this.FOOT - this.character.foot);
+      if (this.mode !== 'C') {
+        // 이동한 거리에 맞춰 컷을 넘긴다. 멈추면 프레임도 멈춘다.
+        const frame = Math.floor(this.pos / .75) % 4;
+        const sx = this.character.cropX + (frame % 2) * 724;
+        const sy = Math.floor(frame / 2) * 543;
+        this.walkImage.setAttribute('viewBox', `${sx} ${sy} ${this.character.cropW} 543`);
+      }
       this.walkBubble.replaceChildren();
       // 신호등이 깜빡이기 시작하면 캐릭터 오른쪽에 말풍선(오른쪽 끝에 닿으면 왼쪽으로)
       if (flash && !this.done && this.pos < this.dist) {
