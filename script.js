@@ -797,10 +797,12 @@
       }, this.walkImage);
       this.walkBubble = el('g', {}, this.walkG);
       this.bracket = el('g', { opacity: 0 }, s);
-      this.bLine = el('line', { y1: 140, y2: 140, x2: this.X1, stroke: C.r, 'stroke-width': 4 }, this.bracket);
-      this.bL = el('line', { y1: 128, y2: 152, stroke: C.r, 'stroke-width': 4 }, this.bracket);
-      el('line', { x1: this.X1, x2: this.X1, y1: 128, y2: 152, stroke: C.r, 'stroke-width': 4 }, this.bracket);
-      this.bText = text(this.bracket, 0, 118, '', 30, C.r, 900, 'middle');
+      // 남은 거리는 발 접지선보다 아래에 두어 세 캐릭터와 겹치지 않게 한다.
+      const measureY = 337;
+      this.bLine = el('line', { y1: measureY, y2: measureY, x2: this.X1, stroke: C.r, 'stroke-width': 4 }, this.bracket);
+      this.bL = el('line', { y1: measureY - 10, y2: measureY + 10, stroke: C.r, 'stroke-width': 4 }, this.bracket);
+      el('line', { x1: this.X1, x2: this.X1, y1: measureY - 10, y2: measureY + 10, stroke: C.r, 'stroke-width': 4 }, this.bracket);
+      this.bText = text(this.bracket, 0, measureY - 16, '', 28, C.r, 900, 'middle');
       this.lpiTag = text(s, 560, 60, '', 22, '#2b3138', 900, 'middle');
       // 조작부
       const bar = document.createElement('div'); bar.className = 'sim-bar'; this.root.appendChild(bar);
