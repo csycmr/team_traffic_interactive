@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="style.css?v=article-20261224">
+<link rel="stylesheet" href="style.css?v=mia-map-20261224">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -139,14 +139,14 @@
 <section class="chapter-open teal" id="ch3"><div class="wrap"><span class="ch-num">03</span><h2>제도 — 위험한 자리와 보호구역의 간극</h2><p>노인보호구역은 사고가 반복되는 자리를 실질적으로 보호해야 한다.</p></div></section>
 <section class="scrolly light" data-stage="ch3" aria-label="3부 지도">
   <div class="stage">
-    <div class="scene" data-scene="map"><svg id="mapSvg" class="map" role="img" aria-label="서울 노인보호구역과 고령 보행사고 다발지역 지도"></svg><div id="kmap" class="kmap" aria-label="경동시장교차로 일대 카카오맵"></div><div class="map-legend" id="mapLegend"></div></div>
+    <div class="scene" data-scene="map"><svg id="mapSvg" class="map" role="img" aria-label="서울 노인보호구역과 고령 보행사고 다발지역 지도"></svg><div id="kmap" class="kmap" aria-label="미아사거리역·경동시장교차로 일대 카카오맵"></div><div class="map-legend" id="mapLegend"></div></div>
   </div>
   <div class="steps">
     <div class="step" data-scene="map" data-map="zones"><div class="card"><p class="big-copy">서울의 노인보호구역 <b class="t" data-bind="zones">—</b>곳.</p><p><span data-bind="topTypes">—</span> 같은 시설 앞에 지정된 곳이 가장 많다.</p></div></div>
     <div class="step" data-scene="map" data-map="hot"><div class="card"><p class="big-copy">여기에 고령 보행사고 다발지역 <b class="r" data-bind="hotspots">—</b>곳을 겹치면 <b class="r" data-bind="hotspotsOutZone">—</b>곳이 보호구역과 불일치한다.</p></div></div>
     <div class="step" data-scene="map" data-map="hot"><div class="card"><p class="big-copy">다발지역 안 횡단보도 904개 가운데 노인보호구역에 들어간 것은 <b class="r">9개</b>(1.0%)뿐이다.</p><p>노인 보행사고 피해자의 32.4%는 길을 건너다 다쳤다.</p></div></div>
     <div class="step" data-scene="map" data-map="repeat"><div class="card"><p class="big-copy">다발지역으로 반복 지정되는 <span data-bind="repeat3">—</span>곳 가운데 <b class="r" data-bind="repeat3OutZone">—</b>곳은 보호구역 밖에 있다.</p><p>검은 원은 <span data-bind="repeatMin">—</span>년 이상 연속 지정된 곳이다.</p></div></div>
-    <div class="step" data-scene="map" data-map="repeat"><div class="card"><p class="big-copy">3회 연속 선정된 강북구 미아사거리역 일대에서 가장 가까운 보호구역까지는 직선으로 약 <b class="r">1.37km</b>.</p><p>5회 연속 선정된 미아역교차로도 가장 가까운 보호구역과 약 582m 떨어져 있다.</p></div></div>
+    <div class="step" data-scene="map" data-map="mia"><div class="card"><p class="big-copy">3회 연속 선정된 강북구 미아사거리역 일대에서 가장 가까운 보호구역까지는 직선으로 약 <b class="r">1.37km</b>.</p><p>5회 연속 선정된 미아역교차로도 가장 가까운 보호구역과 약 582m 떨어져 있다.</p></div></div>
     <div class="step" data-scene="map" data-map="zoom"><div class="card"><p class="big-copy"><span data-bind="anchorName">—</span>에서 가장 가까운 보호구역 경계까지 <b class="y-ink" data-bind="anchorNearest">—</b>m.</p><p>보호구역은 <span data-bind="anchorNearestName">—</span> 앞에 그어져 있고, <span data-bind="anchorStreak">—</span>년 연속 위험한 사거리는 그 밖에 있다.</p></div></div>
   </div>
 </section>
@@ -215,6 +215,6 @@
 </main>
 
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=d1608fa2d10dd9f0ccae1a7049b4f0be&amp;autoload=false"></script>
-<script src="script.js?v=article-20261224"></script>
+<script src="script.js?v=mia-map-20261224"></script>
 </body>
 </html>

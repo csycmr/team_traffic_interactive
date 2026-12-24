@@ -234,3 +234,6 @@ a{color:inherit}
 .quote{margin:1.4rem 0 0;padding:1rem 1.2rem;border-left:4px solid var(--t);background:rgba(255,255,255,.55)}
 .quote p{margin:0;font-weight:700;line-height:1.6}
 .quote cite{display:block;margin-top:.6rem;font-style:normal;font-size:.9rem;opacity:.75}
+.kz-anchor.small i{width:18px;height:18px;border-width:3px}
+.kz-anchor.small span{font-size:14px}
+.kz-dist{font-size:14px;font-weight:900;color:#fff;background:#202020;padding:2px 8px;border-radius:3px;white-space:nowrap}

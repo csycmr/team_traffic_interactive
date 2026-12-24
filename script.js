@@ -532,6 +532,22 @@
     if (best) el('line', { x1: ax, y1: ay, x2: best.x, y2: best.y, stroke: C.k, 'stroke-width': 2, 'stroke-dasharray': '5 4', 'vector-effect': 'non-scaling-stroke' }, L.zoom);
     el('circle', { cx: ax, cy: ay, r: 9, fill: C.y, stroke: C.k, 'stroke-width': 4, 'data-r': 9, 'data-sw': 4 }, L.zoom);
     map.label = text(L.zoom, ax + 14, ay - 14, D.anchor.name, 18, C.k, 900);
+    // 미아사거리역 일대 확대(카카오맵이 안 될 때 쓰는 SVG 대체 화면)
+    L.mia = el('g', { opacity: 0, style: 'transition:opacity .5s' }, s);
+    const M = D.mia_zoom; let mb = null;
+    if (M) {
+      const fmt = m => m >= 1000 ? `약 ${(m / 1000).toFixed(2)}km` : `약 ${Math.round(m)}m`;
+      for (const z of M.zones) for (const r of z.rings) el('path', { d: 'M' + r.map(([la, ln]) => proj(ln, la).map(v => v.toFixed(2)).join(',')).join('L') + 'Z', fill: C.t, opacity: .6, stroke: C.t, 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }, L.mia);
+      for (const a of M.anchors) {
+        const [x1, y1] = proj(a.lng, a.lat), [x2, y2] = proj(a.near[1], a.near[0]);
+        el('line', { x1, y1, x2, y2, stroke: C.k, 'stroke-width': 2, 'stroke-dasharray': '5 4', 'vector-effect': 'non-scaling-stroke' }, L.mia);
+        el('circle', { cx: x1, cy: y1, r: 7, fill: C.y, stroke: C.k, 'stroke-width': 3, 'data-r': 7, 'data-sw': 3 }, L.mia);
+        text(L.mia, x1 + 3, y1 - 3, `${a.name} · ${a.streak}회 연속`, 3.2, C.k, 900);
+        text(L.mia, (x1 + x2) / 2 - 1.5, (y1 + y2) / 2 + 3.5, fmt(a.distance_m), 3, C.k, 700, 'end');
+        for (const [x, y] of [[x1, y1], [x2, y2]]) mb = mb ? [Math.min(mb[0], x), Math.min(mb[1], y), Math.max(mb[2], x), Math.max(mb[3], y)] : [x, y, x, y];
+      }
+    }
+    map.miaVb = mb ? (() => { const cx = (mb[0] + mb[2]) / 2, cy = (mb[1] + mb[3]) / 2, h = (mb[3] - mb[1]) * 1.5 + 10; return [cx - h * .8, cy - h / 2, h * 1.6, h]; })() : null;
     map.full = [0, 0, W0, H0];
     const span = 34;
     map.zoomVb = [ax - span * 1.6, ay - span, span * 3.2, span * 2];
@@ -599,8 +615,25 @@
           if (best) new kakao.maps.Polyline({ map: kz.map, path: [ll(a.lat, a.lng), ll(best.lat, best.lng)], strokeWeight: 3, strokeColor: '#202020', strokeOpacity: .9, strokeStyle: 'shortdash' });
         }
         kOverlay(a.lat, a.lng, `<div class="kz-anchor"><i></i><span>${a.name}</span></div>`, 6);
+        // 미아사거리역 일대: 보호구역 경계와 두 다발지역에서 가장 가까운 보호구역까지
+        const M = D.mia_zoom;
+        if (M) {
+          const fmt = m => m >= 1000 ? `약 ${(m / 1000).toFixed(2)}km` : `약 ${Math.round(m)}m`;
+          for (const z of M.zones) {
+            const focus = M.anchors.some(x => x.zone === z.name);
+            for (const r of z.rings) new kakao.maps.Polygon({ map: kz.map, path: r.map(([la, ln]) => ll(la, ln)), strokeWeight: focus ? 3 : 2, strokeColor: '#2f7d77', strokeOpacity: .9, fillColor: '#438B85', fillOpacity: focus ? .45 : .3 });
+            kOverlay(z.lat, z.lng, `<div class="kz-fac${focus ? ' focus' : ''}"><i></i><span>${z.name}</span></div>`, focus ? 5 : 4);
+          }
+          kz.miaBounds = new kakao.maps.LatLngBounds();
+          for (const x of M.anchors) {
+            new kakao.maps.Polyline({ map: kz.map, path: [ll(x.lat, x.lng), ll(x.near[0], x.near[1])], strokeWeight: 3, strokeColor: '#202020', strokeOpacity: .9, strokeStyle: 'shortdash' });
+            kOverlay((x.lat + x.near[0]) / 2, (x.lng + x.near[1]) / 2, `<div class="kz-dist">${fmt(x.distance_m)}</div>`, 6);
+            kOverlay(x.lat, x.lng, `<div class="kz-anchor small"><i></i><span>${x.name} · ${x.streak}회 연속</span></div>`, 6);
+            kz.miaBounds.extend(ll(x.lat, x.lng)); kz.miaBounds.extend(ll(x.near[0], x.near[1]));
+          }
+        }
         kz.ready = true;
-        if (map.mode === 'zoom') showKakaoZoom(true);
+        if (map.mode === 'zoom' || map.mode === 'mia') showKakaoZoom(true);
       } catch (e) { kz.failed = true; }
     });
     return false;
@@ -609,18 +642,24 @@
     const k = $('#kmap'); if (!k) return;
     k.classList.toggle('on', on && kz.ready);
     $('#mapSvg').style.opacity = on && kz.ready ? 0 : 1;
-    if (on && kz.ready) { kz.map.relayout(); kz.map.setCenter(new kakao.maps.LatLng(D.anchor.lat + .0012, D.anchor.lng + .0022)); }
+    if (on && kz.ready) {
+      kz.map.relayout();
+      if (map.mode === 'mia' && kz.miaBounds) kz.map.setBounds(kz.miaBounds, 60, 60, 60, 60);
+      else { kz.map.setLevel(4); kz.map.setCenter(new kakao.maps.LatLng(D.anchor.lat + .0012, D.anchor.lng + .0022)); }
+    }
   }
   function setMapMode(mode) {
     if (map.mode === mode) return; map.mode = mode;
-    if (mode === 'zoom') initKakaoZoom();
-    showKakaoZoom(mode === 'zoom');
+    const kakaoMode = mode === 'zoom' || mode === 'mia';
+    if (kakaoMode) initKakaoZoom();
+    showKakaoZoom(kakaoMode);
     const L = map.layers;
     L.hot.style.opacity = mode === 'zones' ? 0 : 1;
-    L.ring.style.opacity = mode === 'repeat' || mode === 'zoom' ? 1 : 0;
+    L.ring.style.opacity = mode === 'repeat' || mode === 'zoom' || mode === 'mia' ? 1 : 0;
     $$('image', L.hot).forEach(c => c.setAttribute('opacity', mode === 'repeat' && c.dataset.repeat === '0' ? .25 : 1));
     L.zoom.style.opacity = mode === 'zoom' ? 1 : 0;
-    animateVb(mode === 'zoom' ? map.zoomVb : map.full);
+    L.mia.style.opacity = mode === 'mia' ? 1 : 0;
+    animateVb(mode === 'zoom' ? map.zoomVb : mode === 'mia' && map.miaVb ? map.miaVb : map.full);
   }
 
   /* ---------- 3·4부 도식 ---------- */
