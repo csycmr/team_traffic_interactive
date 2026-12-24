@@ -1003,7 +1003,8 @@
         const section = v.closest('.scrolly');
         const scene = v.closest('.scene');
         const rect = section.getBoundingClientRect();
-        const visible = rect.top <= mid && rect.bottom > mid && scene.classList.contains('on');
+        // 섹션이 화면 위쪽 20% 아래에 걸쳐 있는 동안은 계속 재생(페이지 끝에서도 멈추지 않게)
+        const visible = rect.top <= mid && rect.bottom > innerHeight * .2 && scene.classList.contains('on');
         const wasVisible = visibleVideos.get(v) || false;
         if (visible) {
           if (!wasVisible) v.currentTime = 0;
