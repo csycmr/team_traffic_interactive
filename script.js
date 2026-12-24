@@ -948,8 +948,8 @@
         el('rect', { x: bx0, y: cy - bh / 2, width: bw, height: bh, rx: 12, fill: '#fff', stroke: '#202020', 'stroke-width': 2 }, bg);
         el('path', { d: tip, fill: '#fff', stroke: '#202020', 'stroke-width': 2, 'stroke-linejoin': 'round' }, bg);
         el('rect', { x: onRight ? bx0 - 1 : bx0 + bw - 2, y: cy - 4, width: 3, height: 10, fill: '#fff' }, bg); // 꼬리와 몸통 이음새 지우기
-        const t = text(bg, bx0 + bw / 2, cy + 7, '빨리 가야 해!', 19, '#202020', 400, 'middle');
-        t.setAttribute('font-family', "'BubbleFont','AliceDigitalLearning',sans-serif");
+        const t = text(bg, bx0 + bw / 2, cy + 7, '빨리 가야 해!', 19, '#202020', 700, 'middle');
+        t.setAttribute('font-family', "'Heejoy','AliceDigitalLearning',sans-serif"); // 히조이(눈누)
       }
       const showB = this.done && !(this.dist - this.pos < .05) || (this.mode === 'A' && this.endedOnce);
       this.bracket.setAttribute('opacity', showB ? 1 : 0);
