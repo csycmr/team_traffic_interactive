@@ -994,17 +994,33 @@
   /* ---------- 스크롤 컨트롤러 ---------- */
   function initScrolly() {
     const active = new Map();
+    const videoScenes = ['#walkerVideo', '#nowVideo', '#fieldVideo', '#epilogueVideo'];
+    const visibleVideos = new WeakMap();
+    const syncVideos = () => {
+      const mid = innerHeight * .5;
+      videoScenes.forEach(sel => {
+        const v = $(sel); if (!v) return;
+        const section = v.closest('.scrolly');
+        const scene = v.closest('.scene');
+        const rect = section.getBoundingClientRect();
+        const visible = rect.top <= mid && rect.bottom > mid && scene.classList.contains('on');
+        const wasVisible = visibleVideos.get(v) || false;
+        if (visible) {
+          if (!wasVisible) v.currentTime = 0;
+          if (v.paused) v.play().catch(() => {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+        visibleVideos.set(v, visible);
+      });
+    };
     const activate = step => {
       const sec = step.closest('.scrolly');
       const id = step.dataset.scene;
       $$('.scene', sec).forEach(s => s.classList.toggle('on', s.dataset.scene === id));
       active.set(sec, step);
-      // 배경 영상: 해당 장면이 켜질 때만 처음부터 재생하고, 벗어나면 멈춘다
-      [['#walkerVideo', 'ch1', 'walker'], ['#nowVideo', 'prologue', 'now'], ['#fieldVideo', 'ch2', 'field'], ['#epilogueVideo', 'epilogue', 'rv2']].forEach(([sel, stage, scene]) => {
-        const v = $(sel); if (!v) return;
-        if (sec.dataset.stage === stage && id === scene) { if (v.paused) { v.currentTime = 0; v.play().catch(() => {}); } }
-        else v.pause();
-      });
+      // 다른 장의 카드가 활성화돼도 현재 화면의 영상은 계속 재생한다.
+      syncVideos();
       // 장면별 상태
       if (step.dataset.hl != null) drawMatrix(+step.dataset.hl);
       if (step.dataset.ph != null) drawPhases(+step.dataset.ph);
@@ -1035,6 +1051,10 @@
       const first = (id && $(`.scene[data-scene="${id}"]`, sec)) || $('.scene', sec);
       if (first) first.classList.add('on');
     });
+    addEventListener('scroll', syncVideos, { passive: true });
+    addEventListener('resize', syncVideos);
+    addEventListener('visibilitychange', syncVideos);
+    syncVideos();
     // 카운트 단계: 스크롤 위치를 연도로 바꾼다
     const countStep = $('.step[data-rv="count"]');
     addEventListener('scroll', () => {
