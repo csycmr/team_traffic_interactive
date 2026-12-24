@@ -708,7 +708,7 @@
   function drawCycle() {
     const s = $('#cycleSvg'); s.innerHTML = '';
     el('circle', { cx: 320, cy: 190, r: 120, fill: 'none', stroke: C.k, 'stroke-width': 4, 'stroke-dasharray': '16 10' }, s);
-    [['다발지역 선정', -90, C.r, '#fff'], ['현장 진단·조치', 30, C.y, C.k], ['효과 재평가·공개', 150, C.t, '#fff']].forEach(([l, a, f, c]) => {
+    [['다발지역 지정', -90, C.r, '#fff'], ['현장 진단·조치', 30, C.y, C.k], ['효과 재평가·공개', 150, C.t, '#fff']].forEach(([l, a, f, c]) => {
       const x = 320 + 120 * Math.cos(a * Math.PI / 180), y = 190 + 120 * Math.sin(a * Math.PI / 180);
       box(s, x - 105, y - 28, 210, 56, f, l, c);
     });
