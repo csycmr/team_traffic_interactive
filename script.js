@@ -531,7 +531,7 @@
     for (const z of D.zone_polygons) for (const c of z.ring) { const [x, y] = proj(...c); const d = Math.hypot(x - ax, y - ay); if (!best || d < best.d) best = { x, y, d }; }
     if (best) el('line', { x1: ax, y1: ay, x2: best.x, y2: best.y, stroke: C.k, 'stroke-width': 2, 'stroke-dasharray': '5 4', 'vector-effect': 'non-scaling-stroke' }, L.zoom);
     el('circle', { cx: ax, cy: ay, r: 9, fill: C.y, stroke: C.k, 'stroke-width': 4, 'data-r': 9, 'data-sw': 4 }, L.zoom);
-    map.label = text(L.zoom, ax + 14, ay - 14, D.anchor.name, 18, C.k, 900);
+    map.label = text(L.zoom, ax + 14, ay - 14, `${D.anchor.name} · ${D.anchor.streak}회 연속`, 18, C.k, 900); map.anchorXY = [ax, ay];
     // 미아사거리역 일대 확대(카카오맵이 안 될 때 쓰는 SVG 대체 화면)
     L.mia = el('g', { opacity: 0, style: 'transition:opacity .5s' }, s);
     const M = D.mia_zoom; let mb = null;
@@ -564,7 +564,12 @@
       else c.setAttribute('r', r);
     });
     $$('[data-sw]', s).forEach(c => c.setAttribute('stroke-width', c.dataset.sw * k * 1.6));
-    if (map.label) { map.label.setAttribute('font-size', 18 * k * 1.6); }
+    if (map.label) {
+      // 미아사거리 화면의 지점 이름과 같은 크기로 보이게(화면 폭 대비 비율을 맞춘다)
+      const f = map.miaVb ? vb[2] / map.miaVb[2] : k * 9;
+      map.label.setAttribute('font-size', 3.2 * f);
+      map.label.setAttribute('x', map.anchorXY[0] + 5 * f); map.label.setAttribute('y', map.anchorXY[1] - 5 * f);
+    }
   }
   function animateVb(to) {
     const from = map.vb.slice(); const t0 = performance.now(); const dur = reduce ? 0 : 900;
@@ -614,7 +619,7 @@
           }
           if (best) new kakao.maps.Polyline({ map: kz.map, path: [ll(a.lat, a.lng), ll(best.lat, best.lng)], strokeWeight: 3, strokeColor: '#202020', strokeOpacity: .9, strokeStyle: 'shortdash' });
         }
-        kOverlay(a.lat, a.lng, `<div class="kz-anchor"><i></i><span>${a.name}</span></div>`, 6);
+        kOverlay(a.lat, a.lng, `<div class="kz-anchor small"><i></i><span>${a.name} · ${a.streak}회 연속</span></div>`, 6);
         // 미아사거리역 일대: 보호구역 경계와 두 다발지역에서 가장 가까운 보호구역까지
         const M = D.mia_zoom;
         if (M) {
