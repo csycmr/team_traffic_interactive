@@ -188,10 +188,11 @@
     rows.forEach((h, i) => {
       const dim = hl === 5 && h.streak < years.length;
       const g = el('g', { opacity: dim ? .25 : 1, style: 'transition:opacity .5s' }, s);
-      const key = h.name.startsWith('경동시장') || h.name.startsWith('청량리');
       const cy = top + i * rowH + 10;
       if (h.overlap) el('rect', { x: 12, y: cy - 12, width: 920, height: rowH - 2, rx: 5, fill: '#f1cc48', opacity: .52 }, g);
-      text(g, 20, cy + 5, `${h.district} ${h.name}`, 15, C.k, key ? 900 : 500);
+      const label = text(g, 20, cy + 5, '', 15, C.k, 400);
+      el('tspan', { 'font-weight': hl === 5 && h.streak === years.length ? 900 : 400 }, label, h.district);
+      el('tspan', { 'font-weight': 400 }, label, ` ${h.name}`);
       let selectedCount = 0;
       h.selected.forEach((selected, j) => {
         const cx = left + j * cw;
