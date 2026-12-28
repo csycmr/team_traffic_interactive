@@ -194,6 +194,7 @@ a{color:inherit}
   .scrolly.light .scene:not(.scene-video):not(.scene-img){justify-content:flex-start;padding-left:clamp(1rem,3vw,4rem)}
   .scrolly.light .scene > .chart,.scrolly.light .scene > .kpi{width:min(1060px,calc(100vw - 660px));flex:none}
   .scrolly.light .scene > .map{width:calc(100vw - 620px);flex:none}
+  .scrolly.light .scene[data-scene="phases"] > #phaseSvg{width:min(1200px,calc(100vw - 660px));height:min(92vh,820px)}
 }
 
 /* 프롤로그 현재 풍경 영상: 글자가 읽히도록 어둡게 덮는다 */

@@ -192,7 +192,7 @@
       if (h.overlap) el('rect', { x: 12, y: cy - 12, width: 920, height: rowH - 2, rx: 5, fill: '#f1cc48', opacity: .52 }, g);
       const label = text(g, 20, cy + 5, '', 15, C.k, 400);
       el('tspan', { 'font-weight': hl === 5 && h.streak === years.length ? 900 : 400 }, label, h.district);
-      el('tspan', { 'font-weight': 400 }, label, ` ${h.name}`);
+      el('tspan', { 'font-weight': hl === 5 && h.streak === years.length ? 900 : 400 }, label, ` ${h.name}`);
       let selectedCount = 0;
       h.selected.forEach((selected, j) => {
         const cx = left + j * cw;
@@ -240,10 +240,11 @@
       const cell = animate ? el('g', { class: 'clay-pop', style: `animation-delay:${((hs.length - 1 - i) * .028).toFixed(3)}s;transform-origin:${cx}px ${cy}px` }, s) : s;
       disc(cx, cy, 18, img, (i * 53) % 360, cell);
     });
-    [['clay_deep', `${D.summary.years.length}년 연속 선정 ${D.summary.streak5}곳`], ['clay_scarlet', `3년 이상 선정 ${D.summary.repeat3}곳`]].forEach(([img, l], k) => {
-      disc(652, 131 + k * 44, 13, img, k * 70);
-      text(s, 678, 138 + k * 44, l, 20, C.k, 700);
-    });
+    disc(652, 131, 13, 'clay_deep', 0);
+    text(s, 678, 138, `${D.summary.years.length}년 연속 선정 ${D.summary.streak5}곳`, 20, C.k, 700);
+    disc(650, 175, 13, 'clay_deep', 70);
+    disc(677, 175, 13, 'clay_scarlet', 140);
+    text(s, 705, 182, `3년 이상 선정 ${D.summary.repeat3}곳`, 20, C.k, 700);
   }
   function drawKpi(animate = false) {
     const r = D.summary.repeat3_cases;
@@ -416,35 +417,43 @@
   // 2장: 359개의 현시를 동대문구 윤곽 안에 고르게 배치한 도식이다.
   // 작은 점은 실제 위치와 무관하며 위에서부터 순서대로 점등한다.
   let phaseShown = 0;
-  function phasePositions() {
+  function districtPointPositions(total, box, initialGap, minimumGap) {
     const ring = D.phaseBoundary || D.districts.find(g => g.name === '동대문구').ring;
     const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
     const minLng = Math.min(...xs), maxLng = Math.max(...xs);
     const minLat = Math.min(...ys), maxLat = Math.max(...ys);
-    const k = Math.cos(37.58 * Math.PI / 180);
-    const scale = Math.min(650 / ((maxLng - minLng) * k), 420 / (maxLat - minLat));
-    const poly = ring.map(([lng, lat]) => [100 + (lng - minLng) * k * scale, 105 + (maxLat - lat) * scale]);
+    const poly = ring.map(([lng, lat]) => [
+      box.x + (lng - minLng) / (maxLng - minLng) * box.width,
+      box.y + (maxLat - lat) / (maxLat - minLat) * box.height
+    ]);
     const inside = (x, y) => poly.reduce((hit, [x1, y1], i) => {
       const [x2, y2] = poly[(i + 1) % poly.length];
       return (y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1 ? !hit : hit;
     }, false);
     let candidates = [];
-    for (let gap = 15; gap >= 10; gap -= .5) {
+    for (let gap = initialGap; gap >= minimumGap; gap -= .5) {
       candidates = [];
-      for (let y = 105; y <= 525; y += gap) {
-        for (let x = 100; x <= 750; x += gap) {
+      for (let y = box.y; y <= box.y + box.height; y += gap) {
+        for (let x = box.x; x <= box.x + box.width; x += gap) {
           if (inside(x, y)) candidates.push([x, y]);
         }
       }
-      if (candidates.length >= 359) break;
+      if (candidates.length >= total) break;
     }
-    if (candidates.length < 359) throw new Error('동대문구 윤곽 안의 현시 점이 부족합니다.');
-    return Array.from({ length: 359 }, (_, i) => candidates[Math.floor((i + .5) * candidates.length / 359)]);
+    if (candidates.length < total) throw new Error(`동대문구 윤곽 안에 ${total}개 점을 배치할 수 없습니다.`);
+    return Array.from({ length: total }, (_, i) => candidates[Math.floor((i + .5) * candidates.length / total)]);
+  }
+  function phasePositions() {
+    return districtPointPositions(359, { x: 85, y: 165, width: 800, height: 490 }, 25, 13);
   }
   function drawPhases(n) {
     const s = $('#phaseSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 680');
     text(s, 40, 48, '동대문구 횡단 현시 359건', 26, C.k, 900);
     text(s, 40, 77, '동대문경찰서 관할 교차로 205곳 신호운영표', 15, C.g, 700);
+    el('image', { href: 'img/clay_deep.png', x: 42, y: 105, width: 20, height: 20 }, s);
+    text(s, 72, 121, `하위 15% 속도(0.88m/s) ${Math.min(n, 10)}건`, 16, C.k, 700);
+    el('image', { href: 'img/clay_scarlet.png', x: 380, y: 105, width: 20, height: 20 }, s);
+    text(s, 410, 121, `보행보조기 속도(0.78m/s) 추가 ${Math.max(0, n - 10)}건`, 16, C.k, 700);
     const positions = phasePositions();
     positions.forEach(([cx, cy], i) => {
       if (i >= n) {
@@ -457,14 +466,6 @@
       el('image', { href: firstTen ? 'img/clay_deep.png' : 'img/clay_scarlet.png', x: cx - 7, y: cy - 7, width: 14, height: 14, transform: `rotate(${(i * 53) % 360} ${cx} ${cy})` }, g);
     });
     phaseShown = n;
-    el('image', { href: 'img/clay_deep.png', x: 42, y: 552, width: 20, height: 20 }, s);
-    text(s, 72, 568, `하위 15% 속도(0.88m/s) ${Math.min(n, 10)}건`, 16, C.k, 700);
-    el('image', { href: 'img/clay_scarlet.png', x: 380, y: 552, width: 20, height: 20 }, s);
-    text(s, 410, 568, `보행보조기 속도(0.78m/s) 추가 ${Math.max(0, n - 10)}건`, 16, C.k, 700);
-    el('circle', { cx: 51, cy: 601, r: 5.7, fill: '#d6cfc2', stroke: '#bdb3a4', 'stroke-width': .45 }, s);
-    text(s, 69, 606, `연회색 작은 점 · 아직 점등되지 않은 현시 ${359 - n}건`, 14, C.k, 700);
-    text(s, 42, 638, '점 359개는 위에서부터 채우는 수량 도식이며, 실제 현시 위치가 아닙니다.', 13, C.g, 700);
-    text(s, 42, 663, '경찰서 기본 신호운영표의 계산 결과 · 실제 신호 관측값 아님', 13, C.g, 700);
   }
   // 2장: 출발 시점별 횡단 미완료(녹색 고정 1,059명 중 25명 / 녹색 점멸 137명 중 100명)
   let startMode = null;
@@ -475,22 +476,20 @@
     startMode = mode;
     const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 660');
     text(s, 40, 50, '출발 시점에 따라 갈린다', 26, C.k, 900);
-    const block = (ox, total, fail, cols, title, sub, seed, anim) => {
+    const block = (total, fail, box, title, sub, anim) => {
       const g = el('g', anim ? { class: 'fade-in' } : {}, s);
-      text(g, ox, 104, title, 20, C.k, 900); text(g, ox, 130, sub, 17, C.r, 700);
-      const gap = 16, oy = 160;
-      const order = [...Array(total).keys()]; let r = seed;
-      for (let i = order.length - 1; i > 0; i--) { r = (r * 9301 + 49297) % 233280; const j = Math.floor(r / 233280 * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-      const bad = new Set(order.slice(0, fail));
-      for (let i = 0; i < total; i++) {
-        const cx = ox + 7 + (i % cols) * gap, cy = oy + Math.floor(i / cols) * gap;
-        if (bad.has(i)) el('image', { href: 'img/clay_deep.png', x: cx - 8.5, y: cy - 8.5, width: 17, height: 17 }, g);
-        else el('circle', { cx, cy, r: 6.2, fill: '#d6cfc2' }, g);
-      }
+      const labelX = total < 200 ? box.x - 25 : box.x;
+      text(g, labelX, 104, title, total < 200 ? 17 : 20, C.k, 900);
+      text(g, labelX, 130, sub, 17, C.r, 700);
+      districtPointPositions(total, box, box.gap, box.gap - 2).forEach(([cx, cy], i) => {
+        if (i < fail) el('image', { href: 'img/clay_deep.png', x: cx - box.radius, y: cy - box.radius, width: box.radius * 2, height: box.radius * 2 }, g);
+        else el('circle', { cx, cy, r: box.radius * .7, fill: '#d6cfc2' }, g);
+      });
     };
-    block(40, 1059, 25, 40, '녹색 고정에 출발 1,059명', '25명 못 건넘 · 약 2.4%', 11, false);
-    if (mode === 'flash') block(720, 137, 100, 12, '녹색 점멸에 출발 137명', '100명 못 건넘 · 약 73%', 5, fadeFlash);
-    text(s, 40, 640, '한국도로교통공단 연구진, 서울 강북권 횡단보도 11곳 관찰. 점 하나가 보행자 한 명이다.', 14, C.g, 500);
+    block(1059, 25, { x: 45, y: 160, width: 540, height: 430, gap: 11, radius: 4.2 }, '녹색 고정에 출발 1,059명', '25명 못 건넘 · 약 2.4%', false);
+    if (mode === 'flash') block(137, 100, { x: 695, y: 225, width: 260, height: 280, gap: 15, radius: 6.4 }, '녹색 점멸에 출발 137명', '100명 못 건넘 · 약 73%', fadeFlash);
+    text(s, 40, 632, '한국도로교통공단 연구진, 서울 강북권 횡단보도 11곳 관찰 · 점 하나는 보행자 한 명', 14, C.g, 500);
+    text(s, 40, 652, '동대문구 윤곽은 수량 도식이며 실제 관찰 장소나 보행자 위치를 뜻하지 않는다.', 13, C.g, 500);
   }
   function drawTurn() {
     const s = $('#turnSvg'); s.innerHTML = '';
@@ -710,7 +709,7 @@
       ob.observe(bars.parentElement); // 자기 자신은 잘려 있어 감지되지 않으므로 부모를 본다
     } else if (bars) bars.classList.add('grow');
     const cols = [C.t, C.y, C.g, C.r, '#cfc7b6', '#8f877a', '#bfb7a6'];
-    $('#typeBars').innerHTML = types.map((r, i) => `<div style="flex:${r.zones};background:${cols[i % cols.length]}" title="${r.type} ${r.zones}곳 (${r.percent}%)"><span>${i < 2 ? `${r.type} ${r.zones}` : i === 2 ? `기타 공원·노인교실 등 · ${types.slice(2).reduce((a, t) => a + t.zones, 0)}곳` : ''}</span></div>`).join('');
+    $('#typeBars').innerHTML = types.map((r, i) => `<div style="flex:${r.zones};background:${cols[i % cols.length]}" title="${r.type} ${r.zones}곳 (${r.percent}%)"><span>${i < 2 ? `${r.type} ${r.zones}` : i === 2 ? `공원·노인교실 등 ${types.slice(2).reduce((a, t) => a + t.zones, 0)}곳` : ''}</span></div>`).join('');
   }
   function box(s, x, y, w, h, fill, label, color, dash) {
     el('rect', { x, y, width: w, height: h, fill, stroke: dash ? C.k : 'none', 'stroke-dasharray': dash ? '6 4' : 'none', 'stroke-width': 2 }, s);
@@ -1149,6 +1148,9 @@
     }).then(data => {
       D.phaseBoundary = data.boundary;
       drawPhases(phaseShown);
+      const currentStart = startMode;
+      startMode = null;
+      drawStarts(currentStart || 'green');
     }).catch(err => console.error('동대문구 경계 로드 실패', err));
     initSims(); initScrolly(); initRoadviews();
   }).catch(err => {
