@@ -456,25 +456,6 @@
       const g = el('g', fresh ? { class: 'clay-pop', style: `animation-delay:${(i - phaseShown) * .03}s;transform-origin:${cx}px ${cy}px` } : {}, s);
       el('image', { href: firstTen ? 'img/clay_deep.png' : 'img/clay_scarlet.png', x: cx - 7, y: cy - 7, width: 14, height: 14, transform: `rotate(${(i * 53) % 360} ${cx} ${cy})` }, g);
     });
-    if (D.phaseData) {
-      const ring = D.phaseData.boundary;
-      const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
-      const minLng = Math.min(...xs), maxLng = Math.max(...xs);
-      const minLat = Math.min(...ys), maxLat = Math.max(...ys);
-      const k = Math.cos(37.58 * Math.PI / 180);
-      const scale = Math.min(650 / ((maxLng - minLng) * k), 420 / (maxLat - minLat));
-      D.phaseData.sites.forEach(site => {
-        if (n < 10 || (!site.older_count && (n < 49 || !site.aid_count))) return;
-        const cx = 100 + (site.lng - minLng) * k * scale;
-        const cy = 105 + (maxLat - site.lat) * scale;
-        const color = site.older_count ? '#981d27' : '#e45c39';
-        const g = el('g', { class: 'phase-site' }, s);
-        el('circle', { cx, cy, r: 10.5, fill: '#eeeae0', opacity: .95 }, g);
-        el('circle', { cx, cy, r: 7.3, fill: color, stroke: '#fff', 'stroke-width': 1.2 }, g);
-        const detail = site.phases.filter(p => p.older || p.aid).map(p => `${p.phase}현시: ${p.distance_m}m / 신호 ${p.total_s}초 / 부족 ${Math.abs(p.older ? p.margin_older_s : p.margin_aid_s).toFixed(1)}초`).join(' · ');
-        el('title', {}, g, `${site.name} · 교차로 중심 위치${detail ? ' · ' + detail : ''}`);
-      });
-    }
     phaseShown = n;
     el('image', { href: 'img/clay_deep.png', x: 42, y: 552, width: 20, height: 20 }, s);
     text(s, 72, 568, `하위 15% 속도(0.88m/s) ${Math.min(n, 10)}건`, 16, C.k, 700);
@@ -482,8 +463,8 @@
     text(s, 410, 568, `보행보조기 속도(0.78m/s) 추가 ${Math.max(0, n - 10)}건`, 16, C.k, 700);
     el('circle', { cx: 51, cy: 601, r: 5.7, fill: '#d6cfc2', stroke: '#bdb3a4', 'stroke-width': .45 }, s);
     text(s, 69, 606, `연회색 작은 점 · 아직 점등되지 않은 현시 ${359 - n}건`, 14, C.k, 700);
-    text(s, 42, 638, '작은 점 359개는 위에서부터 채우는 수량 도식 · 큰 점은 위치가 확인된 시간 부족 교차로', 13, C.g, 700);
-    text(s, 42, 663, '좌표 미확인 교차로 109곳·현시 178건 · 기본 신호운영표의 계산 결과, 실제 관측값 아님', 13, C.g, 700);
+    text(s, 42, 638, '점 359개는 위에서부터 채우는 수량 도식이며, 실제 현시 위치가 아닙니다.', 13, C.g, 700);
+    text(s, 42, 663, '경찰서 기본 신호운영표의 계산 결과 · 실제 신호 관측값 아님', 13, C.g, 700);
   }
   // 2장: 출발 시점별 횡단 미완료(녹색 고정 1,059명 중 25명 / 녹색 점멸 137명 중 100명)
   let startMode = null;
@@ -1162,17 +1143,13 @@
     D = data;
     bindNumbers(); setCounter(0);
     drawMatrix(0); drawUnits(); drawKpi(); drawTimeline(); drawSpeed(); drawPhases(0); drawStarts('green'); drawPict(); drawMap(); drawTypeBars();
-    fetch('data/dongdaemun-geolocated-phases.json').then(r => {
-      if (!r.ok) throw new Error(`현시 좌표 HTTP ${r.status}`);
+    fetch('data/dongdaemun-boundary.json').then(r => {
+      if (!r.ok) throw new Error(`동대문구 경계 HTTP ${r.status}`);
       return r.json();
     }).then(data => {
-      D.phaseData = data;
       D.phaseBoundary = data.boundary;
       drawPhases(phaseShown);
-    }).catch(err => {
-      console.error('동대문구 현시 좌표 로드 실패', err);
-      text($('#phaseSvg'), 40, 626, '좌표를 불러오지 못해 현시 수 도식만 표시합니다.', 13, C.r);
-    });
+    }).catch(err => console.error('동대문구 경계 로드 실패', err));
     initSims(); initScrolly(); initRoadviews();
   }).catch(err => {
     console.error('특집 자료 로드 실패', err);
