@@ -786,17 +786,7 @@
     build() {
       const s = el('svg', { viewBox: '0 0 1000 380', role: 'img', 'aria-label': `${this.dist}m 횡단보도를 건너는 모의 화면` });
       this.root.appendChild(s); this.svg = s;
-      // 원래 보행섬 좌표를 유지하고 새 도로 배경 위에 점토 질감을 입힌다.
       clayDefs(s);
-      const defs = el('defs', {}, s);
-      const claySurface = (id, file, fallback) => {
-        const pattern = el('pattern', { id, patternUnits: 'userSpaceOnUse', width: 220, height: 220 }, defs);
-        el('rect', { width: 220, height: 220, fill: fallback }, pattern);
-        el('image', { href: `img/${file}`, width: 220, height: 220, preserveAspectRatio: 'none' }, pattern);
-      };
-      claySurface(`simSidewalk${this.mode}`, 'sim_clay_sidewalk.webp', '#c2571c');
-      const relief = el('filter', { id: `simRelief${this.mode}`, x: '-10%', y: '-10%', width: '120%', height: '125%' }, defs);
-      el('feDropShadow', { dx: 1, dy: 2, stdDeviation: 1.1, 'flood-color': '#16171a', 'flood-opacity': .42 }, relief);
       // 세로 방향의 차도를 화면 폭에 맞추고 하단 횡단보도가 걷는 발밑에 오도록 자른다.
       el('image', { href: 'img/sim_clay_scene.png', x: 0, y: -180, width: 1000, height: 563, preserveAspectRatio: 'none' }, s);
       const TOP = 175, BOT = 380, SH = .3; // 평면 위·아래 y, 위쪽이 좁아지는 비율
@@ -809,16 +799,10 @@
       this.X0 = 65; this.X1 = 870; this.FOOT = P(0, this.VW)[1];
       const lb = (x, t, an) => { const n = text(s, x, 370, t, 17, '#EEEAE0', 900, an); n.setAttribute('stroke', '#2b3138'); n.setAttribute('stroke-width', 5); n.setAttribute('paint-order', 'stroke'); };
       lb(this.X0, '0m', 'start'); lb(this.X1, `${this.dist}m`, 'end');
-      // 보행섬: 중앙선 자리에 양끝 인도와 같은 보도블록을 횡단보도 흰 줄과 같은 깊이로 깐다
+      // 보행섬: 배경 사진의 인도 색·점토 질감으로 만든 그림이다. 횡단보도 흰 줄의 소실점에 맞춰 원근이 이미 들어 있으므로
+      // 배경과 같은 배율(1672×941 → 1000×563)로 제자리에만 얹는다.
       this.island = el('g', { opacity: 0 }, s);
-      const IW = .054, iv0 = .06, iv1 = .94;
-      const iq = (u0, u1, v0, v1, attrs) => el('polygon', Object.assign({ points: [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)].map(p => p.map(n => n.toFixed(1)).join(',')).join(' ') }, attrs), this.island);
-      iq(.5 - IW, .5 + IW, iv0, iv1, { fill: `url(#simSidewalk${this.mode})`, filter: `url(#simRelief${this.mode})` });
-      for (let i = 1; i < 3; i++) { const u = .5 - IW + 2 * IW * i / 3; const [x1, y1] = P(u, iv0), [x2, y2] = P(u, iv1); el('line', { x1, y1, x2, y2, stroke: '#7f351c', 'stroke-width': 2, opacity: .62 }, this.island); } // 보도블록 3×3
-      for (let j = 1; j < 3; j++) { const v = iv0 + (iv1 - iv0) * j / 3; const [x1, y1] = P(.5 - IW, v), [x2, y2] = P(.5 + IW, v); el('line', { x1, y1, x2, y2, stroke: '#7f351c', 'stroke-width': 2, opacity: .62 }, this.island); }
-      for (const u of [.5 - IW, .5 + IW]) { const [x1, y1] = P(u, iv0), [x2, y2] = P(u, iv1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 5, filter: `url(#simRelief${this.mode})` }, this.island); }
-      { const [x1, y1] = P(.5 - IW, iv0), [x2, y2] = P(.5 + IW, iv0); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 5, filter: `url(#simRelief${this.mode})` }, this.island); }
-      { const [x1, y1] = P(.5 - IW, iv1), [x2, y2] = P(.5 + IW, iv1); el('line', { x1, y1, x2, y2, stroke: '#f2b077', 'stroke-width': 4, filter: `url(#simRelief${this.mode})` }, this.island); }
+      if (this.mode === 'C') el('image', { href: 'img/sim_clay_island.webp', x: 394.74, y: 155.05, width: 203.35, height: 227.35, preserveAspectRatio: 'none' }, this.island);
       const [ix] = P(.5, 0);
       const itx = text(this.island, ix, 372, '보행섬', 17, '#EEEAE0', 900, 'middle'); itx.setAttribute('stroke', '#2b3138'); itx.setAttribute('stroke-width', 5); itx.setAttribute('paint-order', 'stroke');
       this.car = el('g', {}, s); this.carShade = el('rect', {}, this.car); // 차량 그림은 쓰지 않는다
