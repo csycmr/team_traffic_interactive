@@ -530,7 +530,7 @@
   }
 
   /* ---------- 3부 지도 ---------- */
-  const map = { vb: null, target: null, mode: 'zones', layers: {} };
+  const map = { vb: null, target: null, mode: null, layers: {} };
   const BOUNDS = { minLng: 126.76, maxLng: 127.19, minLat: 37.42, maxLat: 37.705 };
   const KX = Math.cos(37.56 * Math.PI / 180);
   const W0 = (BOUNDS.maxLng - BOUNDS.minLng) * KX * 2000, H0 = (BOUNDS.maxLat - BOUNDS.minLat) * 2000;
@@ -566,12 +566,12 @@
     el('path', { d: ringD(whole.ring), fill: 'none', stroke: '#cdb76e', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, L.gu);
     // 점은 점토 원반 이미지(확대 시 크기는 setVb에서 맞춘다)
     const disc = (parent, x, y, r, img, extra = {}) => el('image', { href: img, x: x - r, y: y - r, width: r * 2, height: r * 2, 'data-r': r, 'data-cx': x, 'data-cy': y, ...extra }, parent);
-    L.zonePoly = el('g', {}, s);
+    L.zonePoly = el('g', { style: 'opacity:0;transition:opacity .6s' }, s);
     for (const z of D.zone_polygons) el('path', { d: 'M' + z.ring.map(c => proj(...c).map(v => v.toFixed(1)).join(',')).join('L') + 'Z', fill: C.t, opacity: .85 }, L.zonePoly);
-    L.zonePt = el('g', {}, s);
+    L.zonePt = el('g', { style: 'opacity:0;transition:opacity .6s' }, s);
     for (const z of D.zones) { const [x, y] = proj(z.lng, z.lat); disc(L.zonePt, x, y, 3.6, 'img/clay_teal.png'); }
-    L.hot = el('g', { style: 'transition:opacity .5s' }, s);
-    L.ring = el('g', { style: 'transition:opacity .5s' }, s);
+    L.hot = el('g', { style: 'opacity:0;transition:opacity .6s' }, s);
+    L.ring = el('g', { style: 'opacity:0;transition:opacity .6s' }, s);
     for (const h of D.hotspots) {
       const [x, y] = proj(h.lng, h.lat);
       disc(L.hot, x, y, 3.6, 'img/clay_red.png', { 'data-repeat': h.streak >= 3 ? 1 : 0 });
@@ -712,7 +712,9 @@
     if (kakaoMode) initKakaoZoom();
     showKakaoZoom(kakaoMode);
     const L = map.layers;
-    L.hot.style.opacity = mode === 'zones' ? 0 : 1;
+    // base(바탕 지도) → zones(초록 점) → hot(빨간 점) → repeat(검은 원) 순서로 쌓는다
+    L.zonePoly.style.opacity = L.zonePt.style.opacity = mode === 'base' ? 0 : 1;
+    L.hot.style.opacity = mode === 'base' || mode === 'zones' ? 0 : 1;
     L.ring.style.opacity = mode === 'repeat' || mode === 'zoom' || mode === 'mia' ? 1 : 0;
     $$('image', L.hot).forEach(c => c.setAttribute('opacity', mode === 'repeat' && c.dataset.repeat === '0' ? .25 : 1));
     L.zoom.style.opacity = mode === 'zoom' ? 1 : 0;
@@ -1074,7 +1076,6 @@
       if (sec.dataset.stage === 'ch1' && id === 'units' && !sameScene) drawUnits(true);
       if (sec.dataset.stage === 'ch1' && id === 'kpi' && !sameScene) drawKpi(true);
       if (sec.dataset.stage === 'ch1' && id === 'timeline' && !sameScene) drawTimeline(true);
-      if (step.dataset.map) setMapMode(step.dataset.map);
       if (sec.dataset.stage === 'prologue') {
         const mode = step.dataset.rv;
         $('#counter').classList.toggle('on', mode === 'count' || mode === 'total');
@@ -1096,6 +1097,16 @@
       const first = (id && $(`.scene[data-scene="${id}"]`, sec)) || $('.scene', sec);
       if (first) first.classList.add('on');
     });
+    // 3장 지도: 글 카드가 화면에 올라온 만큼만 단계를 바꾼다. 첫 카드가 올라오기 전에는 바탕 지도만 보인다.
+    const mapSteps = $$('.step[data-map]').map(st => ({ mode: st.dataset.map, card: $('.card', st) }));
+    const syncMap = () => {
+      let mode = 'base';
+      for (const m of mapSteps) { if (m.card.getBoundingClientRect().top < innerHeight * .65) mode = m.mode; else break; }
+      setMapMode(mode);
+    };
+    addEventListener('scroll', syncMap, { passive: true });
+    addEventListener('resize', syncMap);
+    syncMap();
     addEventListener('scroll', syncVideos, { passive: true });
     addEventListener('resize', syncVideos);
     addEventListener('visibilitychange', syncVideos);
