@@ -262,6 +262,7 @@ a{color:inherit}
 .wrap.qv-split{width:min(1400px,94vw);grid-template-columns:1.9fr 1fr;gap:clamp(1.5rem,3vw,3rem)}
 @media(max-width:900px){.wrap.qv-split{grid-template-columns:1fr}}
 
-/* 영상 원본 우하단에 삽입된 문구가 화면에 나타나지 않도록 표시 영역을 자른다. */
-.video-band{aspect-ratio:16/9;max-height:100vh;overflow:hidden}
-.video-band video{width:118%;max-width:none;max-height:none;height:auto}
+/* 영상의 원래 가로 구도를 유지하고, 원본 프레임에 박힌 우하단 문구만 가린다. */
+.video-band{width:100%;max-height:none;overflow:hidden}
+.video-band video{width:100%;height:auto;max-height:none;object-fit:contain}
+.video-band::before{content:"";position:absolute;right:5%;bottom:4%;width:9%;height:21%;z-index:1;pointer-events:none;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
