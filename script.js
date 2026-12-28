@@ -476,28 +476,33 @@
   }
   // 2장: 출발 시점별 횡단 미완료(녹색 고정 1,059명 중 25명 / 녹색 점멸 137명 중 100명)
   let startMode = null;
-  function drawStarts(mode) {
+  function drawStarts(mode, animate = false) {
     // 같은 단계가 이어지면 다시 그리지 않는다(점멸 덩어리가 깜빡이지 않게)
-    if (mode === startMode) return;
-    const fadeFlash = startMode === 'green';
+    if (mode === startMode && !animate) return;
     startMode = mode;
     const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 660');
     text(s, 40, 50, '출발 시점에 따라 갈린다', 26, C.k, 900);
-    const dotRadius = 4.2;
+    const dotRadius = 5.1;
     // 두 도식은 한 점당 같은 크기와 격자 간격을 쓴다. 점멸 도식은 점 개수에 맞게 윤곽만 작아진다.
-    const dotGap = D.phaseBoundary ? 9 : 8;
-    const block = (total, fail, box, title, sub, anim) => {
-      const g = el('g', anim ? { class: 'fade-in' } : {}, s);
-      const labelX = total < 200 ? box.x - 25 : box.x;
+    const dotGap = D.phaseBoundary ? 11 : 10;
+    const block = (total, fail, box, title, sub, animateDots) => {
+      const g = el('g', {}, s);
+      const positions = districtPointPositions(total, box, dotGap, dotGap);
+      const labelX = total < 200 ? Math.min(...positions.map(([cx]) => cx)) : box.x;
       text(g, labelX, 104, title, 20, C.k, 900);
       text(g, labelX, 130, sub, 17, C.r, 700);
-      districtPointPositions(total, box, dotGap, dotGap).forEach(([cx, cy], i) => {
-        if (i < fail) el('image', { href: 'img/clay_deep.png', x: cx - dotRadius, y: cy - dotRadius, width: dotRadius * 2, height: dotRadius * 2 }, g);
-        else el('circle', { cx, cy, r: dotRadius * .7, fill: '#d6cfc2' }, g);
+      positions.forEach(([cx, cy], i) => {
+        if (i < fail) {
+          const light = el('g', animateDots ? {
+            class: 'start-dot-light',
+            style: `animation-delay:${(i * .028).toFixed(3)}s;transform-origin:${cx}px ${cy}px`
+          } : {}, g);
+          el('image', { href: 'img/clay_deep.png', x: cx - dotRadius, y: cy - dotRadius, width: dotRadius * 2, height: dotRadius * 2 }, light);
+        } else el('circle', { cx, cy, r: dotRadius * .7, fill: '#d6cfc2' }, g);
       });
     };
-    block(1059, 25, { x: 45, y: 160, width: 540, height: 430 }, '녹색 고정에 출발 1,059명 중', '25명 못 건넘 · 약 2.4%', false);
-    if (mode === 'flash') block(137, 100, { x: 695, y: 297, width: 260, height: 155 }, '녹색 점멸에 출발 137명 중', '100명 못 건넘 · 약 73%', fadeFlash);
+    block(1059, 25, { x: 30, y: 120, width: 620, height: 525 }, '녹색 고정에 출발 1,059명 중', '25명 못 건넘 · 약 2.4%', animate && mode === 'green');
+    if (mode === 'flash') block(137, 100, { x: 610, y: 290, width: 330, height: 185 }, '녹색 점멸에 출발 137명 중', '100명 못 건넘 · 약 73%', animate);
   }
   function drawTurn() {
     const s = $('#turnSvg'); s.innerHTML = '';
@@ -1066,13 +1071,14 @@
       const id = step.dataset.scene;
       $$('.scene', sec).forEach(s => s.classList.toggle('on', s.dataset.scene === id));
       active.set(sec, step);
+      const sameScene = sec._lastScene === id; sec._lastScene = id;
       // 다른 장의 카드가 활성화돼도 현재 화면의 영상은 계속 재생한다.
       syncVideos();
       // 장면별 상태
       if (step.dataset.hl != null) drawMatrix(+step.dataset.hl);
       if (step.dataset.ph != null) drawPhases(+step.dataset.ph);
-      if (step.dataset.st) drawStarts(step.dataset.st);
-      const sameScene = sec._lastScene === id; sec._lastScene = id; // 같은 장면 안에서 카드만 바뀌면 다시 그리지 않는다
+      if (step.dataset.st) drawStarts(step.dataset.st, !sameScene || step.dataset.st !== startMode);
+      // 같은 장면 안에서 카드만 바뀌면 다시 그리지 않는다.
       if (sec.dataset.stage === 'ch1' && id === 'units' && !sameScene) drawUnits(true);
       if (sec.dataset.stage === 'ch1' && id === 'kpi' && !sameScene) drawKpi(true);
       if (sec.dataset.stage === 'ch1' && id === 'timeline' && !sameScene) drawTimeline(true);
