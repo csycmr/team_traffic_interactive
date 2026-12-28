@@ -239,7 +239,7 @@
       const cell = animate ? el('g', { class: 'clay-pop', style: `animation-delay:${((hs.length - 1 - i) * .028).toFixed(3)}s;transform-origin:${cx}px ${cy}px` }, s) : s;
       disc(cx, cy, 18, img, (i * 53) % 360, cell);
     });
-    [['clay_deep', `${D.summary.years.length}년 연속 선정 ${D.summary.streak5}곳`], ['clay_scarlet', `3년 이상 연속 ${D.summary.repeat3}곳`]].forEach(([img, l], k) => {
+    [['clay_deep', `${D.summary.years.length}년 연속 선정 ${D.summary.streak5}곳`], ['clay_scarlet', `3년 이상 선정 ${D.summary.repeat3}곳`]].forEach(([img, l], k) => {
       disc(652, 131 + k * 44, 13, img, k * 70);
       text(s, 678, 138 + k * 44, l, 20, C.k, 700);
     });
