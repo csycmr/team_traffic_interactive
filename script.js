@@ -162,10 +162,10 @@
   /* ---------- 1부 차트 ---------- */
   function drawMatrix(hl) {
     const s = $('#matrixSvg'); s.innerHTML = '';
-    const rows = D.hotspots.filter(h => h.streak >= 3).sort((a, b) => b.streak - a.streak || a.name.localeCompare(b.name, 'ko'));
+    const rows = D.hotspots.filter(h => h.streak >= 3).sort((a, b) => Number(b.overlap) - Number(a.overlap) || b.streak - a.streak || a.name.localeCompare(b.name, 'ko'));
     const years = D.summary.years;
     const W = 1000, rowH = 29, top = 90, left = 440, cw = 76;
-    s.setAttribute('viewBox', `0 0 ${W} ${top + rows.length * rowH + 22}`);
+    s.setAttribute('viewBox', `0 0 ${W} ${top + rows.length * rowH + 64}`);
     const defs = el('defs', {}, s);
     const gradient = (id, light, dark) => {
       const g = el('radialGradient', { id, cx: '34%', cy: '25%', r: '76%' }, defs);
@@ -183,15 +183,16 @@
       }
       return `M${points.join(' L')} Z`;
     };
-    text(s, 20, 34, '2021~2025년 고령 보행사고 다발지역 지정 현황', 22, C.k, 900);
+    text(s, 20, 34, '2021~2025년 고령 보행사고 다발지역 선정 현황', 22, C.k, 900);
     years.map(String).forEach((y, j) => text(s, left + j * cw, top - 19, y, 15, C.g, 700, 'middle'));
     rows.forEach((h, i) => {
       const dim = hl === 5 && h.streak < years.length;
       const g = el('g', { opacity: dim ? .25 : 1, style: 'transition:opacity .5s' }, s);
       const key = h.name.startsWith('경동시장') || h.name.startsWith('청량리');
       const cy = top + i * rowH + 10;
-      if (h.overlap) el('rect', { x: 12, y: cy - 12, width: 845, height: rowH - 2, rx: 5, fill: '#f1cc48', opacity: .52 }, g);
+      if (h.overlap) el('rect', { x: 12, y: cy - 12, width: 920, height: rowH - 2, rx: 5, fill: '#f1cc48', opacity: .52 }, g);
       text(g, 20, cy + 5, `${h.district} ${h.name}`, 15, C.k, key ? 900 : 500);
+      let selectedCount = 0;
       h.selected.forEach((selected, j) => {
         const cx = left + j * cw;
         const path = clayPath(cx, cy, i, j);
@@ -201,7 +202,9 @@
           const r = 14, rot = ((i * 47 + j * 83) % 360);
           const cell = el('g', hl === 0 ? { class: 'clay-pop', style: `animation-delay:${(j * .32 + i * .035).toFixed(3)}s;transform-origin:${cx}px ${cy}px` } : {}, g);
           el('ellipse', { cx: cx + 1.5, cy: cy + 3, rx: 13, ry: 11.5, fill: '#5a4a3e', opacity: .28 }, cell);
-          el('image', { href: 'img/clay_disc.png', x: cx - r, y: cy - r, width: r * 2, height: r * 2, transform: `rotate(${rot} ${cx} ${cy})` }, cell);
+          selectedCount += 1;
+          const clayImage = selectedCount <= 2 ? 'clay_pink' : selectedCount <= 4 ? 'clay_scarlet' : 'clay_deep';
+          el('image', { href: `img/${clayImage}.png`, x: cx - r, y: cy - r, width: r * 2, height: r * 2, transform: `rotate(${rot} ${cx} ${cy})` }, cell);
           return;
         }
         // 미선정 해: 그림자·광택 없이 낮은 대비의 평면 점토 자국으로 남긴다.
@@ -212,11 +215,15 @@
         }
       });
       text(g, left + years.length * cw - 12, cy + 5, h.overlap ? '보호구역 안' : '보호구역 밖', 13, h.overlap ? C.t : C.k, 700);
+      if (hl === 5 && h.streak === years.length) {
+        el('rect', { x: left - cw / 2 + 12, y: cy - 14, width: cw * years.length - 24, height: rowH - 1, rx: 5, fill: 'none', stroke: C.k, 'stroke-width': 2 }, s);
+      }
     });
-    if (hl === 5) {
-      const n = rows.filter(h => h.streak === years.length).length;
-      el('rect', { x: left - cw / 2 + 12, y: top - 7, width: cw * years.length - 24, height: n * rowH + 6, rx: 10, fill: 'none', stroke: C.k, 'stroke-width': 2 }, s);
-    }
+    const legendY = top + rows.length * rowH + 32;
+    [['clay_pink', '선정 1~2회', 32], ['clay_scarlet', '선정 3~4회', 250], ['clay_deep', '선정 5회', 485]].forEach(([img, label, x]) => {
+      el('image', { href: `img/${img}.png`, x, y: legendY - 15, width: 24, height: 24 }, s);
+      text(s, x + 34, legendY + 3, label, 15, C.k, 700);
+    });
   }
   function drawUnits(animate = false) {
     const s = $('#unitsSvg'); s.innerHTML = '';
@@ -707,7 +714,7 @@
   function drawCycle() {
     const s = $('#cycleSvg'); s.innerHTML = '';
     el('circle', { cx: 320, cy: 190, r: 120, fill: 'none', stroke: C.k, 'stroke-width': 4, 'stroke-dasharray': '16 10' }, s);
-    [['다발지역 지정', -90, C.r, '#fff'], ['현장 진단·조치', 30, C.y, C.k], ['효과 재평가·공개', 150, C.t, '#fff']].forEach(([l, a, f, c]) => {
+    [['다발지역 선정', -90, C.r, '#fff'], ['현장 진단·조치', 30, C.y, C.k], ['효과 재평가·공개', 150, C.t, '#fff']].forEach(([l, a, f, c]) => {
       const x = 320 + 120 * Math.cos(a * Math.PI / 180), y = 190 + 120 * Math.sin(a * Math.PI / 180);
       box(s, x - 105, y - 28, 210, 56, f, l, c);
     });
