@@ -480,15 +480,22 @@
     // 같은 단계가 이어지면 다시 그리지 않는다(점멸 덩어리가 깜빡이지 않게)
     if (mode === startMode && !animate) return;
     startMode = mode;
-    const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 660');
+    const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 690');
     text(s, 40, 50, '출발 시점에 따라 갈린다', 26, C.k, 900);
     const dotRadius = 5.1;
     // 두 도식은 한 점당 같은 크기와 격자 간격을 쓴다. 점멸 도식은 점 개수에 맞게 윤곽만 작아진다.
     const dotGap = D.phaseBoundary ? 11 : 10;
     const block = (total, fail, box, title, sub, animateDots) => {
       const g = el('g', {}, s);
-      const positions = districtPointPositions(total, box, dotGap, dotGap);
-      const labelX = total < 200 ? Math.min(...positions.map(([cx]) => cx)) : box.x;
+      let positions = districtPointPositions(total, box, dotGap, dotGap);
+      const edge = dotRadius * .7;
+      // 녹색 고정 도식: 윤곽의 왼쪽 끝을 제목 앞선에 맞추고, 위쪽 끝은 제목 문안 아래에서 시작한다.
+      if (box.alignX != null) {
+        const dx = box.alignX + edge - Math.min(...positions.map(([cx]) => cx));
+        const dy = box.alignTop + edge - Math.min(...positions.map(([, cy]) => cy));
+        positions = positions.map(([cx, cy]) => [cx + dx, cy + dy]);
+      }
+      const labelX = box.alignX ?? Math.min(...positions.map(([cx]) => cx)) - edge;
       text(g, labelX, 104, title, 20, C.k, 900);
       text(g, labelX, 130, sub, 17, C.r, 700);
       positions.forEach(([cx, cy], i) => {
@@ -501,7 +508,7 @@
         } else el('circle', { cx, cy, r: dotRadius * .7, fill: '#d6cfc2' }, g);
       });
     };
-    block(1059, 25, { x: 30, y: 120, width: 620, height: 525 }, '녹색 고정에 출발 1,059명 중', '25명 못 건넘 · 약 2.4%', animate && mode === 'green');
+    block(1059, 25, { x: 30, y: 120, width: 620, height: 525, alignX: 40, alignTop: 152 }, '녹색 고정에 출발 1,059명 중', '25명 못 건넘 · 약 2.4%', animate && mode === 'green');
     if (mode === 'flash') block(137, 100, { x: 610, y: 290, width: 330, height: 185 }, '녹색 점멸에 출발 137명 중', '100명 못 건넘 · 약 73%', animate);
   }
   function drawTurn() {
