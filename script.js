@@ -460,7 +460,7 @@
     el('image', { href: 'img/clay_deep.png', x: 42, y: 105, width: 20, height: 20 }, s);
     text(s, 72, 121, `하위 15% 속도(0.88m/s) ${Math.min(n, 10)}건`, 16, C.k, 700);
     el('image', { href: 'img/clay_scarlet.png', x: 380, y: 105, width: 20, height: 20 }, s);
-    text(s, 410, 121, `보행보조기 속도(0.78m/s) 추가 ${Math.max(0, n - 10)}건`, 16, C.k, 700);
+    text(s, 410, 121, `보행보조기 속도(0.78m/s) ${Math.max(0, n - 10)}건`, 16, C.k, 700);
     const positions = phasePositions();
     positions.forEach(([cx, cy], i) => {
       if (i >= n) {
@@ -484,20 +484,20 @@
     const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 660');
     text(s, 40, 50, '출발 시점에 따라 갈린다', 26, C.k, 900);
     const dotRadius = 4.2;
+    // 두 도식은 한 점당 같은 크기와 격자 간격을 쓴다. 점멸 도식은 점 개수에 맞게 윤곽만 작아진다.
+    const dotGap = D.phaseBoundary ? 9 : 8;
     const block = (total, fail, box, title, sub, anim) => {
       const g = el('g', anim ? { class: 'fade-in' } : {}, s);
       const labelX = total < 200 ? box.x - 25 : box.x;
-      text(g, labelX, 104, title, total < 200 ? 17 : 20, C.k, 900);
+      text(g, labelX, 104, title, 20, C.k, 900);
       text(g, labelX, 130, sub, 17, C.r, 700);
-      districtPointPositions(total, box, box.gap, box.gap - 3).forEach(([cx, cy], i) => {
+      districtPointPositions(total, box, dotGap, dotGap).forEach(([cx, cy], i) => {
         if (i < fail) el('image', { href: 'img/clay_deep.png', x: cx - dotRadius, y: cy - dotRadius, width: dotRadius * 2, height: dotRadius * 2 }, g);
         else el('circle', { cx, cy, r: dotRadius * .7, fill: '#d6cfc2' }, g);
       });
     };
-    block(1059, 25, { x: 45, y: 160, width: 540, height: 430, gap: 11 }, '녹색 고정에 출발 1,059명', '25명 못 건넘 · 약 2.4%', false);
-    if (mode === 'flash') block(137, 100, { x: 695, y: 225, width: 260, height: 280, gap: 15 }, '녹색 점멸에 출발 137명', '100명 못 건넘 · 약 73%', fadeFlash);
-    text(s, 40, 632, '한국도로교통공단 연구진, 서울 강북권 횡단보도 11곳 관찰 · 점 하나는 보행자 한 명', 14, C.g, 500);
-    text(s, 40, 652, '동대문구 윤곽은 수량 도식이며 실제 관찰 장소나 보행자 위치를 뜻하지 않는다.', 13, C.g, 500);
+    block(1059, 25, { x: 45, y: 160, width: 540, height: 430 }, '녹색 고정에 출발 1,059명 중', '25명 못 건넘 · 약 2.4%', false);
+    if (mode === 'flash') block(137, 100, { x: 695, y: 297, width: 260, height: 155 }, '녹색 점멸에 출발 137명 중', '100명 못 건넘 · 약 73%', fadeFlash);
   }
   function drawTurn() {
     const s = $('#turnSvg'); s.innerHTML = '';
