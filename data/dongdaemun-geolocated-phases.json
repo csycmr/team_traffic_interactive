@@ -1,0 +1,3311 @@
+{
+  "boundary": [
+    [
+      127.05203,
+      37.59995
+    ],
+    [
+      127.05133,
+      37.60163
+    ],
+    [
+      127.05101,
+      37.60157
+    ],
+    [
+      127.05027,
+      37.60111
+    ],
+    [
+      127.04816,
+      37.59756
+    ],
+    [
+      127.04777,
+      37.59666
+    ],
+    [
+      127.04765,
+      37.59629
+    ],
+    [
+      127.04352,
+      37.59691
+    ],
+    [
+      127.04075,
+      37.5958
+    ],
+    [
+      127.03906,
+      37.59127
+    ],
+    [
+      127.03649,
+      37.59125
+    ],
+    [
+      127.03639,
+      37.58992
+    ],
+    [
+      127.03168,
+      37.58507
+    ],
+    [
+      127.0295,
+      37.58272
+    ],
+    [
+      127.02447,
+      37.5792
+    ],
+    [
+      127.02317,
+      37.57804
+    ],
+    [
+      127.02337,
+      37.57174
+    ],
+    [
+      127.03036,
+      37.56982
+    ],
+    [
+      127.03231,
+      37.57014
+    ],
+    [
+      127.03476,
+      37.57175
+    ],
+    [
+      127.0351,
+      37.57196
+    ],
+    [
+      127.03545,
+      37.57213
+    ],
+    [
+      127.03637,
+      37.57246
+    ],
+    [
+      127.03648,
+      37.5725
+    ],
+    [
+      127.03653,
+      37.57252
+    ],
+    [
+      127.03793,
+      37.5729
+    ],
+    [
+      127.03798,
+      37.5729
+    ],
+    [
+      127.03865,
+      37.57296
+    ],
+    [
+      127.04218,
+      37.57302
+    ],
+    [
+      127.04866,
+      37.56987
+    ],
+    [
+      127.05684,
+      37.56377
+    ],
+    [
+      127.05777,
+      37.56302
+    ],
+    [
+      127.05814,
+      37.56276
+    ],
+    [
+      127.0582,
+      37.56272
+    ],
+    [
+      127.05871,
+      37.56246
+    ],
+    [
+      127.05905,
+      37.56231
+    ],
+    [
+      127.05939,
+      37.56223
+    ],
+    [
+      127.06331,
+      37.56148
+    ],
+    [
+      127.0655,
+      37.56115
+    ],
+    [
+      127.06555,
+      37.56135
+    ],
+    [
+      127.06892,
+      37.56087
+    ],
+    [
+      127.06969,
+      37.56075
+    ],
+    [
+      127.07071,
+      37.56058
+    ],
+    [
+      127.0721,
+      37.56005
+    ],
+    [
+      127.07585,
+      37.56664
+    ],
+    [
+      127.07686,
+      37.56844
+    ],
+    [
+      127.07778,
+      37.57008
+    ],
+    [
+      127.0782,
+      37.57094
+    ],
+    [
+      127.07858,
+      37.57186
+    ],
+    [
+      127.07864,
+      37.57263
+    ],
+    [
+      127.07832,
+      37.57678
+    ],
+    [
+      127.07723,
+      37.58098
+    ],
+    [
+      127.07368,
+      37.58535
+    ],
+    [
+      127.07163,
+      37.58795
+    ],
+    [
+      127.07072,
+      37.59091
+    ],
+    [
+      127.07036,
+      37.59248
+    ],
+    [
+      127.06963,
+      37.59488
+    ],
+    [
+      127.06983,
+      37.59775
+    ],
+    [
+      127.07162,
+      37.59982
+    ],
+    [
+      127.0718,
+      37.60007
+    ],
+    [
+      127.07199,
+      37.60032
+    ],
+    [
+      127.07246,
+      37.60111
+    ],
+    [
+      127.07261,
+      37.60155
+    ],
+    [
+      127.07263,
+      37.6016
+    ],
+    [
+      127.07265,
+      37.60168
+    ],
+    [
+      127.07271,
+      37.60227
+    ],
+    [
+      127.07272,
+      37.60244
+    ],
+    [
+      127.0727,
+      37.60279
+    ],
+    [
+      127.07244,
+      37.60406
+    ],
+    [
+      127.07232,
+      37.60466
+    ],
+    [
+      127.07172,
+      37.60681
+    ],
+    [
+      127.06936,
+      37.60933
+    ],
+    [
+      127.06887,
+      37.60933
+    ],
+    [
+      127.06859,
+      37.60932
+    ],
+    [
+      127.06873,
+      37.60687
+    ],
+    [
+      127.0681,
+      37.60651
+    ],
+    [
+      127.06625,
+      37.60582
+    ],
+    [
+      127.06497,
+      37.60587
+    ],
+    [
+      127.06233,
+      37.60528
+    ],
+    [
+      127.06214,
+      37.60514
+    ],
+    [
+      127.06167,
+      37.60463
+    ],
+    [
+      127.06077,
+      37.60357
+    ],
+    [
+      127.06005,
+      37.6021
+    ],
+    [
+      127.05726,
+      37.60125
+    ],
+    [
+      127.05203,
+      37.59995
+    ]
+  ],
+  "basis": "동대문경찰서 기본 신호운영표의 계산 결과. 실제 신호 관측값 아님. 좌표는 개별 횡단보도가 아닌 교차로 중심점. 현시 번호와 개별 횡단보도 위치는 대응 미검증.",
+  "coordinate_source": "서울교통빅데이터플랫폼 서울_교차로_MAP정보.csv (팀원 제공 좌표 결합 파일)",
+  "phase_source": "팀원 제공 ddm_359_phases_with_coordinates.csv / 20261221_ddm_crosswalk_phase_clean.csv",
+  "counts": {
+    "phases": 359,
+    "intersections": 205,
+    "located_phases": 181,
+    "located_intersections": 96,
+    "older_short": 10,
+    "aid_only_short": 39,
+    "older_located_phases": 7,
+    "aid_only_located_phases": 25,
+    "older_located_intersections": 5,
+    "aid_only_located_intersections": 17
+  },
+  "phase_categories": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    0,
+    2,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    0,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "sites": [
+    {
+      "id": "1383",
+      "name": "안암교",
+      "lng": 127.028177,
+      "lat": 37.5770521,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 23.0,
+          "total_s": 38,
+          "margin_older_s": 11.86,
+          "margin_aid_s": 8.51,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "1414",
+      "name": "동대문소방서",
+      "lng": 127.0661796,
+      "lat": 37.5638221,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 22.0,
+          "total_s": 29,
+          "margin_older_s": 4.0,
+          "margin_aid_s": 0.79,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "1516",
+      "name": "전농1동",
+      "lng": 127.0475968,
+      "lat": 37.576023,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 21.0,
+          "total_s": 33,
+          "margin_older_s": 9.14,
+          "margin_aid_s": 6.08,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 19.0,
+          "total_s": 31,
+          "margin_older_s": 9.41,
+          "margin_aid_s": 6.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "1712",
+      "name": "장안2동주민센터",
+      "lng": 127.0701486,
+      "lat": 37.5787512,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 22.0,
+          "total_s": 35,
+          "margin_older_s": 10.0,
+          "margin_aid_s": 6.79,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "1812",
+      "name": "신설동역",
+      "lng": 127.0232274,
+      "lat": 37.5755809,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 16.0,
+          "total_s": 22,
+          "margin_older_s": 3.82,
+          "margin_aid_s": 1.49,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 29.0,
+          "total_s": 35,
+          "margin_older_s": 2.05,
+          "margin_aid_s": -2.18,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "3",
+          "distance_m": 40.0,
+          "total_s": 44,
+          "margin_older_s": -1.45,
+          "margin_aid_s": -7.28,
+          "older": true,
+          "aid": true
+        },
+        {
+          "phase": "4",
+          "distance_m": 22.0,
+          "total_s": 29,
+          "margin_older_s": 4.0,
+          "margin_aid_s": 0.79,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 1,
+      "aid_count": 2
+    },
+    {
+      "id": "1963",
+      "name": "대명신협",
+      "lng": 127.04039,
+      "lat": 37.5786574,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 25.0,
+          "total_s": 43,
+          "margin_older_s": 14.59,
+          "margin_aid_s": 10.95,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "1972",
+      "name": "배봉초교",
+      "lng": 127.0684224,
+      "lat": 37.5786639,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 23.0,
+          "total_s": 30,
+          "margin_older_s": 3.86,
+          "margin_aid_s": 0.51,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 26.0,
+          "total_s": 37,
+          "margin_older_s": 7.45,
+          "margin_aid_s": 3.67,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2001",
+      "name": "청량리전화국",
+      "lng": 127.0437384,
+      "lat": 37.5847835,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 17.0,
+          "total_s": 28,
+          "margin_older_s": 8.68,
+          "margin_aid_s": 6.21,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2031",
+      "name": "청계한신휴플러스",
+      "lng": 127.0444346,
+      "lat": 37.5718504,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 20.0,
+          "total_s": 33,
+          "margin_older_s": 10.27,
+          "margin_aid_s": 7.36,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 38.0,
+          "total_s": 45,
+          "margin_older_s": 1.82,
+          "margin_aid_s": -3.72,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "2032",
+      "name": "신답역",
+      "lng": 127.0486833,
+      "lat": 37.5698863,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 36.0,
+          "total_s": 40,
+          "margin_older_s": -0.91,
+          "margin_aid_s": -6.15,
+          "older": true,
+          "aid": true
+        },
+        {
+          "phase": "3",
+          "distance_m": 49.0,
+          "total_s": 53,
+          "margin_older_s": -2.68,
+          "margin_aid_s": -9.82,
+          "older": true,
+          "aid": true
+        }
+      ],
+      "older_count": 2,
+      "aid_count": 2
+    },
+    {
+      "id": "2038",
+      "name": "동대문중",
+      "lng": 127.052225,
+      "lat": 37.5733575,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 37.0,
+          "total_s": 42,
+          "margin_older_s": -0.05,
+          "margin_aid_s": -5.44,
+          "older": true,
+          "aid": true
+        },
+        {
+          "phase": "3",
+          "distance_m": 22.0,
+          "total_s": 32,
+          "margin_older_s": 7.0,
+          "margin_aid_s": 3.79,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 18.0,
+          "total_s": 30,
+          "margin_older_s": 9.55,
+          "margin_aid_s": 6.92,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 1,
+      "aid_count": 1
+    },
+    {
+      "id": "2167",
+      "name": "농협전농지점",
+      "lng": 127.049178,
+      "lat": 37.5751386,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 17.0,
+          "total_s": 28,
+          "margin_older_s": 8.68,
+          "margin_aid_s": 6.21,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 23.0,
+          "total_s": 36,
+          "margin_older_s": 9.86,
+          "margin_aid_s": 6.51,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2206",
+      "name": "대우증권",
+      "lng": 127.0667354,
+      "lat": 37.5611514,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 42.0,
+          "total_s": 49,
+          "margin_older_s": 1.27,
+          "margin_aid_s": -4.85,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "2317",
+      "name": "용두동사거리",
+      "lng": 127.0304887,
+      "lat": 37.5777652,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 20.0,
+          "total_s": 35,
+          "margin_older_s": 12.27,
+          "margin_aid_s": 9.36,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 25.0,
+          "total_s": 34,
+          "margin_older_s": 5.59,
+          "margin_aid_s": 1.95,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2318",
+      "name": "군자초교입구",
+      "lng": 127.0611264,
+      "lat": 37.5655598,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 22.0,
+          "total_s": 36,
+          "margin_older_s": 11.0,
+          "margin_aid_s": 7.79,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 19.0,
+          "total_s": 31,
+          "margin_older_s": 9.41,
+          "margin_aid_s": 6.64,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 23.0,
+          "total_s": 37,
+          "margin_older_s": 10.86,
+          "margin_aid_s": 7.51,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2321",
+      "name": "광성상가",
+      "lng": 127.0384945,
+      "lat": 37.5808638,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 20.0,
+          "total_s": 33,
+          "margin_older_s": 10.27,
+          "margin_aid_s": 7.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2322",
+      "name": "경희대",
+      "lng": 127.0523185,
+      "lat": 37.5916024,
+      "phases": [
+        {
+          "phase": "4",
+          "distance_m": 27.0,
+          "total_s": 31,
+          "margin_older_s": 0.32,
+          "margin_aid_s": -3.62,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "2324",
+      "name": "경희초교",
+      "lng": 127.0497861,
+      "lat": 37.591506,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 14.0,
+          "total_s": 25,
+          "margin_older_s": 9.09,
+          "margin_aid_s": 7.05,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2326",
+      "name": "외환은행휘경점",
+      "lng": 127.0603765,
+      "lat": 37.5895583,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 24.0,
+          "total_s": 31,
+          "margin_older_s": 3.73,
+          "margin_aid_s": 0.23,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2331",
+      "name": "서울교통공사",
+      "lng": 127.0579578,
+      "lat": 37.5629029,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 29.0,
+          "total_s": 42,
+          "margin_older_s": 9.05,
+          "margin_aid_s": 4.82,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2333",
+      "name": "동대문구청",
+      "lng": 127.0380576,
+      "lat": 37.5740963,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 24.0,
+          "total_s": 33,
+          "margin_older_s": 5.73,
+          "margin_aid_s": 2.23,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 24.0,
+          "total_s": 31,
+          "margin_older_s": 3.73,
+          "margin_aid_s": 0.23,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2338",
+      "name": "세종대왕기념관",
+      "lng": 127.0425155,
+      "lat": 37.5913861,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 20.0,
+          "total_s": 32,
+          "margin_older_s": 9.27,
+          "margin_aid_s": 6.36,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 18.0,
+          "total_s": 25,
+          "margin_older_s": 4.55,
+          "margin_aid_s": 1.92,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 17.0,
+          "total_s": 24,
+          "margin_older_s": 4.68,
+          "margin_aid_s": 2.21,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2340",
+      "name": "휘경119안전센터앞",
+      "lng": 127.065147,
+      "lat": 37.5909639,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 24.0,
+          "total_s": 31,
+          "margin_older_s": 3.73,
+          "margin_aid_s": 0.23,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2341",
+      "name": "장안지구대앞",
+      "lng": 127.0719898,
+      "lat": 37.5752803,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 21.0,
+          "total_s": 37,
+          "margin_older_s": 13.14,
+          "margin_aid_s": 10.08,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2342",
+      "name": "서울성심병원",
+      "lng": 127.0498975,
+      "lat": 37.5838737,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 20.0,
+          "total_s": 33,
+          "margin_older_s": 10.27,
+          "margin_aid_s": 7.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2348",
+      "name": "홍능주유소",
+      "lng": 127.0428531,
+      "lat": 37.5883643,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 15.0,
+          "total_s": 24,
+          "margin_older_s": 6.95,
+          "margin_aid_s": 4.77,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 15.0,
+          "total_s": 24,
+          "margin_older_s": 6.95,
+          "margin_aid_s": 4.77,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2349",
+      "name": "떡전교사거리",
+      "lng": 127.051492,
+      "lat": 37.5856653,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 29.0,
+          "total_s": 36,
+          "margin_older_s": 3.05,
+          "margin_aid_s": -1.18,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "3",
+          "distance_m": 30.0,
+          "total_s": 39,
+          "margin_older_s": 4.91,
+          "margin_aid_s": 0.54,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "2352",
+      "name": "휘경초교앞",
+      "lng": 127.0567655,
+      "lat": 37.5885103,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 23.0,
+          "total_s": 36,
+          "margin_older_s": 9.86,
+          "margin_aid_s": 6.51,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2353",
+      "name": "영화진흥공사",
+      "lng": 127.0424873,
+      "lat": 37.5901228,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 15.0,
+          "total_s": 24,
+          "margin_older_s": 6.95,
+          "margin_aid_s": 4.77,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 15.0,
+          "total_s": 24,
+          "margin_older_s": 6.95,
+          "margin_aid_s": 4.77,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2355",
+      "name": "용답동",
+      "lng": 127.0518465,
+      "lat": 37.5674705,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 36.0,
+          "total_s": 49,
+          "margin_older_s": 8.09,
+          "margin_aid_s": 2.85,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2356",
+      "name": "용두4교",
+      "lng": 127.0350576,
+      "lat": 37.5740557,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 17.0,
+          "total_s": 24,
+          "margin_older_s": 4.68,
+          "margin_aid_s": 2.21,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 17.0,
+          "total_s": 24,
+          "margin_older_s": 4.68,
+          "margin_aid_s": 2.21,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 27.0,
+          "total_s": 33,
+          "margin_older_s": 2.32,
+          "margin_aid_s": -1.62,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "2358",
+      "name": "우리은행장안",
+      "lng": 127.0676544,
+      "lat": 37.5660153,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 14.0,
+          "total_s": 23,
+          "margin_older_s": 7.09,
+          "margin_aid_s": 5.05,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 24.0,
+          "total_s": 30,
+          "margin_older_s": 2.73,
+          "margin_aid_s": -0.77,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "2359",
+      "name": "삼육서울병원앞",
+      "lng": 127.0624921,
+      "lat": 37.590194,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 24.0,
+          "total_s": 31,
+          "margin_older_s": 3.73,
+          "margin_aid_s": 0.23,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 21.0,
+          "total_s": 28,
+          "margin_older_s": 4.14,
+          "margin_aid_s": 1.08,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2360",
+      "name": "장안지하차도",
+      "lng": 127.0759589,
+      "lat": 37.5802059,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 35.0,
+          "total_s": 53,
+          "margin_older_s": 13.23,
+          "margin_aid_s": 8.13,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2362",
+      "name": "이문파출소",
+      "lng": 127.0678696,
+      "lat": 37.5971196,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 16.0,
+          "total_s": 27,
+          "margin_older_s": 8.82,
+          "margin_aid_s": 6.49,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 20.0,
+          "total_s": 30,
+          "margin_older_s": 7.27,
+          "margin_aid_s": 4.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2365",
+      "name": "장안동삼거리",
+      "lng": 127.0722137,
+      "lat": 37.5788464,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 21.0,
+          "total_s": 28,
+          "margin_older_s": 4.14,
+          "margin_aid_s": 1.08,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 22.0,
+          "total_s": 29,
+          "margin_older_s": 4.0,
+          "margin_aid_s": 0.79,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 26.0,
+          "total_s": 31,
+          "margin_older_s": 1.45,
+          "margin_aid_s": -2.33,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "2366",
+      "name": "장한평역",
+      "lng": 127.0646214,
+      "lat": 37.5614856,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 22.0,
+          "total_s": 36,
+          "margin_older_s": 11.0,
+          "margin_aid_s": 7.79,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2367",
+      "name": "장안동사거리",
+      "lng": 127.0716883,
+      "lat": 37.5723598,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 21.0,
+          "total_s": 33,
+          "margin_older_s": 9.14,
+          "margin_aid_s": 6.08,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 25.0,
+          "total_s": 38,
+          "margin_older_s": 9.59,
+          "margin_aid_s": 5.95,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2368",
+      "name": "장안시장입구",
+      "lng": 127.0622291,
+      "lat": 37.5669304,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 13.0,
+          "total_s": 22,
+          "margin_older_s": 7.23,
+          "margin_aid_s": 5.33,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 13.0,
+          "total_s": 22,
+          "margin_older_s": 7.23,
+          "margin_aid_s": 5.33,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 19.0,
+          "total_s": 29,
+          "margin_older_s": 7.41,
+          "margin_aid_s": 4.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2369",
+      "name": "장안아파트입구",
+      "lng": 127.0744552,
+      "lat": 37.5721543,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 10.0,
+          "total_s": 20,
+          "margin_older_s": 8.64,
+          "margin_aid_s": 7.18,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 10.0,
+          "total_s": 20,
+          "margin_older_s": 8.64,
+          "margin_aid_s": 7.18,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 25.0,
+          "total_s": 37,
+          "margin_older_s": 8.59,
+          "margin_aid_s": 4.95,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2370",
+      "name": "전농대원빌딩",
+      "lng": 127.0611792,
+      "lat": 37.5779369,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 16.0,
+          "total_s": 27,
+          "margin_older_s": 8.82,
+          "margin_aid_s": 6.49,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 16.0,
+          "total_s": 27,
+          "margin_older_s": 8.82,
+          "margin_aid_s": 6.49,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 19.0,
+          "total_s": 31,
+          "margin_older_s": 9.41,
+          "margin_aid_s": 6.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2371",
+      "name": "전농동사거리",
+      "lng": 127.0578137,
+      "lat": 37.577529,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 22.0,
+          "total_s": 29,
+          "margin_older_s": 4.0,
+          "margin_aid_s": 0.79,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 23.0,
+          "total_s": 28,
+          "margin_older_s": 1.86,
+          "margin_aid_s": -1.49,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "4",
+          "distance_m": 19.0,
+          "total_s": 30,
+          "margin_older_s": 8.41,
+          "margin_aid_s": 5.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "2372",
+      "name": "제기사거리",
+      "lng": 127.0386335,
+      "lat": 37.582939,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 22.0,
+          "total_s": 36,
+          "margin_older_s": 11.0,
+          "margin_aid_s": 7.79,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 24.0,
+          "total_s": 30,
+          "margin_older_s": 2.73,
+          "margin_aid_s": -0.77,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "4",
+          "distance_m": 23.0,
+          "total_s": 30,
+          "margin_older_s": 3.86,
+          "margin_aid_s": 0.51,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "2373",
+      "name": "제기동",
+      "lng": 127.0382159,
+      "lat": 37.5760749,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 21.0,
+          "total_s": 34,
+          "margin_older_s": 10.14,
+          "margin_aid_s": 7.08,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2374",
+      "name": "용두교앞",
+      "lng": 127.0349488,
+      "lat": 37.5781716,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 24.0,
+          "total_s": 31,
+          "margin_older_s": 3.73,
+          "margin_aid_s": 0.23,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 24.0,
+          "total_s": 31,
+          "margin_older_s": 3.73,
+          "margin_aid_s": 0.23,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 23.0,
+          "total_s": 37,
+          "margin_older_s": 10.86,
+          "margin_aid_s": 7.51,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2375",
+      "name": "제기새마을금고",
+      "lng": 127.0385303,
+      "lat": 37.5852095,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 20.0,
+          "total_s": 36,
+          "margin_older_s": 13.27,
+          "margin_aid_s": 10.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2376",
+      "name": "제기한신아파트",
+      "lng": 127.0376797,
+      "lat": 37.5876759,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 20.0,
+          "total_s": 36,
+          "margin_older_s": 13.27,
+          "margin_aid_s": 10.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2377",
+      "name": "장안동근린공원",
+      "lng": 127.0721267,
+      "lat": 37.5774557,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 21.0,
+          "total_s": 31,
+          "margin_older_s": 7.14,
+          "margin_aid_s": 4.08,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2378",
+      "name": "중랑교",
+      "lng": 127.0672212,
+      "lat": 37.5915837,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 21.0,
+          "total_s": 28,
+          "margin_older_s": 4.14,
+          "margin_aid_s": 1.08,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 26.0,
+          "total_s": 33,
+          "margin_older_s": 3.45,
+          "margin_aid_s": -0.33,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "2379",
+      "name": "청량리역",
+      "lng": 127.0450116,
+      "lat": 37.5801259,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 17.0,
+          "total_s": 28,
+          "margin_older_s": 8.68,
+          "margin_aid_s": 6.21,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 17.0,
+          "total_s": 36,
+          "margin_older_s": 16.68,
+          "margin_aid_s": 14.21,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 23.0,
+          "total_s": 37,
+          "margin_older_s": 10.86,
+          "margin_aid_s": 7.51,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2380",
+      "name": "동대문경찰서",
+      "lng": 127.0442696,
+      "lat": 37.583135,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 16.0,
+          "total_s": 28,
+          "margin_older_s": 9.82,
+          "margin_aid_s": 7.49,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 18.0,
+          "total_s": 31,
+          "margin_older_s": 10.55,
+          "margin_aid_s": 7.92,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 21.0,
+          "total_s": 35,
+          "margin_older_s": 11.14,
+          "margin_aid_s": 8.08,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2381",
+      "name": "청량리굴다리",
+      "lng": 127.0458493,
+      "lat": 37.5768604,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 21.0,
+          "total_s": 37,
+          "margin_older_s": 13.14,
+          "margin_aid_s": 10.08,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 22.0,
+          "total_s": 29,
+          "margin_older_s": 4.0,
+          "margin_aid_s": 0.79,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2382",
+      "name": "청량리미주아파트",
+      "lng": 127.0482934,
+      "lat": 37.5825778,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 24.0,
+          "total_s": 37,
+          "margin_older_s": 9.73,
+          "margin_aid_s": 6.23,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2386",
+      "name": "동일스위트아파트앞",
+      "lng": 127.0676981,
+      "lat": 37.587539,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 27.0,
+          "total_s": 43,
+          "margin_older_s": 12.32,
+          "margin_aid_s": 8.38,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2387",
+      "name": "한유약국",
+      "lng": 127.0640392,
+      "lat": 37.569303,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 19.0,
+          "total_s": 30,
+          "margin_older_s": 8.41,
+          "margin_aid_s": 5.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2389",
+      "name": "영휘원앞",
+      "lng": 127.043092,
+      "lat": 37.5867439,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 21.0,
+          "total_s": 27,
+          "margin_older_s": 3.14,
+          "margin_aid_s": 0.08,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 19.0,
+          "total_s": 25,
+          "margin_older_s": 3.41,
+          "margin_aid_s": 0.64,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 24.0,
+          "total_s": 30,
+          "margin_older_s": 2.73,
+          "margin_aid_s": -0.77,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "4",
+          "distance_m": 25.0,
+          "total_s": 30,
+          "margin_older_s": 1.59,
+          "margin_aid_s": -2.05,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 2
+    },
+    {
+      "id": "2390",
+      "name": "홍릉초교",
+      "lng": 127.0462302,
+      "lat": 37.5916634,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 14.0,
+          "total_s": 27,
+          "margin_older_s": 11.09,
+          "margin_aid_s": 9.05,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2391",
+      "name": "홍파초교",
+      "lng": 127.0383755,
+      "lat": 37.5865952,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 22.0,
+          "total_s": 35,
+          "margin_older_s": 10.0,
+          "margin_aid_s": 6.79,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 24.0,
+          "total_s": 38,
+          "margin_older_s": 10.73,
+          "margin_aid_s": 7.23,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2393",
+      "name": "시조사삼거리",
+      "lng": 127.0537196,
+      "lat": 37.5883056,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 23.0,
+          "total_s": 37,
+          "margin_older_s": 10.86,
+          "margin_aid_s": 7.51,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 11.0,
+          "total_s": 20,
+          "margin_older_s": 7.5,
+          "margin_aid_s": 5.9,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 14.0,
+          "total_s": 26,
+          "margin_older_s": 10.09,
+          "margin_aid_s": 8.05,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 11.0,
+          "total_s": 20,
+          "margin_older_s": 7.5,
+          "margin_aid_s": 5.9,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2396",
+      "name": "삼원택시",
+      "lng": 127.0670696,
+      "lat": 37.6050544,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 14.0,
+          "total_s": 25,
+          "margin_older_s": 9.09,
+          "margin_aid_s": 7.05,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2403",
+      "name": "힐스포츠센터",
+      "lng": 127.0635107,
+      "lat": 37.5727997,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 19.0,
+          "total_s": 30,
+          "margin_older_s": 8.41,
+          "margin_aid_s": 5.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2423",
+      "name": "경동시장",
+      "lng": 127.0383275,
+      "lat": 37.5781778,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 26.0,
+          "total_s": 34,
+          "margin_older_s": 4.45,
+          "margin_aid_s": 0.67,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 27.0,
+          "total_s": 33,
+          "margin_older_s": 2.32,
+          "margin_aid_s": -1.62,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "3",
+          "distance_m": 31.0,
+          "total_s": 38,
+          "margin_older_s": 2.77,
+          "margin_aid_s": -1.74,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 2
+    },
+    {
+      "id": "250",
+      "name": "서울시설공단북단",
+      "lng": 127.0379925,
+      "lat": 37.5727356,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 13.0,
+          "total_s": 23,
+          "margin_older_s": 8.23,
+          "margin_aid_s": 6.33,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 13.0,
+          "total_s": 23,
+          "margin_older_s": 8.23,
+          "margin_aid_s": 6.33,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 20.0,
+          "total_s": 32,
+          "margin_older_s": 9.27,
+          "margin_aid_s": 6.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2563",
+      "name": "동대문구노인정보화센터",
+      "lng": 127.0552379,
+      "lat": 37.5759137,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 13.0,
+          "total_s": 23,
+          "margin_older_s": 8.23,
+          "margin_aid_s": 6.33,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 13.0,
+          "total_s": 23,
+          "margin_older_s": 8.23,
+          "margin_aid_s": 6.33,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 20.0,
+          "total_s": 33,
+          "margin_older_s": 10.27,
+          "margin_aid_s": 7.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2564",
+      "name": "휘경여중고",
+      "lng": 127.0681294,
+      "lat": 37.5840451,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 18.0,
+          "total_s": 48,
+          "margin_older_s": 27.55,
+          "margin_aid_s": 24.92,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 19.0,
+          "total_s": 34,
+          "margin_older_s": 12.41,
+          "margin_aid_s": 9.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2581",
+      "name": "장안LPG",
+      "lng": 127.0675491,
+      "lat": 37.5759558,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 15.0,
+          "total_s": 26,
+          "margin_older_s": 8.95,
+          "margin_aid_s": 6.77,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 19.0,
+          "total_s": 30,
+          "margin_older_s": 8.41,
+          "margin_aid_s": 5.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2582",
+      "name": "청량리민자역사앞",
+      "lng": 127.0467394,
+      "lat": 37.5813599,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 14.0,
+          "total_s": 25,
+          "margin_older_s": 9.09,
+          "margin_aid_s": 7.05,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 14.0,
+          "total_s": 25,
+          "margin_older_s": 9.09,
+          "margin_aid_s": 7.05,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 24.0,
+          "total_s": 42,
+          "margin_older_s": 14.73,
+          "margin_aid_s": 11.23,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2607",
+      "name": "휘경2동주민센터",
+      "lng": 127.0688606,
+      "lat": 37.5896821,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 12.0,
+          "total_s": 22,
+          "margin_older_s": 8.36,
+          "margin_aid_s": 6.62,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "265",
+      "name": "동대문차량보관소",
+      "lng": 127.0685567,
+      "lat": 37.5886415,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 20.0,
+          "total_s": 32,
+          "margin_older_s": 9.27,
+          "margin_aid_s": 6.36,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 20.0,
+          "total_s": 32,
+          "margin_older_s": 9.27,
+          "margin_aid_s": 6.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2650",
+      "name": "촬영소사거리",
+      "lng": 127.0663371,
+      "lat": 37.5727622,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 25.0,
+          "total_s": 40,
+          "margin_older_s": 11.59,
+          "margin_aid_s": 7.95,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 27.0,
+          "total_s": 43,
+          "margin_older_s": 12.32,
+          "margin_aid_s": 8.38,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 26.0,
+          "total_s": 41,
+          "margin_older_s": 11.45,
+          "margin_aid_s": 7.67,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2663",
+      "name": "청량리현대코아앞",
+      "lng": 127.0446502,
+      "lat": 37.5820133,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 17.0,
+          "total_s": 31,
+          "margin_older_s": 11.68,
+          "margin_aid_s": 9.21,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2753",
+      "name": "신동아아파트입구",
+      "lng": 127.0324276,
+      "lat": 37.5739828,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 20.0,
+          "total_s": 36,
+          "margin_older_s": 13.27,
+          "margin_aid_s": 10.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2757",
+      "name": "동진교",
+      "lng": 127.0286512,
+      "lat": 37.5738955,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 20.0,
+          "total_s": 36,
+          "margin_older_s": 13.27,
+          "margin_aid_s": 10.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "2758",
+      "name": "백석빌딩",
+      "lng": 127.0651874,
+      "lat": 37.5708647,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 19.0,
+          "total_s": 32,
+          "margin_older_s": 10.41,
+          "margin_aid_s": 7.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "3227",
+      "name": "장안현대벤처빌",
+      "lng": 127.069443,
+      "lat": 37.5687321,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 23.0,
+          "total_s": 33,
+          "margin_older_s": 6.86,
+          "margin_aid_s": 3.51,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "327",
+      "name": "장안현대아파트",
+      "lng": 127.06836,
+      "lat": 37.5809156,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 19.0,
+          "total_s": 26,
+          "margin_older_s": 4.41,
+          "margin_aid_s": 1.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "3317",
+      "name": "동성연립",
+      "lng": 127.067502,
+      "lat": 37.5859073,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 22.0,
+          "total_s": 35,
+          "margin_older_s": 10.0,
+          "margin_aid_s": 6.79,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "3330",
+      "name": "답십리역",
+      "lng": 127.0547091,
+      "lat": 37.5653376,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 40.0,
+          "total_s": 47,
+          "margin_older_s": 1.55,
+          "margin_aid_s": -4.28,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "3392",
+      "name": "두산베어스타운앞",
+      "lng": 127.0327305,
+      "lat": 37.5781402,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 24.0,
+          "total_s": 37,
+          "margin_older_s": 9.73,
+          "margin_aid_s": 6.23,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "3450",
+      "name": "답십리래미안위브106동앞",
+      "lng": 127.054182,
+      "lat": 37.5728536,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 22.0,
+          "total_s": 28,
+          "margin_older_s": 3.0,
+          "margin_aid_s": -0.21,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "2",
+          "distance_m": 22.0,
+          "total_s": 28,
+          "margin_older_s": 3.0,
+          "margin_aid_s": -0.21,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "3",
+          "distance_m": 29.0,
+          "total_s": 34,
+          "margin_older_s": 1.05,
+          "margin_aid_s": -3.18,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 3
+    },
+    {
+      "id": "3451",
+      "name": "답십리래미안위브102동앞",
+      "lng": 127.0512669,
+      "lat": 37.5724787,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 22.0,
+          "total_s": 29,
+          "margin_older_s": 4.0,
+          "margin_aid_s": 0.79,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 22.0,
+          "total_s": 29,
+          "margin_older_s": 4.0,
+          "margin_aid_s": 0.79,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 27.0,
+          "total_s": 40,
+          "margin_older_s": 9.32,
+          "margin_aid_s": 5.38,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "4265",
+      "name": "경희의료원",
+      "lng": 127.0525299,
+      "lat": 37.5926289,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 11.0,
+          "total_s": 20,
+          "margin_older_s": 7.5,
+          "margin_aid_s": 5.9,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 11.0,
+          "total_s": 20,
+          "margin_older_s": 7.5,
+          "margin_aid_s": 5.9,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "4271",
+      "name": "햇살요양병원",
+      "lng": 127.0719183,
+      "lat": 37.5742213,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 21.0,
+          "total_s": 37,
+          "margin_older_s": 13.14,
+          "margin_aid_s": 10.08,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "4516",
+      "name": "부품상가삼거리",
+      "lng": 127.0587382,
+      "lat": 37.5638497,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 30.0,
+          "total_s": 34,
+          "margin_older_s": -0.09,
+          "margin_aid_s": -4.46,
+          "older": true,
+          "aid": true
+        },
+        {
+          "phase": "2",
+          "distance_m": 19.0,
+          "total_s": 25,
+          "margin_older_s": 3.41,
+          "margin_aid_s": 0.64,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "3",
+          "distance_m": 30.0,
+          "total_s": 34,
+          "margin_older_s": -0.09,
+          "margin_aid_s": -4.46,
+          "older": true,
+          "aid": true
+        },
+        {
+          "phase": "4",
+          "distance_m": 19.0,
+          "total_s": 25,
+          "margin_older_s": 3.41,
+          "margin_aid_s": 0.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 2,
+      "aid_count": 2
+    },
+    {
+      "id": "4564",
+      "name": "전농2동주민센터",
+      "lng": 127.0602492,
+      "lat": 37.5778471,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 20.0,
+          "total_s": 36,
+          "margin_older_s": 13.27,
+          "margin_aid_s": 10.36,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 21.0,
+          "total_s": 37,
+          "margin_older_s": 13.14,
+          "margin_aid_s": 10.08,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "4871",
+      "name": "힐스테이트청량리",
+      "lng": 127.0432114,
+      "lat": 37.5783291,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 17.0,
+          "total_s": 21,
+          "margin_older_s": 1.68,
+          "margin_aid_s": -0.79,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "2",
+          "distance_m": 17.0,
+          "total_s": 21,
+          "margin_older_s": 1.68,
+          "margin_aid_s": -0.79,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "3",
+          "distance_m": 23.0,
+          "total_s": 30,
+          "margin_older_s": 3.86,
+          "margin_aid_s": 0.51,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 23.0,
+          "total_s": 30,
+          "margin_older_s": 3.86,
+          "margin_aid_s": 0.51,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 2
+    },
+    {
+      "id": "4896",
+      "name": "청원파크빌",
+      "lng": 127.0626498,
+      "lat": 37.5674947,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 15.0,
+          "total_s": 22,
+          "margin_older_s": 4.95,
+          "margin_aid_s": 2.77,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 15.0,
+          "total_s": 22,
+          "margin_older_s": 4.95,
+          "margin_aid_s": 2.77,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 19.0,
+          "total_s": 29,
+          "margin_older_s": 7.41,
+          "margin_aid_s": 4.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "4904",
+      "name": "청량리역롯데캐슬",
+      "lng": 127.0447357,
+      "lat": 37.5774549,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 23.0,
+          "total_s": 32,
+          "margin_older_s": 5.86,
+          "margin_aid_s": 2.51,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 23.0,
+          "total_s": 32,
+          "margin_older_s": 5.86,
+          "margin_aid_s": 2.51,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 26.0,
+          "total_s": 31,
+          "margin_older_s": 1.45,
+          "margin_aid_s": -2.33,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "4995",
+      "name": "복지장안충전소",
+      "lng": 127.0678044,
+      "lat": 37.5767729,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 19.0,
+          "total_s": 26,
+          "margin_older_s": 4.41,
+          "margin_aid_s": 1.64,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "635",
+      "name": "전농초교",
+      "lng": 127.0533653,
+      "lat": 37.5745324,
+      "phases": [
+        {
+          "phase": "4",
+          "distance_m": 29.0,
+          "total_s": 46,
+          "margin_older_s": 13.05,
+          "margin_aid_s": 8.82,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "636",
+      "name": "답십리삼거리",
+      "lng": 127.0564755,
+      "lat": 37.5640621,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 27.0,
+          "total_s": 31,
+          "margin_older_s": 0.32,
+          "margin_aid_s": -3.62,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "2",
+          "distance_m": 27.0,
+          "total_s": 31,
+          "margin_older_s": 0.32,
+          "margin_aid_s": -3.62,
+          "older": false,
+          "aid": true
+        },
+        {
+          "phase": "3",
+          "distance_m": 38.0,
+          "total_s": 43,
+          "margin_older_s": -0.18,
+          "margin_aid_s": -5.72,
+          "older": true,
+          "aid": true
+        }
+      ],
+      "older_count": 1,
+      "aid_count": 3
+    },
+    {
+      "id": "637",
+      "name": "신설동역앞",
+      "lng": 127.0267738,
+      "lat": 37.5739492,
+      "phases": [
+        {
+          "phase": "1",
+          "distance_m": 16.0,
+          "total_s": 23,
+          "margin_older_s": 4.82,
+          "margin_aid_s": 2.49,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "2",
+          "distance_m": 16.0,
+          "total_s": 23,
+          "margin_older_s": 4.82,
+          "margin_aid_s": 2.49,
+          "older": false,
+          "aid": false
+        },
+        {
+          "phase": "4",
+          "distance_m": 20.0,
+          "total_s": 27,
+          "margin_older_s": 4.27,
+          "margin_aid_s": 1.36,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "638",
+      "name": "용답동우체국",
+      "lng": 127.0610282,
+      "lat": 37.5620204,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 40.0,
+          "total_s": 47,
+          "margin_older_s": 1.55,
+          "margin_aid_s": -4.28,
+          "older": false,
+          "aid": true
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 1
+    },
+    {
+      "id": "910",
+      "name": "동진빌딩",
+      "lng": 127.0254519,
+      "lat": 37.5763442,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 24.0,
+          "total_s": 42,
+          "margin_older_s": 14.73,
+          "margin_aid_s": 11.23,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "932",
+      "name": "성바오로병원",
+      "lng": 127.042446,
+      "lat": 37.579315,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 43.0,
+          "total_s": 65,
+          "margin_older_s": 16.14,
+          "margin_aid_s": 9.87,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    },
+    {
+      "id": "933",
+      "name": "휘경여중",
+      "lng": 127.0684231,
+      "lat": 37.5829285,
+      "phases": [
+        {
+          "phase": "2",
+          "distance_m": 22.0,
+          "total_s": 35,
+          "margin_older_s": 10.0,
+          "margin_aid_s": 6.79,
+          "older": false,
+          "aid": false
+        }
+      ],
+      "older_count": 0,
+      "aid_count": 0
+    }
+  ]
+}

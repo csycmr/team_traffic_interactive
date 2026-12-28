@@ -467,40 +467,31 @@
       const g = el('g', fresh ? { class: 'clay-pop', style: `animation-delay:${(order - phaseShown) * .03}s;transform-origin:${cx}px ${cy}px` } : {}, s);
       el('image', { href: firstTen ? 'img/clay_deep.png' : 'img/clay_scarlet.png', x: cx - 7, y: cy - 7, width: 14, height: 14, transform: `rotate(${(i * 53) % 360} ${cx} ${cy})` }, g);
     });
+    if (D.phaseData) {
+      const ring = D.phaseData.boundary;
+      const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
+      const minLng = Math.min(...xs), maxLng = Math.max(...xs);
+      const minLat = Math.min(...ys), maxLat = Math.max(...ys);
+      const k = Math.cos(37.58 * Math.PI / 180);
+      const scale = Math.min(650 / ((maxLng - minLng) * k), 420 / (maxLat - minLat));
+      D.phaseData.sites.slice().sort((a, b) => (a.older_count ? 2 : a.aid_count ? 1 : 0) - (b.older_count ? 2 : b.aid_count ? 1 : 0)).forEach(site => {
+        const cx = 100 + (site.lng - minLng) * k * scale;
+        const cy = 105 + (maxLat - site.lat) * scale;
+        const color = n >= 10 && site.older_count ? '#981d27' : n >= 49 && site.aid_count ? '#e45c39' : '#565650';
+        const g = el('g', { class: 'phase-site' }, s);
+        el('circle', { cx, cy, r: 10.5, fill: '#eeeae0', opacity: .95 }, g);
+        el('circle', { cx, cy, r: 7.3, fill: color, stroke: '#fff', 'stroke-width': 1.2 }, g);
+        const detail = site.phases.filter(p => p.older || p.aid).map(p => `${p.phase}현시: ${p.distance_m}m / 신호 ${p.total_s}초 / 부족 ${Math.abs(p.older ? p.margin_older_s : p.margin_aid_s).toFixed(1)}초`).join(' · ');
+        el('title', {}, g, `${site.name} · 교차로 중심 위치${detail ? ' · ' + detail : ''}`);
+      });
+    }
     phaseShown = n;
     el('image', { href: 'img/clay_deep.png', x: 42, y: 552, width: 20, height: 20 }, s);
     text(s, 72, 568, `하위 15% 속도(0.88m/s) ${Math.min(n, 10)}건`, 16, C.k, 700);
     el('image', { href: 'img/clay_scarlet.png', x: 380, y: 552, width: 20, height: 20 }, s);
     text(s, 410, 568, `보행보조기 속도(0.78m/s) 추가 ${Math.max(0, n - 10)}건`, 16, C.k, 700);
-    text(s, 42, 600, '점 배열은 동대문구 모양을 본뜬 도식이며 각 현시의 실제 위치가 아닙니다.', 14, C.g, 700);
-  }
-  function drawSignalMap(data) {
-    const s = $('#signalMapSvg');
-    s.innerHTML = '';
-    s.setAttribute('viewBox', '0 0 1000 650');
-    const ring = data.boundary;
-    const lngs = ring.map(p => p[0]), lats = ring.map(p => p[1]);
-    const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
-    const minLat = Math.min(...lats), maxLat = Math.max(...lats);
-    const k = Math.cos(37.58 * Math.PI / 180);
-    const scale = Math.min(690 / ((maxLng - minLng) * k), 470 / (maxLat - minLat));
-    const xy = (lng, lat) => [72 + (lng - minLng) * k * scale, 102 + (maxLat - lat) * scale];
-    const d = 'M' + ring.map(p => xy(...p).map(n => n.toFixed(1)).join(',')).join('L') + 'Z';
-    const defs = el('defs', {}, s);
-    const sh = el('filter', { id: 'signalMapShadow', x: '-10%', y: '-10%', width: '120%', height: '125%' }, defs);
-    el('feDropShadow', { dx: 2, dy: 5, stdDeviation: 5, 'flood-color': '#534739', 'flood-opacity': .2 }, sh);
-    text(s, 35, 48, '동대문구 · 신호운영표 교차로 위치', 27, C.k, 900);
-    text(s, 35, 75, `이름으로 확인한 ${data.matched_count}곳 / PDF ${data.matched_count + data.unmatched_count}개`, 16, C.g, 700);
-    el('path', { d, fill: '#e9d99f', stroke: '#a5906b', 'stroke-width': 2, filter: 'url(#signalMapShadow)' }, s);
-    data.points.forEach((point, i) => {
-      const [x, y] = xy(point.lng, point.lat);
-      const g = el('g', { class: 'signal-map-point' }, s);
-      el('circle', { cx: x + 1, cy: y + 2, r: 4.4, fill: '#59443f', opacity: .2 }, g);
-      el('circle', { cx: x, cy: y, r: 3.9, fill: '#b63d37', stroke: '#fff1de', 'stroke-width': .7 }, g);
-      el('title', {}, g, `${point.name} · PDF 교차로번호 ${point.pdf_id} · 서울시 관리번호 ${point.tgis_id}`);
-    });
-    text(s, 35, 614, '●  교차로 대표 위치 200곳 · 이름이 일치하지 않은 13곳은 제외', 15, C.k, 700);
-    text(s, 35, 638, '자료: 동대문경찰서 신호운영표 PDF · 서울시 교차로 및 횡단보도 시설·위치정보(2026.08.24)', 12, C.g, 700);
+    text(s, 42, 600, '작은 점 359개는 현시 수의 도식 · 큰 점은 좌표가 확인된 교차로 96곳의 중심 위치', 14, C.g, 700);
+    text(s, 42, 625, '좌표 미확인 교차로 109곳·현시 178건 · 기본 신호운영표의 계산 결과, 실제 관측값 아님', 13, C.g, 700);
   }
   // 2장: 출발 시점별 횡단 미완료(녹색 고정 1,059명 중 25명 / 녹색 점멸 137명 중 100명)
   let startMode = null;
@@ -1179,16 +1170,16 @@
     D = data;
     bindNumbers(); setCounter(0);
     drawMatrix(0); drawUnits(); drawKpi(); drawTimeline(); drawSpeed(); drawPhases(0); drawStarts('green'); drawPict(); drawMap(); drawTypeBars();
-    fetch('data/dongdaemun-signal-locations.json').then(r => {
-      if (!r.ok) throw new Error(`교차로 좌표 HTTP ${r.status}`);
+    fetch('data/dongdaemun-geolocated-phases.json').then(r => {
+      if (!r.ok) throw new Error(`현시 좌표 HTTP ${r.status}`);
       return r.json();
     }).then(data => {
+      D.phaseData = data;
       D.phaseBoundary = data.boundary;
       drawPhases(phaseShown);
-      drawSignalMap(data);
     }).catch(err => {
-      console.error('동대문구 교차로 지도 로드 실패', err);
-      text($('#signalMapSvg'), 40, 80, '교차로 좌표를 불러오지 못했습니다.', 20, C.k);
+      console.error('동대문구 현시 좌표 로드 실패', err);
+      text($('#phaseSvg'), 40, 626, '좌표를 불러오지 못해 현시 수 도식만 표시합니다.', 13, C.r);
     });
     initSims(); initScrolly(); initRoadviews();
   }).catch(err => {
