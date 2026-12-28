@@ -215,9 +215,6 @@
         }
       });
       text(g, left + years.length * cw - 12, cy + 5, h.overlap ? '보호구역 안' : '보호구역 밖', 13, h.overlap ? C.t : C.k, 700);
-      if (hl === 5 && h.streak === years.length) {
-        el('rect', { x: left - cw / 2 + 12, y: cy - 14, width: cw * years.length - 24, height: rowH - 1, rx: 5, fill: 'none', stroke: C.k, 'stroke-width': 2 }, s);
-      }
     });
     const legendY = top + rows.length * rowH + 32;
     [['clay_pink', '선정 1~2회', 32], ['clay_scarlet', '선정 3~4회', 250], ['clay_deep', '선정 5회', 485]].forEach(([img, label, x]) => {
