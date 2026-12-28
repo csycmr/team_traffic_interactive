@@ -422,9 +422,16 @@
     const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
     const minLng = Math.min(...xs), maxLng = Math.max(...xs);
     const minLat = Math.min(...ys), maxLat = Math.max(...ys);
+    // 위도와 경도를 같은 거리 축척으로 투영한다. 서울 위도에서 경도 1도는 위도 1도보다 짧다.
+    const lngRatio = Math.cos((minLat + maxLat) / 2 * Math.PI / 180);
+    const geographicWidth = (maxLng - minLng) * lngRatio;
+    const geographicHeight = maxLat - minLat;
+    const scale = Math.min(box.width / geographicWidth, box.height / geographicHeight);
+    const left = box.x + (box.width - geographicWidth * scale) / 2;
+    const top = box.y + (box.height - geographicHeight * scale) / 2;
     const poly = ring.map(([lng, lat]) => [
-      box.x + (lng - minLng) / (maxLng - minLng) * box.width,
-      box.y + (maxLat - lat) / (maxLat - minLat) * box.height
+      left + (lng - minLng) * lngRatio * scale,
+      top + (maxLat - lat) * scale
     ]);
     const inside = (x, y) => poly.reduce((hit, [x1, y1], i) => {
       const [x2, y2] = poly[(i + 1) % poly.length];
@@ -481,7 +488,7 @@
       const labelX = total < 200 ? box.x - 25 : box.x;
       text(g, labelX, 104, title, total < 200 ? 17 : 20, C.k, 900);
       text(g, labelX, 130, sub, 17, C.r, 700);
-      districtPointPositions(total, box, box.gap, box.gap - 2).forEach(([cx, cy], i) => {
+      districtPointPositions(total, box, box.gap, box.gap - 3).forEach(([cx, cy], i) => {
         if (i < fail) el('image', { href: 'img/clay_deep.png', x: cx - box.radius, y: cy - box.radius, width: box.radius * 2, height: box.radius * 2 }, g);
         else el('circle', { cx, cy, r: box.radius * .7, fill: '#d6cfc2' }, g);
       });
