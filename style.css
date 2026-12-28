@@ -269,3 +269,4 @@ a{color:inherit}
 /* 영상의 원래 가로 구도를 유지한다. */
 .video-band{width:100%;max-height:none;overflow:hidden}
 .video-band video{width:100%;height:auto;max-height:none;object-fit:contain}
+.display.ep-end{font-size:clamp(1.6rem,4.67vw,3.47rem)}

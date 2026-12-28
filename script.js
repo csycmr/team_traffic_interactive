@@ -732,7 +732,7 @@
       ob.observe(bars.parentElement); // 자기 자신은 잘려 있어 감지되지 않으므로 부모를 본다
     } else if (bars) bars.classList.add('grow');
     const cols = [C.t, C.y, C.g, C.r, '#cfc7b6', '#8f877a', '#bfb7a6'];
-    $('#typeBars').innerHTML = types.map((r, i) => `<div style="flex:${r.zones};background:${cols[i % cols.length]}" title="${r.type} ${r.zones}곳 (${r.percent}%)"><span>${i < 2 ? `${r.type} ${r.zones}` : i === 2 ? `공원·노인교실 등 ${types.slice(2).reduce((a, t) => a + t.zones, 0)}곳` : ''}</span></div>`).join('');
+    $('#typeBars').innerHTML = types.map((r, i) => `<div style="flex:${r.zones};background:${cols[i % cols.length]}" title="${r.type} ${r.zones}곳 (${r.percent}%)"><span>${i < 2 ? `${r.type} ${r.zones}곳` : i === 2 ? `공원·노인교실 등 ${types.slice(2).reduce((a, t) => a + t.zones, 0)}곳` : ''}</span></div>`).join('');
   }
   function box(s, x, y, w, h, fill, label, color, dash) {
     el('rect', { x, y, width: w, height: h, fill, stroke: dash ? C.k : 'none', 'stroke-dasharray': dash ? '6 4' : 'none', 'stroke-width': 2 }, s);
