@@ -414,16 +414,7 @@
     });
   }
   // 2장: 359개의 현시를 동대문구 윤곽 안에 고르게 배치한 도식이다.
-  // 점의 좌표·점등 순서는 실제 교차로/현시 위치와 무관하다.
-  const PHASE_ORDER = (() => {
-    const a = [...Array(359).keys()]; let r = 7;
-    for (let i = a.length - 1; i > 0; i--) {
-      r = (r * 9301 + 49297) % 233280;
-      const j = Math.floor(r / 233280 * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  })();
+  // 작은 점은 실제 위치와 무관하며 위에서부터 순서대로 점등한다.
   let phaseShown = 0;
   function phasePositions() {
     const ring = D.phaseBoundary || D.districts.find(g => g.name === '동대문구').ring;
@@ -451,20 +442,18 @@
     return Array.from({ length: 359 }, (_, i) => candidates[Math.floor((i + .5) * candidates.length / 359)]);
   }
   function drawPhases(n) {
-    const s = $('#phaseSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 640');
+    const s = $('#phaseSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 680');
     text(s, 40, 48, '동대문구 횡단 현시 359건', 26, C.k, 900);
     text(s, 40, 77, '동대문경찰서 관할 교차로 205곳 신호운영표', 15, C.g, 700);
     const positions = phasePositions();
-    const active = new Map(PHASE_ORDER.slice(0, n).map((index, order) => [index, order]));
     positions.forEach(([cx, cy], i) => {
-      const order = active.get(i);
-      if (order == null) {
+      if (i >= n) {
         el('circle', { cx, cy, r: 5.7, fill: '#d6cfc2', stroke: '#bdb3a4', 'stroke-width': .45 }, s);
         return;
       }
-      const firstTen = order < 10;
-      const fresh = order >= phaseShown;
-      const g = el('g', fresh ? { class: 'clay-pop', style: `animation-delay:${(order - phaseShown) * .03}s;transform-origin:${cx}px ${cy}px` } : {}, s);
+      const firstTen = i < 10;
+      const fresh = i >= phaseShown;
+      const g = el('g', fresh ? { class: 'clay-pop', style: `animation-delay:${(i - phaseShown) * .03}s;transform-origin:${cx}px ${cy}px` } : {}, s);
       el('image', { href: firstTen ? 'img/clay_deep.png' : 'img/clay_scarlet.png', x: cx - 7, y: cy - 7, width: 14, height: 14, transform: `rotate(${(i * 53) % 360} ${cx} ${cy})` }, g);
     });
     if (D.phaseData) {
@@ -474,10 +463,11 @@
       const minLat = Math.min(...ys), maxLat = Math.max(...ys);
       const k = Math.cos(37.58 * Math.PI / 180);
       const scale = Math.min(650 / ((maxLng - minLng) * k), 420 / (maxLat - minLat));
-      D.phaseData.sites.slice().sort((a, b) => (a.older_count ? 2 : a.aid_count ? 1 : 0) - (b.older_count ? 2 : b.aid_count ? 1 : 0)).forEach(site => {
+      D.phaseData.sites.forEach(site => {
+        if (n < 10 || (!site.older_count && (n < 49 || !site.aid_count))) return;
         const cx = 100 + (site.lng - minLng) * k * scale;
         const cy = 105 + (maxLat - site.lat) * scale;
-        const color = n >= 10 && site.older_count ? '#981d27' : n >= 49 && site.aid_count ? '#e45c39' : '#565650';
+        const color = site.older_count ? '#981d27' : '#e45c39';
         const g = el('g', { class: 'phase-site' }, s);
         el('circle', { cx, cy, r: 10.5, fill: '#eeeae0', opacity: .95 }, g);
         el('circle', { cx, cy, r: 7.3, fill: color, stroke: '#fff', 'stroke-width': 1.2 }, g);
@@ -490,8 +480,10 @@
     text(s, 72, 568, `하위 15% 속도(0.88m/s) ${Math.min(n, 10)}건`, 16, C.k, 700);
     el('image', { href: 'img/clay_scarlet.png', x: 380, y: 552, width: 20, height: 20 }, s);
     text(s, 410, 568, `보행보조기 속도(0.78m/s) 추가 ${Math.max(0, n - 10)}건`, 16, C.k, 700);
-    text(s, 42, 600, '작은 점 359개는 현시 수의 도식 · 큰 점은 좌표가 확인된 교차로 96곳의 중심 위치', 14, C.g, 700);
-    text(s, 42, 625, '좌표 미확인 교차로 109곳·현시 178건 · 기본 신호운영표의 계산 결과, 실제 관측값 아님', 13, C.g, 700);
+    el('circle', { cx: 51, cy: 601, r: 5.7, fill: '#d6cfc2', stroke: '#bdb3a4', 'stroke-width': .45 }, s);
+    text(s, 69, 606, `연회색 작은 점 · 아직 점등되지 않은 현시 ${359 - n}건`, 14, C.k, 700);
+    text(s, 42, 638, '작은 점 359개는 위에서부터 채우는 수량 도식 · 큰 점은 위치가 확인된 시간 부족 교차로', 13, C.g, 700);
+    text(s, 42, 663, '좌표 미확인 교차로 109곳·현시 178건 · 기본 신호운영표의 계산 결과, 실제 관측값 아님', 13, C.g, 700);
   }
   // 2장: 출발 시점별 횡단 미완료(녹색 고정 1,059명 중 25명 / 녹색 점멸 137명 중 100명)
   let startMode = null;
