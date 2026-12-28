@@ -483,18 +483,19 @@
     startMode = mode;
     const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 660');
     text(s, 40, 50, '출발 시점에 따라 갈린다', 26, C.k, 900);
+    const dotRadius = 4.2;
     const block = (total, fail, box, title, sub, anim) => {
       const g = el('g', anim ? { class: 'fade-in' } : {}, s);
       const labelX = total < 200 ? box.x - 25 : box.x;
       text(g, labelX, 104, title, total < 200 ? 17 : 20, C.k, 900);
       text(g, labelX, 130, sub, 17, C.r, 700);
       districtPointPositions(total, box, box.gap, box.gap - 3).forEach(([cx, cy], i) => {
-        if (i < fail) el('image', { href: 'img/clay_deep.png', x: cx - box.radius, y: cy - box.radius, width: box.radius * 2, height: box.radius * 2 }, g);
-        else el('circle', { cx, cy, r: box.radius * .7, fill: '#d6cfc2' }, g);
+        if (i < fail) el('image', { href: 'img/clay_deep.png', x: cx - dotRadius, y: cy - dotRadius, width: dotRadius * 2, height: dotRadius * 2 }, g);
+        else el('circle', { cx, cy, r: dotRadius * .7, fill: '#d6cfc2' }, g);
       });
     };
-    block(1059, 25, { x: 45, y: 160, width: 540, height: 430, gap: 11, radius: 4.2 }, '녹색 고정에 출발 1,059명', '25명 못 건넘 · 약 2.4%', false);
-    if (mode === 'flash') block(137, 100, { x: 695, y: 225, width: 260, height: 280, gap: 15, radius: 6.4 }, '녹색 점멸에 출발 137명', '100명 못 건넘 · 약 73%', fadeFlash);
+    block(1059, 25, { x: 45, y: 160, width: 540, height: 430, gap: 11 }, '녹색 고정에 출발 1,059명', '25명 못 건넘 · 약 2.4%', false);
+    if (mode === 'flash') block(137, 100, { x: 695, y: 225, width: 260, height: 280, gap: 15 }, '녹색 점멸에 출발 137명', '100명 못 건넘 · 약 73%', fadeFlash);
     text(s, 40, 632, '한국도로교통공단 연구진, 서울 강북권 횡단보도 11곳 관찰 · 점 하나는 보행자 한 명', 14, C.g, 500);
     text(s, 40, 652, '동대문구 윤곽은 수량 도식이며 실제 관찰 장소나 보행자 위치를 뜻하지 않는다.', 13, C.g, 500);
   }
