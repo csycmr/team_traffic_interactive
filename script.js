@@ -436,6 +436,34 @@
       text(s, ox + 20, ly + 6, `녹색신호가 끝나기 전에 횡단을 마칠 수 없는 현시 ${n}건 (초속 ${n === 10 ? '0.88' : '0.78'}m 기준)`, 17, C.k, 700);
     }
   }
+  function drawSignalMap(data) {
+    const s = $('#signalMapSvg');
+    s.innerHTML = '';
+    s.setAttribute('viewBox', '0 0 1000 650');
+    const ring = data.boundary;
+    const lngs = ring.map(p => p[0]), lats = ring.map(p => p[1]);
+    const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+    const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+    const k = Math.cos(37.58 * Math.PI / 180);
+    const scale = Math.min(690 / ((maxLng - minLng) * k), 470 / (maxLat - minLat));
+    const xy = (lng, lat) => [72 + (lng - minLng) * k * scale, 102 + (maxLat - lat) * scale];
+    const d = 'M' + ring.map(p => xy(...p).map(n => n.toFixed(1)).join(',')).join('L') + 'Z';
+    const defs = el('defs', {}, s);
+    const sh = el('filter', { id: 'signalMapShadow', x: '-10%', y: '-10%', width: '120%', height: '125%' }, defs);
+    el('feDropShadow', { dx: 2, dy: 5, stdDeviation: 5, 'flood-color': '#534739', 'flood-opacity': .2 }, sh);
+    text(s, 35, 48, '동대문구 · 신호운영표 교차로 위치', 27, C.k, 900);
+    text(s, 35, 75, `이름으로 확인한 ${data.matched_count}곳 / PDF ${data.matched_count + data.unmatched_count}개`, 16, C.g, 700);
+    el('path', { d, fill: '#e9d99f', stroke: '#a5906b', 'stroke-width': 2, filter: 'url(#signalMapShadow)' }, s);
+    data.points.forEach((point, i) => {
+      const [x, y] = xy(point.lng, point.lat);
+      const g = el('g', { class: 'signal-map-point' }, s);
+      el('circle', { cx: x + 1, cy: y + 2, r: 4.4, fill: '#59443f', opacity: .2 }, g);
+      el('circle', { cx: x, cy: y, r: 3.9, fill: '#b63d37', stroke: '#fff1de', 'stroke-width': .7 }, g);
+      el('title', {}, g, `${point.name} · PDF 교차로번호 ${point.pdf_id} · 서울시 관리번호 ${point.tgis_id}`);
+    });
+    text(s, 35, 614, '●  교차로 대표 위치 200곳 · 이름이 일치하지 않은 13곳은 제외', 15, C.k, 700);
+    text(s, 35, 638, '자료: 동대문경찰서 신호운영표 PDF · 서울시 교차로 및 횡단보도 시설·위치정보(2026.08.24)', 12, C.g, 700);
+  }
   // 2장: 출발 시점별 횡단 미완료(녹색 고정 1,059명 중 25명 / 녹색 점멸 137명 중 100명)
   let startMode = null;
   function drawStarts(mode) {
@@ -1113,6 +1141,13 @@
     D = data;
     bindNumbers(); setCounter(0);
     drawMatrix(0); drawUnits(); drawKpi(); drawTimeline(); drawSpeed(); drawPhases(0); drawStarts('green'); drawPict(); drawMap(); drawTypeBars();
+    fetch('data/dongdaemun-signal-locations.json').then(r => {
+      if (!r.ok) throw new Error(`교차로 좌표 HTTP ${r.status}`);
+      return r.json();
+    }).then(drawSignalMap).catch(err => {
+      console.error('동대문구 교차로 지도 로드 실패', err);
+      text($('#signalMapSvg'), 40, 80, '교차로 좌표를 불러오지 못했습니다.', 20, C.k);
+    });
     initSims(); initScrolly(); initRoadviews();
   }).catch(err => {
     console.error('특집 자료 로드 실패', err);
