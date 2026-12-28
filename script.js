@@ -162,7 +162,7 @@
   /* ---------- 1부 차트 ---------- */
   function drawMatrix(hl) {
     const s = $('#matrixSvg'); s.innerHTML = '';
-    const rows = D.hotspots.filter(h => h.streak >= 3).sort((a, b) => Number(b.overlap) - Number(a.overlap) || b.streak - a.streak || a.name.localeCompare(b.name, 'ko'));
+    const rows = D.hotspots.filter(h => h.streak >= 3).sort((a, b) => a.district.localeCompare(b.district, 'ko') || a.name.localeCompare(b.name, 'ko'));
     const years = D.summary.years;
     const W = 1000, rowH = 29, top = 90, left = 440, cw = 76;
     s.setAttribute('viewBox', `0 0 ${W} ${top + rows.length * rowH + 64}`);
