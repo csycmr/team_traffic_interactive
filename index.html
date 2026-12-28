@@ -35,10 +35,8 @@
       <div class="rv-ui" aria-hidden="true"><span>카카오맵 로드뷰 360°</span><span>경동시장사거리</span></div>
       <div class="counter" id="counter" aria-live="polite">
         <div class="counter-year" id="cYear">사고다발지역 지정</div>
-        <div class="counter-row">
-          <div><b id="cYears">—</b><span>번째</span></div>
-        </div>
         <div class="counter-strip" id="cStrip" aria-hidden="true"></div>
+        <div class="counter-row"><b id="cYears">—</b><span>번째 지정</span></div>
       </div>
     </div>
     <div class="scene scene-black" data-scene="black"></div>
@@ -70,7 +68,7 @@
   <div class="steps">
     <div class="step" data-scene="matrix" data-hl="0"><div class="card"><p class="big-copy"><span data-bind="lastYear">—</span>년 서울의 고령 보행사고 다발지역 <b data-bind="hotspots">—</b>곳.</p><p>그중에서도 최근 <span data-bind="repeatMin">—</span>년 이상 연속으로 명단에 오른 곳들이다.</p></div></div>
     <div class="step" data-scene="matrix" data-hl="5"><div class="card"><p class="big-copy"><b class="r" data-bind="streak5">—</b>곳은 <span data-bind="yearsN">—</span>년 내리 빠지지 않았다.</p><p>경동시장교차로와 청량리전통시장이 모두 이 안에 있다.</p></div></div>
-    <div class="step" data-scene="units"><div class="card"><p class="big-copy"><span class="c-pink"><span data-bind="hotspots">—</span>곳</span> → <span class="c-scarlet"><span data-bind="repeat3">—</span>곳</span> → <span class="c-deep"><span data-bind="streak5">—</span>곳</span></p><p>한 번 위험하다고 확인된 자리가 이듬해에도, 그 다음 해에도 다시 확인된다.</p></div></div>
+    <div class="step" data-scene="units"><div class="card"><p class="big-copy">한 번 위험하다고 확인된 자리가 이듬해에도, 그 다음 해에도 다시 확인된다.</p></div></div>
     <div class="step" data-scene="kpi"><div class="card"><p class="big-copy"><span data-bind="casesFrom">—</span>~<span data-bind="casesTo">—</span>년 반복된 <span data-bind="repeat3">—</span>곳의 다발지역 경계 안에서 노인이 포함된 보행사고의 수.</p></div></div>
     <div class="step" data-scene="kpi"><div class="card"><p class="big-copy">시장과 역 주변, 일상적인 이동 공간에서 사고가 반복된다.</p><p>청량리전통시장 다발지역에서는 30건 중 <b class="r">16건</b>, 강북구 미아사거리역 일대에서는 18건 중 <b class="r">13건</b>에서 사망자나 중상자가 나왔다.</p></div></div>
     <div class="step" data-scene="kpi"><div class="card"><p class="big-copy">노인 보행사고는 결과가 무겁다.</p><p>2022~2025년 서울의 보행사고 피해자 가운데 65세 이상은 <b class="r">52.1%</b>가 사망하거나 중상을 입었다. 65세 미만(24.9%)의 두 배가 넘는다.</p></div></div>
@@ -178,12 +176,11 @@
     <h3>장바구니를 끌고, 조건을 바꿔 다시 건너 보자.</h3>
     <p class="lead">초속 <span data-bind="speedReturn">—</span>m를 가정한 같은 횡단보도. 무엇을 바꾸면 끝까지 건널 수 있을까. <span class="badge virtual">가상 조건</span></p>
     <div class="options" id="optionsC" role="group" aria-label="바꿀 조건">
-      <label><input type="checkbox" value="extend"><div class="opt"><b>보행 시간 늘리기</b><small>최대 <i data-bind="extend">—</i>초 연장 · 종로구 2곳 운영</small></div></label>
-      <label><input type="checkbox" value="slow07"><div class="opt"><b>산정속도 낮추기</b><small>초속 1.0m→0.7m · 동대문경찰서 적용 사례</small></div></label>
-      <label><input type="checkbox" value="island"><div class="opt"><b>보행섬 설치하기</b><small>차로 중앙 안전지대</small></div></label>
+      <label><input type="checkbox" checked value="extend"><div class="opt"><b>보행 시간 늘리기</b><small>최대 <i data-bind="extend">—</i>초 연장 · 종로구 2곳 운영</small></div></label>
+      <label><input type="checkbox" checked value="slow07"><div class="opt"><b>산정속도 낮추기</b><small>초속 1.0m→0.7m · 동대문경찰서 적용 사례</small></div></label>
+      <label><input type="checkbox" checked value="island"><div class="opt"><b>보행섬 설치하기</b><small>차로 중앙 안전지대</small></div></label>
     </div>
     <div class="sim" data-sim="C"></div>
-    <p class="small"><span data-bind="calcText">—</span> 실제 장소의 측정값이나 사고 감소 효과가 아니다.</p><p class="small" data-bind="crossingSource">—</p>
   </div>
 </section>
 
@@ -203,11 +200,11 @@
   <div class="stage">
     <div class="scene scene-black scene-video crt" data-scene="rv2" aria-label="첨부 영상의 33초부터 48초까지 재생">
       <video id="epilogueVideo" src="media/epilogue_crosswalk_33-48s.mp4?v=2" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      <p class="video-credit">제공 영상 · 촬영 장소 미확인</p>
+      <p class="video-credit">종로경찰서 앞 AI 보행시간 자동연장 시스템이 적용된 횡단보도</p>
     </div>
   </div>
   <div class="steps">
-    <div class="step" data-scene="rv2"><div class="card dark"><p class="kicker">다시, 경동시장사거리</p><p class="big-copy">위험한 자리는 이미 알려져 있다.</p></div></div>
+    <div class="step" data-scene="rv2"><div class="card dark"><p class="big-copy">위험한 자리는 이미 알려져 있다.</p></div></div>
     <div class="step" data-scene="rv2"><div class="card dark"><p class="ep-mid">보호도 그 자리에서<br>시작해야 한다.</p></div></div>
     <div class="step" data-scene="rv2"><div class="card dark"><p class="display y">서로 다른 걸음이<br>모두 안전할 수 있도록.</p></div></div>
   </div>
@@ -222,6 +219,6 @@
 </main>
 
 <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=d1608fa2d10dd9f0ccae1a7049b4f0be&amp;autoload=false"></script>
-<script src="script.js?v=epilogue-fix-20261224"></script>
+<script src="script.js?v=interactive-20261228"></script>
 </body>
 </html>

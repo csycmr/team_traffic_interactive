@@ -110,7 +110,7 @@
     const r = series.years[i]; if (!r) return;
     $('#cYears').textContent = series.years.slice(0, i + 1).filter(x => x.accidents != null).length;
     $('#cStrip').innerHTML = series.years.map((x, j) =>
-      `<span class="${j <= i ? (x.accidents != null ? 'on' : 'off') : ''}">${x.year}</span>`).join('');
+      `<span class="${j <= i ? (x.accidents != null ? 'on' : 'off') : ''}" style="--chip-color:${['#d98085','#dc6e70','#d35a59','#bf3b3c','#9d2028'][j]}">${x.year}</span>`).join('');
   }
 
   /* ---------- 카카오 로드뷰 ---------- */
@@ -183,13 +183,14 @@
       }
       return `M${points.join(' L')} Z`;
     };
-    text(s, 20, 34, '3년 이상 연속 선정된 고령 보행사고 다발지역', 22, C.k, 900);
+    text(s, 20, 34, '2021~2025년 고령 보행사고 다발지역 지정 현황', 22, C.k, 900);
     years.map(String).forEach((y, j) => text(s, left + j * cw, top - 19, y, 15, C.g, 700, 'middle'));
     rows.forEach((h, i) => {
       const dim = hl === 5 && h.streak < years.length;
       const g = el('g', { opacity: dim ? .25 : 1, style: 'transition:opacity .5s' }, s);
       const key = h.name.startsWith('경동시장') || h.name.startsWith('청량리');
       const cy = top + i * rowH + 10;
+      if (h.overlap) el('rect', { x: 12, y: cy - 12, width: 845, height: rowH - 2, rx: 5, fill: '#f1cc48', opacity: .52 }, g);
       text(g, 20, cy + 5, `${h.district} ${h.name}`, 15, C.k, key ? 900 : 500);
       h.selected.forEach((selected, j) => {
         const cx = left + j * cw;
@@ -221,7 +222,7 @@
     const s = $('#unitsSvg'); s.innerHTML = '';
     s.setAttribute('viewBox', '0 0 1000 520');
     const hs = [...D.hotspots].sort((a, b) => b.streak - a.streak);
-    text(s, 40, 50, `${D.summary.hotspots}곳 → ${D.summary.repeat3}곳 → ${D.summary.streak5}곳`, 34, C.k, 900);
+    text(s, 40, 50, `2025년 다발지역 ${D.summary.hotspots}곳 중`, 34, C.k, 900);
     // 점토 원반 한 톤(빨강)의 진하기로 구분: 5년 연속 진한 빨강, 3년 이상 다홍, 나머지 분홍
     const disc = (cx, cy, r, img, rot, parent = s) => {
       el('ellipse', { cx: cx + 1.5, cy: cy + 3, rx: r * .92, ry: r * .82, fill: '#5a4a3e', opacity: .25 }, parent);
@@ -234,7 +235,7 @@
       const cell = animate ? el('g', { class: 'clay-pop', style: `animation-delay:${((hs.length - 1 - i) * .028).toFixed(3)}s;transform-origin:${cx}px ${cy}px` }, s) : s;
       disc(cx, cy, 18, img, (i * 53) % 360, cell);
     });
-    [['clay_deep', `${D.summary.years.length}년 연속 선정 ${D.summary.streak5}곳`], ['clay_scarlet', `3년 이상 연속 ${D.summary.repeat3}곳`], ['clay_pink', `${D.summary.years[D.summary.years.length - 1]}년 다발지역 ${D.summary.hotspots}곳`]].forEach(([img, l], k) => {
+    [['clay_deep', `${D.summary.years.length}년 연속 선정 ${D.summary.streak5}곳`], ['clay_scarlet', `3년 이상 연속 ${D.summary.repeat3}곳`]].forEach(([img, l], k) => {
       disc(652, 131 + k * 44, 13, img, k * 70);
       text(s, 678, 138 + k * 44, l, 20, C.k, 700);
     });
@@ -850,7 +851,7 @@
       if (this.tapBtn) { this.tapBtn.disabled = false; this.autoBtn.disabled = false; this.tapBtn.textContent = '출발하기 ▶'; }
       if (this.playBtn) this.playBtn.textContent = '출발하기 ▶';
       if (this.stopBtn) { this.stopBtn.textContent = '멈추기'; this.stopBtn.disabled = true; }
-      this.msg.textContent = this.mode === 'C' ? '조건을 고르고 "출발하기"를 누르세요.' : '버튼(또는 스페이스바)을 빠르게 눌러 걸음을 재촉하세요.';
+      this.msg.textContent = this.mode === 'C' ? '조건을 고르고 "출발하기"를 누르세요.' : '노란색 버튼을 빠르게 눌러 걸음을 재촉하세요.';
       this.lpiTag.textContent = '';
       if (this.mode === 'B') { const a = $('#afterB'); if (a) a.hidden = true; }
       this.render();
@@ -988,7 +989,11 @@
     const sims = {};
     $$('.sim').forEach(n => { sims[n.dataset.sim] = new Crossing(n, n.dataset.sim, D.crossing); });
     const opts = $('#optionsC');
-    if (opts && sims.C) opts.addEventListener('change', () => sims.C.setOpts(new Set($$('input:checked', opts).map(i => i.value))));
+    if (opts && sims.C) {
+      const syncOptions = () => sims.C.setOpts(new Set($$('input:checked', opts).map(i => i.value)));
+      opts.addEventListener('change', syncOptions);
+      syncOptions();
+    }
   }
 
   /* ---------- 스크롤 컨트롤러 ---------- */

@@ -77,11 +77,16 @@ a{color:inherit}
 .rv-ui{position:absolute;left:0;right:0;top:44px;display:flex;justify-content:space-between;padding:.4rem clamp(1rem,3vw,2rem);font-size:.72rem;color:#EEEAE0cc;pointer-events:none}
 .counter{position:absolute;right:clamp(1rem,5vw,5rem);bottom:12vh;color:var(--p);text-align:right;opacity:0;transition:opacity .6s;text-shadow:0 2px 12px #000a;pointer-events:none}
 .counter.on{opacity:1}
-.counter-year{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:900;letter-spacing:.04em}
-.counter-row{display:flex;gap:1.6rem;justify-content:flex-end;align-items:baseline}
-.counter-row b{font-size:clamp(3.4rem,10vw,7.5rem);font-weight:900;line-height:1;color:var(--y);font-variant-numeric:tabular-nums}
-.counter-strip{display:flex;gap:.35rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.8rem}.counter-strip span{font-size:.8rem;font-weight:800;padding:.2rem .45rem;border-radius:.3rem;border:1px solid #fff4;color:#fff6;font-variant-numeric:tabular-nums}.counter-strip span.on{background:var(--y);border-color:var(--y);color:#111;text-shadow:none}.counter-strip span.off{border-style:dashed}
-.counter-row span{font-size:1rem;font-weight:700;margin-left:.2rem}
+.counter-year{font-size:clamp(1rem,2vw,1.4rem);font-weight:900;letter-spacing:.04em;margin-bottom:.45rem}
+.counter-strip{display:flex;gap:.45rem;justify-content:flex-end;flex-wrap:wrap}
+.counter-strip span{display:grid;place-items:center;min-width:clamp(3.8rem,7vw,6.5rem);padding:.55rem .6rem;border-radius:.5rem;border:2px solid #fff8;background:#202020b8;color:#eee;font-size:clamp(1.1rem,2.6vw,2rem);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;transition:background .35s,box-shadow .35s,transform .35s}
+.counter-strip span.on{background:var(--chip-color);border-color:#fff9;color:white;box-shadow:0 0 20px var(--chip-color);text-shadow:0 1px 3px #45000088;animation:chip-lit 1.8s ease-in-out infinite alternate}
+.counter-strip span.off{border-style:dashed}
+@keyframes chip-lit{from{filter:brightness(.8);box-shadow:0 0 8px var(--chip-color)}to{filter:brightness(1.2);box-shadow:0 0 27px var(--chip-color)}}
+.counter-row{display:flex;justify-content:flex-end;align-items:baseline;gap:.35rem;margin-top:.65rem;font-family:Consolas,'Courier New',monospace;color:#f8d86c;text-shadow:0 0 10px #f6bf30}
+.counter-row b{font-size:clamp(1.4rem,3vw,2.4rem);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.counter-row span{font-size:.85rem;font-weight:700}
+
 
 /* 챕터 표지 */
 .chapter-open{background:var(--y);padding:clamp(4rem,12vh,8rem) 0 clamp(3rem,8vh,5rem);position:relative}
@@ -135,11 +140,14 @@ a{color:inherit}
 .sim-bar kbd{font:inherit;font-size:.75rem;border:1px solid #EEEAE060;padding:0 .3rem;opacity:.8}
 .options{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.2rem}
 .options label{cursor:pointer;display:flex}
-.options input{position:absolute;opacity:0}
+.options input{appearance:none;flex:none;width:1.2rem;height:1.2rem;margin:.85rem .55rem .85rem .8rem;border:2px solid var(--y);border-radius:.2rem;background:#202020;cursor:pointer}
+.options input:checked{background:var(--y);box-shadow:inset 0 0 0 2px #202020}
+.options input:checked::after{content:"✓";display:block;color:#202020;font-weight:900;line-height:.85rem;text-align:center}
 .options .opt{flex:1;border:1.5px solid #EEEAE080;padding:.7rem .9rem;transition:background .2s}
 .options b{display:block}
 .options i{font-style:normal}
 .options small{display:block;opacity:.75;font-size:.78rem}
+.options label:has(input:checked){background:var(--y);color:var(--k)}
 .options input:checked + .opt{background:var(--y);color:var(--k);border-color:var(--y)}
 .options input:focus-visible + .opt{outline:3px solid var(--t)}
 
@@ -157,6 +165,7 @@ a{color:inherit}
   .chart{width:100vw;height:62vh}
   .counter{left:1rem;right:1rem;text-align:left;bottom:8vh}
   .counter-row,.counter-strip{justify-content:flex-start}
+  .counter-strip span{min-width:3.6rem;font-size:1rem;padding:.45rem .3rem}
   .pict{gap:2px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -252,3 +261,7 @@ a{color:inherit}
 .qv-controls button{min-width:2.4rem;height:2.2rem;padding:0 .6rem;font-size:1rem;line-height:1}
 .wrap.qv-split{width:min(1400px,94vw);grid-template-columns:1.9fr 1fr;gap:clamp(1.5rem,3vw,3rem)}
 @media(max-width:900px){.wrap.qv-split{grid-template-columns:1fr}}
+
+/* 영상 원본 우하단에 삽입된 문구가 화면에 나타나지 않도록 표시 영역을 자른다. */
+.video-band{aspect-ratio:16/9;max-height:100vh;overflow:hidden}
+.video-band video{width:118%;max-width:none;max-height:none;height:auto}
