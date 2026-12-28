@@ -453,9 +453,10 @@
   function phasePositions() {
     return districtPointPositions(359, { x: 85, y: 165, width: 800, height: 490 }, 25, 13);
   }
-  function drawPhases(n) {
+  function drawPhases(n, replay = false) {
+    if (replay) phaseShown = 0; // 화면에 다시 들어오면 출발 시점 도식처럼 처음부터 점등한다
     const s = $('#phaseSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 680');
-    text(s, 40, 48, '동대문구 횡단 현시 359건', 26, C.k, 900);
+    text(s, 40, 48, '동대문구 횡단 현시 359건 중', 26, C.k, 900);
     text(s, 40, 77, '동대문경찰서 관할 교차로 205곳 신호운영표', 15, C.g, 700);
     el('image', { href: 'img/clay_deep.png', x: 42, y: 105, width: 20, height: 20 }, s);
     text(s, 72, 121, `하위 15% 속도(0.88m/s) ${Math.min(n, 10)}건`, 16, C.k, 700);
@@ -469,7 +470,7 @@
       }
       const firstTen = i < 10;
       const fresh = i >= phaseShown;
-      const g = el('g', fresh ? { class: 'clay-pop', style: `animation-delay:${(i - phaseShown) * .03}s;transform-origin:${cx}px ${cy}px` } : {}, s);
+      const g = el('g', fresh ? { class: 'start-dot-light', style: `animation-delay:${((i - phaseShown) * .028).toFixed(3)}s;transform-origin:${cx}px ${cy}px` } : {}, s);
       el('image', { href: firstTen ? 'img/clay_deep.png' : 'img/clay_scarlet.png', x: cx - 7, y: cy - 7, width: 14, height: 14, transform: `rotate(${(i * 53) % 360} ${cx} ${cy})` }, g);
     });
     phaseShown = n;
@@ -480,8 +481,8 @@
     // 같은 단계가 이어지면 다시 그리지 않는다(점멸 덩어리가 깜빡이지 않게)
     if (mode === startMode && !animate) return;
     startMode = mode;
-    const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 690');
-    text(s, 40, 50, '출발 시점에 따라 갈린다', 26, C.k, 900);
+    const s = $('#startSvg'); s.innerHTML = ''; s.setAttribute('viewBox', '0 0 1000 680'); // 앞 도식(phaseSvg)과 같은 틀이라 큰제목 크기·앞선이 같다
+    text(s, 40, 48, '출발 시점에 따라 갈린다', 26, C.k, 900);
     const dotRadius = 5.1;
     // 두 도식은 한 점당 같은 크기와 격자 간격을 쓴다. 점멸 도식은 점 개수에 맞게 윤곽만 작아진다.
     const dotGap = D.phaseBoundary ? 11 : 10;
@@ -1083,7 +1084,7 @@
       syncVideos();
       // 장면별 상태
       if (step.dataset.hl != null) drawMatrix(+step.dataset.hl);
-      if (step.dataset.ph != null) drawPhases(+step.dataset.ph);
+      if (step.dataset.ph != null) drawPhases(+step.dataset.ph, !sameScene);
       if (step.dataset.st) drawStarts(step.dataset.st, !sameScene || step.dataset.st !== startMode);
       // 같은 장면 안에서 카드만 바뀌면 다시 그리지 않는다.
       if (sec.dataset.stage === 'ch1' && id === 'units' && !sameScene) drawUnits(true);
