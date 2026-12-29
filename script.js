@@ -122,7 +122,7 @@
       n.hidden = false; const p = $('.rv-reason', n); if (p) p.textContent = `로드뷰를 불러오지 못했습니다 · ${reason}`;
     });
   }
-  // 서두 로드뷰 시점: 카카오맵 제기동 고산자로(경동시장사거리 서쪽), 2026년 06월 촬영 파노라마
+  // 서두 로드뷰 시점: 카카오맵 제기동 고산자로(경동시장교차로 서쪽), 2026년 06월 촬영 파노라마
   // https://map.kakao.com/?map_attribute=ROADVIEW&panoid=1212407736&pan=0.0&tilt=13.0 (urlX=508459, urlY=1132972)
   const RV_VIEW = { panoId: 1212407736, lat: 37.578243, lng: 127.038305, pan: 0, tilt: 13 };
   function initRoadviews() {
