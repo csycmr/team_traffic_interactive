@@ -2,7 +2,7 @@
 
 서울 노인 보행안전 탐사보도 「또 그 자리였다(가제)」의 스크롤텔링 인터랙티브 페이지. 서울 교통안전 라이브(프로젝트 3) 팀 작업물이며, 본 사이트와는 링크로만 연결된다.
 
-- 본 사이트: [서울 교통안전 라이브](https://flask-production-343483a0.up.railway.app/)
+- 본 사이트: [서울 교통안전 라이브](https://traffic-flask-394729787385.asia-northeast3.run.app/)
 - 배포: GitHub Pages — https://csycmr.github.io/team_traffic_interactive/ (`main` 브랜치, 저장소 루트)
 
 ## 구성
